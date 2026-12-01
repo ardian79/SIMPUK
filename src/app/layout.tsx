@@ -11,9 +11,14 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SIMPUK — Sistem Monitoring Pupuk Bersubsidi",
+  title: "SIMPUK",
   description:
     "Sistem monitoring rantai pasok pupuk bersubsidi. Cek kuota e-RDKK, harga HET resmi, stok kios resmi, dan pelaporan pelanggaran secara anonim.",
+  icons: {
+    icon: [{ url: "/images/logo-putih.webp", type: "image/webp" }],
+    shortcut: "/images/logo-putih.webp",
+    apple: "/images/logo-putih.webp",
+  },
 };
 
 export default function RootLayout({

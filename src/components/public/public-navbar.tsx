@@ -98,10 +98,10 @@ export function PublicNavbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-colors duration-300 no-print",
+        "fixed inset-x-0 top-0 z-40 backdrop-blur-md transition-colors duration-300 no-print",
         overHero
-          ? "bg-transparent border-b border-transparent"
-          : "bg-white border-b border-[#E4E0D8]"
+          ? "bg-[#0D1A12]/25 border-b border-white/10"
+          : "bg-white/85 border-b border-[#E4E0D8]"
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
