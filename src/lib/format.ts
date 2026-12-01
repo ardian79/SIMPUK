@@ -10,6 +10,25 @@ export function formatRupiah(amount: number): string {
     .replace(/\u00a0/g, "");
 }
 
+export function formatKg(qty: number): string {
+  return `${new Intl.NumberFormat("id-ID").format(qty)} kg`;
+}
+
+export function getShortNickname(fullName?: string | null, fallback = "Petugas"): string {
+  if (!fullName) return fallback;
+  const trimmed = fullName.trim();
+  if (!trimmed) return fallback;
+  const words = trimmed.split(/\s+/);
+  if (words[0].toLowerCase() === "pengelola" && words.length > 1) {
+    const rest = words.slice(1);
+    if (rest[0].toUpperCase() === "UD" || rest[0].toUpperCase() === "KIOS") {
+      return rest.slice(0, 2).join(" ");
+    }
+    return rest[0];
+  }
+  return words[0];
+}
+
 export function formatDateTimeWIB(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
   const formatted = new Intl.DateTimeFormat("id-ID", {

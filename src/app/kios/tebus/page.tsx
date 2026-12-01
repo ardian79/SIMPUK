@@ -19,7 +19,7 @@ import {
   DigitalReceiptModal,
   type ReceiptData,
 } from "@/components/kios/digital-receipt-modal";
-import { ACTIVE_SEASON, formatRupiah } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg, formatRupiah } from "@/lib/format";
 
 interface FarmerQuotaOption {
   id: string;
@@ -59,7 +59,7 @@ export default function KiosTebusPage() {
   const [scannerOpen, setScannerOpen] = useState(false);
 
   const [selectedFertId, setSelectedFertId] = useState("");
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState(50);
   const [proofPhoto, setProofPhoto] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [submitLoading, setSubmitLoading] = useState(false);
@@ -95,7 +95,10 @@ export default function KiosTebusPage() {
           data.quotas.find((q: FarmerQuotaOption) => q.remainingQty > 0) ??
           data.quotas[0];
         setSelectedFertId(firstAvailable?.fertilizerId ?? "");
-        setQty(1);
+        const maxInitial = firstAvailable
+          ? Math.min(firstAvailable.remainingQty, firstAvailable.kioskStockQty)
+          : 0;
+        setQty(maxInitial >= 50 ? 50 : Math.max(1, maxInitial));
       }
     } catch {
       setLookupError("Gagal menghubungi server saat mencari data petani.");
@@ -129,7 +132,7 @@ export default function KiosTebusPage() {
       return;
     }
     if (qty < 1) {
-      setSubmitError("Jumlah penebusan minimal 1 sak.");
+      setSubmitError("Jumlah penebusan minimal 1 kg.");
       return;
     }
     if (qty > selectedQuota.remainingQty) {
@@ -169,7 +172,7 @@ export default function KiosTebusPage() {
         setProofPhoto(null);
         if (photoPreview) URL.revokeObjectURL(photoPreview);
         setPhotoPreview(null);
-        setQty(1);
+        setQty(50);
         await performLookup(farmerData.farmer.nik);
       }
     } catch {
@@ -183,7 +186,7 @@ export default function KiosTebusPage() {
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-          Kasir penebusan pupuk bersubsidi
+          Kasir Penebusan Pupuk Bersubsidi
         </h1>
         <p className="mt-1 text-sm text-[#524E46]">
           Identifikasi petani via NIK atau Kartu QR, verifikasi sisa kuota{" "}
@@ -196,7 +199,7 @@ export default function KiosTebusPage() {
       <section className="rounded-xl border border-[#E4E0D8] bg-white p-6">
         <div className="flex items-center justify-between gap-2 mb-4">
           <h2 className="text-base font-semibold text-[#1A1916]">
-            1. Identifikasi petani
+            1. Identifikasi Petani
           </h2>
           <span className="font-mono text-xs text-[#6E695E]">{ACTIVE_SEASON}</span>
         </div>
@@ -216,7 +219,7 @@ export default function KiosTebusPage() {
                 aria-hidden="true"
               />
               <label htmlFor="kasir-farmer-query" className="sr-only">
-                NIK 16 digit atau Token QR Petani
+                NIK 16 Digit atau Token QR Petani
               </label>
               <input
                 id="kasir-farmer-query"
@@ -237,7 +240,7 @@ export default function KiosTebusPage() {
                 disabled={lookupLoading}
                 className="btn-press inline-flex h-12 flex-1 sm:flex-none items-center justify-center rounded-lg bg-[#166534] px-5 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
               >
-                {lookupLoading ? "Mencari..." : "Cari petani"}
+                {lookupLoading ? "Mencari..." : "Cari Petani"}
               </button>
               <button
                 type="button"
@@ -250,27 +253,6 @@ export default function KiosTebusPage() {
             </div>
           </form>
         </search>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#6E695E]">
-          <span>Contoh cepat:</span>
-          {[
-            { nik: "3509120101750001", name: "Slamet Riyadi" },
-            { nik: "3509120506780003", name: "Ahmad Fauzi" },
-            { nik: "3509121504900005", name: "Nurul Hidayah" },
-          ].map((d) => (
-            <button
-              key={d.nik}
-              type="button"
-              onClick={() => {
-                setQuery(d.nik);
-                performLookup(d.nik);
-              }}
-              className="btn-press rounded-md border border-[#E4E0D8] bg-[#F7F5F0] px-2.5 py-1 text-xs font-medium text-[#524E46] hover:border-[#166534]/30 hover:bg-[#EEF5F0] hover:text-[#14532D] cursor-pointer"
-            >
-              {d.name}
-            </button>
-          ))}
-        </div>
 
         {lookupError && (
           <div
@@ -323,7 +305,7 @@ export default function KiosTebusPage() {
                       {q.fertilizerName}
                     </p>
                     <p className="mt-0.5 text-xs text-[#6E695E] tabular-nums">
-                      Alokasi {q.allocatedQty} · Ditebus {q.redeemedQty} · Stok kios {q.kioskStockQty} sak
+                      Alokasi {formatKg(q.allocatedQty)} · Stok Kios {formatKg(q.kioskStockQty)}
                     </p>
                   </div>
                   <div className="text-right tabular-nums shrink-0">
@@ -333,7 +315,7 @@ export default function KiosTebusPage() {
                         q.remainingQty > 0 ? "text-[#166534]" : "text-[#6E695E]"
                       }`}
                     >
-                      {q.remainingQty} sak
+                      {formatKg(q.remainingQty)}
                     </span>
                   </div>
                 </div>
@@ -347,7 +329,7 @@ export default function KiosTebusPage() {
       {farmerData && (
         <section className="rounded-xl border border-[#E4E0D8] bg-white p-6">
           <h2 className="text-base font-semibold text-[#1A1916] mb-5">
-            2. Input penebusan pupuk
+            2. Input Penebusan Pupuk
           </h2>
 
           {submitError && (
@@ -371,7 +353,7 @@ export default function KiosTebusPage() {
                   htmlFor="tebus-fertilizer"
                   className="block text-sm font-medium text-[#1A1916] mb-1.5"
                 >
-                  Jenis pupuk bersubsidi <span className="text-[#B91C1C]">*</span>
+                  Jenis Pupuk Bersubsidi <span className="text-[#B91C1C]">*</span>
                 </label>
                 <select
                   id="tebus-fertilizer"
@@ -380,14 +362,20 @@ export default function KiosTebusPage() {
                   value={selectedFertId}
                   onChange={(e) => {
                     setSelectedFertId(e.target.value);
-                    setQty(1);
+                    const nextQ = farmerData.quotas.find(
+                      (item) => item.fertilizerId === e.target.value
+                    );
+                    const maxVal = nextQ
+                      ? Math.min(nextQ.remainingQty, nextQ.kioskStockQty)
+                      : 0;
+                    setQty(maxVal >= 50 ? 50 : Math.max(1, maxVal));
                     setSubmitError(null);
                   }}
                   className="h-12 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:bg-white focus:outline-none"
                 >
                   {farmerData.quotas.map((q) => (
                     <option key={q.fertilizerId} value={q.fertilizerId}>
-                      {q.fertilizerName} (Sisa: {q.remainingQty} sak)
+                      {q.fertilizerName} (Sisa: {formatKg(q.remainingQty)})
                     </option>
                   ))}
                 </select>
@@ -398,13 +386,13 @@ export default function KiosTebusPage() {
                   htmlFor="tebus-qty"
                   className="block text-sm font-medium text-[#1A1916] mb-1.5"
                 >
-                  Jumlah penebusan (sak) <span className="text-[#B91C1C]">*</span>
+                  Jumlah Penebusan (kg) <span className="text-[#B91C1C]">*</span>
                 </label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    aria-label="Kurangi jumlah sak"
-                    onClick={() => setQty((prev) => Math.max(1, prev - 1))}
+                    aria-label="Kurangi 10 kg"
+                    onClick={() => setQty((prev) => Math.max(1, prev - 10))}
                     className="btn-press inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
                   >
                     <Minus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -425,10 +413,12 @@ export default function KiosTebusPage() {
                   />
                   <button
                     type="button"
-                    aria-label="Tambah jumlah sak"
+                    aria-label="Tambah 10 kg"
                     onClick={() =>
                       setQty((prev) =>
-                        maxAllowedQty > 0 ? Math.min(maxAllowedQty, prev + 1) : prev + 1
+                        maxAllowedQty > 0
+                          ? Math.min(maxAllowedQty, prev + 10)
+                          : prev + 10
                       )
                     }
                     className="btn-press inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
@@ -438,11 +428,12 @@ export default function KiosTebusPage() {
                 </div>
                 {selectedQuota && (
                   <p className="mt-1.5 text-xs text-[#6E695E]">
-                    Maksimal ditebus sekarang:{" "}
+                    Maksimal ditebus:{" "}
                     <strong className="font-semibold tabular-nums text-[#1A1916]">
-                      {maxAllowedQty} sak
+                      {formatKg(maxAllowedQty)}
                     </strong>{" "}
-                    (kuota {selectedQuota.remainingQty}, stok kios {selectedQuota.kioskStockQty})
+                    (Kuota {formatKg(selectedQuota.remainingQty)}, Stok Kios{" "}
+                    {formatKg(selectedQuota.kioskStockQty)})
                   </p>
                 )}
               </div>
@@ -453,14 +444,14 @@ export default function KiosTebusPage() {
               <div className="p-4">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D]">
                   <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  Harga HET terkunci (read-only)
+                  Harga HET Terkunci (Read-Only)
                 </span>
                 <div className="mt-1.5 flex items-baseline gap-2">
                   <span className="text-xl font-semibold tabular-nums text-[#1A1916]">
                     {selectedQuota ? formatRupiah(selectedQuota.hetPrice) : "—"}
                   </span>
                   <span className="text-xs text-[#524E46]">
-                    / {selectedQuota?.unit ?? "Sak"}
+                    / {selectedQuota?.unit ?? "kg"}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[#524E46]">
@@ -470,11 +461,11 @@ export default function KiosTebusPage() {
 
               <div className="p-4 bg-white/80">
                 <span className="text-xs font-medium text-[#524E46]">
-                  Total pembayaran petani
+                  Total Pembayaran Petani
                 </span>
                 <div className="mt-1.5 flex items-baseline justify-between gap-2">
                   <span className="text-xs text-[#6E695E] tabular-nums">
-                    {qty} sak &times;{" "}
+                    {formatKg(qty)} &times;{" "}
                     {selectedQuota ? formatRupiah(selectedQuota.hetPrice) : "—"}
                   </span>
                   <span className="text-2xl font-semibold tabular-nums text-[#166534]">
@@ -490,7 +481,7 @@ export default function KiosTebusPage() {
                 htmlFor="tebus-proof-photo"
                 className="block text-sm font-medium text-[#1A1916] mb-1.5"
               >
-                Foto bukti serah terima bersama petani{" "}
+                Foto Bukti Serah Terima Bersama Petani{" "}
                 <span className="text-[#B91C1C]">*</span>
               </label>
               <div className="rounded-lg border border-dashed border-[#C7C1B5] bg-[#F7F5F0] p-5">
@@ -528,8 +519,8 @@ export default function KiosTebusPage() {
             >
               <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               {submitLoading
-                ? "Memproses transaksi..."
-                : `Konfirmasi penebusan (${formatRupiah(totalPrice)})`}
+                ? "Memproses Transaksi..."
+                : `Konfirmasi Penebusan (${formatRupiah(totalPrice)})`}
             </button>
           </form>
         </section>

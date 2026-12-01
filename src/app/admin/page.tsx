@@ -6,13 +6,14 @@ import { ArrowRight, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   DistributionChart,
+  StockCompositionChart,
   type DistributionRow,
 } from "@/components/admin/distribution-chart";
 import {
-  ACTIVE_SEASON,
   ANOMALY_RULE_LABELS,
   ANOMALY_STATUS_LABELS,
   formatDateTimeWIB,
+  formatKg,
   REPORT_CATEGORY_LABELS,
   REPORT_STATUS_LABELS,
 } from "@/lib/format";
@@ -79,14 +80,9 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-              Pengawasan distribusi pupuk
-            </h1>
-            <span className="rounded-md border border-[#D6D1C6] bg-white px-2 py-0.5 font-mono text-xs text-[#524E46]">
-              {ACTIVE_SEASON}
-            </span>
-          </div>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+            Pengawasan Distribusi Pupuk
+          </h1>
           <p className="mt-1 text-sm text-[#524E46]">
             Ringkasan penyaluran e-RDKK, radar anomali otomatis, dan laporan anonim seluruh wilayah.
           </p>
@@ -102,7 +98,7 @@ export default function AdminDashboardPage() {
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          Muat ulang
+          Muat Ulang
         </button>
       </div>
 
@@ -110,26 +106,22 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E4E0D8] rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
         <div className="p-5">
           <span className="text-xs font-medium text-[#6E695E]">
-            Total petani e-RDKK
+            Total Petani e-RDKK
           </span>
           <p className="mt-2 text-3xl font-semibold tabular-nums text-[#1A1916]">
             {loading ? "—" : stats?.kpi.totalFarmers ?? 0}
           </p>
-          <p className="mt-1 text-xs text-[#6E695E]">
-            Terdaftar musim {ACTIVE_SEASON}
-          </p>
+          <p className="mt-1 text-xs text-[#6E695E]">Penerima terdaftar aktif</p>
         </div>
 
         <div className="p-5">
           <span className="text-xs font-medium text-[#6E695E]">
-            Pupuk tersalurkan
+            Pupuk Tersalurkan
           </span>
           <p className="mt-2 text-3xl font-semibold tabular-nums text-[#166534]">
-            {loading ? "—" : `${stats?.kpi.totalDistributedSacks ?? 0} sak`}
+            {loading ? "—" : formatKg(stats?.kpi.totalDistributedSacks ?? 0)}
           </p>
-          <p className="mt-1 text-xs text-[#6E695E]">
-            Terverifikasi bukti foto dan HET
-          </p>
+          <p className="mt-1 text-xs text-[#6E695E]">Terverifikasi foto &amp; HET</p>
         </div>
 
         <Link
@@ -137,13 +129,13 @@ export default function AdminDashboardPage() {
           className="block p-5 hover:bg-[#F7F5F0]/70 transition-colors"
         >
           <span className="text-xs font-medium text-[#6E695E]">
-            Anomali aktif (OPEN)
+            Anomali Aktif
           </span>
           <p className="mt-2 text-3xl font-semibold tabular-nums text-[#B91C1C]">
             {loading ? "—" : stats?.kpi.openAnomaliesCount ?? 0}
           </p>
           <p className="mt-1 text-xs font-medium text-[#991B1B]">
-            Tinjau radar anomali &rarr;
+            Tinjau Radar Anomali &rarr;
           </p>
         </Link>
 
@@ -152,38 +144,47 @@ export default function AdminDashboardPage() {
           className="block p-5 hover:bg-[#F7F5F0]/70 transition-colors"
         >
           <span className="text-xs font-medium text-[#6E695E]">
-            Laporan anonim baru
+            Laporan Anonim Baru
           </span>
           <p className="mt-2 text-3xl font-semibold tabular-nums text-[#92400E]">
             {loading ? "—" : stats?.kpi.newReportsCount ?? 0}
           </p>
           <p className="mt-1 text-xs font-medium text-[#92400E]">
-            Buka tiket masuk &rarr;
+            Buka Tiket Masuk &rarr;
           </p>
         </Link>
       </div>
 
-      {/* Grafik Distribusi */}
+      {/* Grafik Variatif: Bar Chart (7 col) + Donut Chart (5 col) */}
       {stats && (
-        <DistributionChart
-          byFertilizer={stats.distributionByFertilizer}
-          byKiosk={stats.distributionByKiosk}
-        />
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <div className="xl:col-span-7">
+            <DistributionChart
+              byFertilizer={stats.distributionByFertilizer}
+              byKiosk={stats.distributionByKiosk}
+            />
+          </div>
+          <div className="xl:col-span-5">
+            <StockCompositionChart
+              byFertilizer={stats.distributionByFertilizer}
+              byKiosk={stats.distributionByKiosk}
+            />
+          </div>
+        </div>
       )}
 
       {/* 2 Daftar Ringkasan Cepat */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {/* 5 Anomali Terbaru */}
         <section className="rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#E4E0D8] bg-[#F3F0E8] px-5 py-3.5">
             <h2 className="text-sm font-semibold text-[#1A1916]">
-              5 anomali terbaru
+              5 Anomali Terbaru
             </h2>
             <Link
               href="/admin/anomali"
               className="inline-flex items-center gap-1 text-xs font-medium text-[#166534] hover:underline underline-offset-4"
             >
-              Lihat semua
+              Lihat Semua
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
@@ -224,17 +225,16 @@ export default function AdminDashboardPage() {
           </div>
         </section>
 
-        {/* 5 Laporan Anonim Terbaru */}
         <section className="rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#E4E0D8] bg-[#F3F0E8] px-5 py-3.5">
             <h2 className="text-sm font-semibold text-[#1A1916]">
-              5 laporan anonim terbaru
+              5 Laporan Anonim Terbaru
             </h2>
             <Link
               href="/admin/laporan"
               className="inline-flex items-center gap-1 text-xs font-medium text-[#166534] hover:underline underline-offset-4"
             >
-              Lihat semua
+              Lihat Semua
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
                     {r.locationDetail}
                   </p>
                   <p className="text-[11px] text-[#6E695E]">
-                    {r.kiosk ? `Kios: ${r.kiosk.name}` : "Oknum luar kios"} ·{" "}
+                    {r.kiosk ? `Kios: ${r.kiosk.name}` : "Oknum Luar Kios"} ·{" "}
                     {formatDateTimeWIB(r.createdAt)}
                   </p>
                 </div>

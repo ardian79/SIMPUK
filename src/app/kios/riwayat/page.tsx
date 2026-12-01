@@ -15,7 +15,7 @@ import {
   DigitalReceiptModal,
   type ReceiptData,
 } from "@/components/kios/digital-receipt-modal";
-import { formatDateTimeWIB, formatRupiah } from "@/lib/format";
+import { formatDateTimeWIB, formatKg, formatRupiah } from "@/lib/format";
 
 interface StockMutationItem {
   id: string;
@@ -75,10 +75,10 @@ export default function KiosRiwayatPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-            Riwayat transaksi dan mutasi stok
+            Riwayat Transaksi &amp; Mutasi Stok
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
-            Catatan penebusan petani dan buku kas stok keluar-masuk kios resmi.
+            Catatan penebusan petani dan buku kas stok keluar-masuk (kg).
           </p>
         </div>
         <button
@@ -91,7 +91,7 @@ export default function KiosRiwayatPage() {
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          Segarkan data
+          Segarkan Data
         </button>
       </div>
 
@@ -112,7 +112,7 @@ export default function KiosRiwayatPage() {
               : "text-[#524E46] hover:text-[#1A1916]"
           }`}
         >
-          Transaksi penebusan
+          Transaksi Penebusan
           <span className="font-mono text-xs text-[#6E695E] tabular-nums">
             {redemptions.length}
           </span>
@@ -128,23 +128,24 @@ export default function KiosRiwayatPage() {
               : "text-[#524E46] hover:text-[#1A1916]"
           }`}
         >
-          Mutasi stok
+          Mutasi Stok
           <span className="font-mono text-xs text-[#6E695E] tabular-nums">
             {mutations.length}
           </span>
         </button>
       </div>
 
-      {/* Tab 1: Transaksi Penebusan */}
+      {/* Tab 1: Transaksi Penebusan — Kolom Terpisah & Aksi Icon-Only */}
       {activeTab === "redemptions" && (
         <TableWrapper label="Daftar Transaksi Penebusan Kios">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
               <tr>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode struk dan waktu</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Struk</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8]">Petani</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8]">Pupuk</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Qty</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Jumlah</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Total HET</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
               </tr>
@@ -152,45 +153,35 @@ export default function KiosRiwayatPage() {
             <tbody className="divide-y divide-[#E4E0D8] bg-white">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[#6E695E]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[#6E695E]">
                     Memuat riwayat transaksi...
                   </td>
                 </tr>
               ) : redemptions.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[#6E695E]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[#6E695E]">
                     Belum ada transaksi penebusan tercatat.
                   </td>
                 </tr>
               ) : (
                 redemptions.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#F7F5F0]/60">
-                    <td className="px-4 py-3.5">
-                      <div className="font-mono text-xs font-medium text-[#1A1916]">
-                        {r.receiptCode}
-                      </div>
-                      <div className="text-xs text-[#6E695E]">
-                        {formatDateTimeWIB(r.createdAt)}
-                      </div>
+                  <tr key={r.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                    <td className="px-4 py-3.5 font-mono text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                      {r.receiptCode}
                     </td>
-                    <td className="px-4 py-3.5">
-                      <div className="font-medium text-[#1A1916]">
-                        {r.farmer.fullName}
-                      </div>
-                      <div className="font-mono text-xs text-[#6E695E]">
-                        {r.farmer.maskedNik}
-                      </div>
+                    <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                      {formatDateTimeWIB(r.createdAt)}
+                    </td>
+                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                      {r.farmer.fullName}
                     </td>
                     <td className="px-4 py-3.5">
                       <Badge variant="emerald">{r.fertilizer.code}</Badge>
-                      <div className="mt-1 text-xs text-[#524E46]">
-                        {r.fertilizer.name}
-                      </div>
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#1A1916]">
-                      {r.qty} sak
+                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#1A1916] whitespace-nowrap">
+                      {formatKg(r.qty)}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#166534]">
+                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
                       {formatRupiah(r.totalPrice)}
                     </td>
                     <td className="px-4 py-3.5 text-right">
@@ -198,18 +189,20 @@ export default function KiosRiwayatPage() {
                         <button
                           type="button"
                           onClick={() => setPhotoModalUrl(r.proofPhotoUrl)}
-                          className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-2.5 text-xs font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
+                          title="Lihat Foto Bukti"
+                          aria-label={`Lihat Foto ${r.receiptCode}`}
+                          className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
                         >
-                          <ImageIcon className="h-3.5 w-3.5 text-[#524E46]" strokeWidth={1.5} aria-hidden="true" />
-                          Foto
+                          <ImageIcon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                         </button>
                         <button
                           type="button"
                           onClick={() => setSelectedReceipt(r)}
-                          className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#166534]/25 bg-[#EEF5F0] px-2.5 text-xs font-medium text-[#14532D] hover:bg-[#E2EFE6] cursor-pointer"
+                          title="Cetak Ulang Struk"
+                          aria-label={`Cetak Struk ${r.receiptCode}`}
+                          className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#166534]/25 bg-[#EEF5F0] text-[#14532D] hover:bg-[#E2EFE6] cursor-pointer"
                         >
-                          <Printer className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                          Struk
+                          <Printer className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                         </button>
                       </div>
                     </td>
@@ -227,11 +220,11 @@ export default function KiosRiwayatPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
               <tr>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu (WIB)</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8]">Tipe</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8]">Pupuk</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Jumlah</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Keterangan dan referensi</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8]">Keterangan</th>
                 <th className="px-4 py-3 border-b border-[#E4E0D8]">Pencatat</th>
               </tr>
             </thead>
@@ -250,8 +243,8 @@ export default function KiosRiwayatPage() {
                 </tr>
               ) : (
                 mutations.map((m) => (
-                  <tr key={m.id} className="hover:bg-[#F7F5F0]/60">
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                  <tr key={m.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                    <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
                       {formatDateTimeWIB(m.createdAt)}
                     </td>
                     <td className="px-4 py-3.5">
@@ -267,28 +260,23 @@ export default function KiosRiwayatPage() {
                         </Badge>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 font-medium text-[#1A1916]">
-                      {m.fertilizer.name}
+                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                      {m.fertilizer.code}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums">
+                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums whitespace-nowrap">
                       <span
                         className={
                           m.type === "IN" ? "text-[#166534]" : "text-[#92400E]"
                         }
                       >
                         {m.type === "IN" ? "+" : "-"}
-                        {m.qty} sak
+                        {formatKg(m.qty)}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46]">
-                      <div>{m.note ?? "—"}</div>
-                      {m.referenceId && (
-                        <div className="font-mono text-[11px] text-[#6E695E]">
-                          Ref: {m.referenceId}
-                        </div>
-                      )}
+                    <td className="px-4 py-3.5 text-xs text-[#524E46] max-w-[260px] truncate">
+                      {m.note ?? "—"}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46]">
+                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
                       {m.createdBy}
                     </td>
                   </tr>

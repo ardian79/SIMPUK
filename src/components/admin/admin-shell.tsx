@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { getShortNickname } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 interface SidebarBadges {
@@ -32,8 +33,7 @@ const ADMIN_PAGE_TITLES: Record<string, string> = {
   "/admin/pupuk": "Master Pupuk & HET",
 };
 
-function getInitials(name?: string | null): string {
-  if (!name) return "AD";
+function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).slice(0, 2);
   return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "AD";
 }
@@ -62,8 +62,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   const pageTitle = ADMIN_PAGE_TITLES[pathname] ?? "Panel Admin Dinas";
-  const userName = session?.user?.name ?? "Admin Dinas";
-  const userEmail = session?.user?.email ?? "Admin Dinas Pertanian";
+  const nickname = getShortNickname(session?.user?.name, "Admin");
+  const roleLabel = "Admin Dinas";
 
   const navGroups = [
     {
@@ -72,14 +72,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         { href: "/admin", label: "Dashboard", icon: LayoutDashboard, badge: 0, tone: "muted" as const },
         {
           href: "/admin/anomali",
-          label: "Radar anomali",
+          label: "Radar Anomali",
           icon: ShieldAlert,
           badge: badges.openAnomaliesCount,
           tone: "danger" as const,
         },
         {
           href: "/admin/laporan",
-          label: "Laporan anonim",
+          label: "Laporan Anonim",
           icon: Megaphone,
           badge: badges.newReportsCount,
           tone: "warn" as const,
@@ -87,10 +87,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       ],
     },
     {
-      label: "Data induk",
+      label: "Data Induk",
       items: [
         { href: "/admin/petani", label: "Petani e-RDKK", icon: Users, badge: 0, tone: "muted" as const },
-        { href: "/admin/kios", label: "Kios & stok", icon: Store, badge: 0, tone: "muted" as const },
+        { href: "/admin/kios", label: "Kios & Stok", icon: Store, badge: 0, tone: "muted" as const },
         { href: "/admin/pupuk", label: "Pupuk & HET", icon: Tag, badge: 0, tone: "muted" as const },
       ],
     },
@@ -158,13 +158,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex bg-[#F7F5F0]">
       {/* Minimalist Left Sidebar (Desktop) */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E4E0D8] bg-white no-print">
-        <div className="flex h-16 items-center border-b border-[#E4E0D8] px-5">
+        <div className="flex h-16 items-center px-5">
           <Link href="/admin" className="rounded-lg py-1">
             <BrandLogo size="sm" subtitle="Panel Admin" />
           </Link>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-5">
+        <div className="flex-1 overflow-y-auto px-3 py-4">
           {renderSidebarLinks()}
         </div>
 
@@ -194,7 +194,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                aria-label="Tutup menu"
+                aria-label="Tutup Menu"
                 className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#524E46] hover:bg-[#F7F5F0] cursor-pointer"
               >
                 <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -219,42 +219,44 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        {/* Top Navbar: Judul di kiri, Profil di kanan */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E4E0D8] bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 no-print">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Buka menu admin"
-              className="btn-press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#1A1916] hover:bg-[#F7F5F0] lg:hidden cursor-pointer"
-            >
-              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <span className="text-base font-semibold tracking-[-0.015em] text-[#1A1916] truncate">
-              {pageTitle}
-            </span>
-          </div>
-
-          {/* Profil Admin di sebelah kanan */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="hidden sm:block text-right leading-tight min-w-0">
-              <p className="text-sm font-medium text-[#1A1916] truncate max-w-[200px]">
-                {userName}
-              </p>
-              <p className="text-xs text-[#6E695E] truncate max-w-[200px]">
-                {userEmail}
-              </p>
+        {/* Floating Capsule Top Navbar (Terpisah dari Sidebar) */}
+        <div className="sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8 no-print">
+          <header className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 rounded-2xl border border-[#E4E0D8] bg-white/95 backdrop-blur-md px-4 sm:px-6 shadow-[0_2px_12px_rgba(26,25,22,0.04)]">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Buka Menu Admin"
+                className="btn-press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#1A1916] hover:bg-[#F7F5F0] lg:hidden cursor-pointer"
+              >
+                <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+              <span className="text-base font-semibold tracking-[-0.015em] text-[#1A1916] truncate">
+                {pageTitle}
+              </span>
             </div>
-            <div
-              aria-label={`Profil ${userName}`}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#166534]/20 bg-[#EEF5F0] text-xs font-semibold text-[#14532D]"
-            >
-              {getInitials(userName)}
-            </div>
-          </div>
-        </header>
 
-        <main className="flex-1 p-5 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+            {/* Profil: Nama Panggilan + Role */}
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="hidden sm:block text-right leading-tight min-w-0">
+                <p className="text-sm font-semibold text-[#1A1916] truncate max-w-[180px]">
+                  {nickname}
+                </p>
+                <p className="text-xs text-[#6E695E] truncate max-w-[180px]">
+                  {roleLabel}
+                </p>
+              </div>
+              <div
+                aria-label={`Profil ${nickname} (${roleLabel})`}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#166534]/20 bg-[#EEF5F0] text-xs font-semibold text-[#14532D]"
+              >
+                {getInitials(nickname)}
+              </div>
+            </div>
+          </header>
+        </div>
+
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-[1440px] w-full mx-auto">
           {children}
         </main>
       </div>

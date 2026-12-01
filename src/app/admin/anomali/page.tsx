@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import {
-  ShieldAlert,
-  Eye,
-  RefreshCw,
-  CheckCircle2,
-} from "lucide-react";
+import { ShieldAlert, Eye, RefreshCw, CheckCircle2 } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
@@ -14,6 +9,7 @@ import {
   ANOMALY_RULE_LABELS,
   ANOMALY_STATUS_LABELS,
   formatDateTimeWIB,
+  formatKg,
   formatRupiah,
 } from "@/lib/format";
 
@@ -118,7 +114,7 @@ export default function AdminAnomaliPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-            Radar deteksi anomali otomatis
+            Radar Deteksi Anomali Otomatis
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
             Peringatan otomatis berbasis aturan{" "}
@@ -138,7 +134,7 @@ export default function AdminAnomaliPage() {
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          Muat ulang
+          Muat Ulang
         </button>
       </div>
 
@@ -154,37 +150,40 @@ export default function AdminAnomaliPage() {
 
       <div className="flex flex-wrap gap-2.5">
         <select
-          aria-label="Filter status anomali"
+          aria-label="Filter Status Anomali"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
         >
-          <option value="">Semua status</option>
+          <option value="">Semua Status</option>
           <option value="OPEN">Terbuka (OPEN)</option>
-          <option value="INVESTIGATING">Dalam investigasi</option>
+          <option value="INVESTIGATING">Dalam Investigasi</option>
           <option value="RESOLVED">Selesai</option>
-          <option value="FALSE_POSITIVE">Bukan pelanggaran</option>
+          <option value="FALSE_POSITIVE">Bukan Pelanggaran</option>
         </select>
 
         <select
-          aria-label="Filter tingkat keparahan"
+          aria-label="Filter Tingkat Keparahan"
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
           className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
         >
-          <option value="">Semua tingkat keparahan</option>
+          <option value="">Semua Tingkat Keparahan</option>
           <option value="RED">RED — Kritis</option>
           <option value="YELLOW">YELLOW — Peringatan</option>
         </select>
       </div>
 
+      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Peringatan Anomali Transaksi">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Tingkat dan aturan</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kios dan transaksi</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Keterangan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Tingkat</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Aturan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kios</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Struk</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8]">Status</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
             </tr>
@@ -192,45 +191,37 @@ export default function AdminAnomaliPage() {
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-[#6E695E]">
+                <td colSpan={7} className="px-4 py-8 text-center text-[#6E695E]">
                   Memuat radar anomali...
                 </td>
               </tr>
             ) : anomalies.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-[#6E695E]">
+                <td colSpan={7} className="px-4 py-8 text-center text-[#6E695E]">
                   Tidak ada peringatan anomali sesuai filter.
                 </td>
               </tr>
             ) : (
               anomalies.map((a) => (
-                <tr key={a.id} className="hover:bg-[#F7F5F0]/60">
-                  <td className="px-4 py-4">
+                <tr key={a.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                    {formatDateTimeWIB(a.createdAt)}
+                  </td>
+                  <td className="px-4 py-3.5">
                     <Badge variant={a.severity === "RED" ? "rose" : "amber"}>
-                      <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {a.severity}
                     </Badge>
-                    <div className="mt-1.5 text-xs font-semibold text-[#1A1916]">
-                      {ANOMALY_RULE_LABELS[a.ruleType] ?? a.ruleType}
-                    </div>
-                    <div className="text-xs text-[#6E695E]">
-                      {formatDateTimeWIB(a.createdAt)}
-                    </div>
                   </td>
-                  <td className="px-4 py-4">
-                    <div className="font-medium text-[#1A1916]">{a.kiosk.name}</div>
-                    <div className="font-mono text-xs text-[#6E695E]">
-                      {a.redemption.receiptCode}
-                    </div>
-                    <div className="text-xs text-[#524E46]">
-                      {a.redemption.farmer.fullName} · {a.redemption.qty} sak{" "}
-                      {a.redemption.fertilizer.code}
-                    </div>
+                  <td className="px-4 py-3.5 text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                    {ANOMALY_RULE_LABELS[a.ruleType] ?? a.ruleType}
                   </td>
-                  <td className="px-4 py-4 max-w-md text-xs text-[#524E46] leading-relaxed">
-                    {a.message}
+                  <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                    {a.kiosk.name}
                   </td>
-                  <td className="px-4 py-4">
+                  <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                    {a.redemption.receiptCode}
+                  </td>
+                  <td className="px-4 py-3.5">
                     <Badge
                       variant={
                         a.status === "OPEN"
@@ -245,14 +236,15 @@ export default function AdminAnomaliPage() {
                       {ANOMALY_STATUS_LABELS[a.status] ?? a.status}
                     </Badge>
                   </td>
-                  <td className="px-4 py-4 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => openDetail(a)}
-                      className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1A1916] px-3 text-xs font-medium text-white hover:bg-[#33302A] cursor-pointer"
+                      title="Periksa Anomali"
+                      aria-label={`Periksa ${a.redemption.receiptCode}`}
+                      className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
                     >
-                      <Eye className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      Periksa
+                      <Eye className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -265,7 +257,7 @@ export default function AdminAnomaliPage() {
       <Modal
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
-        title="Investigasi peringatan anomali"
+        title="Investigasi Peringatan Anomali"
         description={
           selected
             ? `${ANOMALY_RULE_LABELS[selected.ruleType]} · ${selected.redemption.receiptCode}`
@@ -291,7 +283,7 @@ export default function AdminAnomaliPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-xl border border-[#E4E0D8] bg-[#E4E0D8] overflow-hidden text-xs">
               <div className="bg-white p-3.5">
-                <span className="text-[#6E695E] block">Kios resmi</span>
+                <span className="text-[#6E695E] block">Kios Resmi</span>
                 <span className="font-semibold text-[#1A1916] mt-0.5 block">
                   {selected.kiosk.name}
                 </span>
@@ -309,14 +301,14 @@ export default function AdminAnomaliPage() {
               <div className="bg-white p-3.5">
                 <span className="text-[#6E695E] block">Transaksi</span>
                 <span className="font-semibold text-[#1A1916] mt-0.5 block">
-                  {selected.redemption.fertilizer.name} ({selected.redemption.qty} sak)
+                  {selected.redemption.fertilizer.name} ({formatKg(selected.redemption.qty)})
                 </span>
                 <span className="font-semibold text-[#166534] tabular-nums">
                   Total {formatRupiah(selected.redemption.totalPrice)}
                 </span>
               </div>
               <div className="bg-white p-3.5">
-                <span className="text-[#6E695E] block">Waktu transaksi</span>
+                <span className="text-[#6E695E] block">Waktu Transaksi</span>
                 <span className="font-semibold text-[#1A1916] mt-0.5 block">
                   {formatDateTimeWIB(selected.redemption.createdAt)}
                 </span>
@@ -325,7 +317,7 @@ export default function AdminAnomaliPage() {
 
             <div>
               <p className="text-xs font-medium text-[#524E46] mb-2">
-                Foto bukti serah terima di kios
+                Foto Bukti Serah Terima Di Kios
               </p>
               <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-3 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -346,7 +338,7 @@ export default function AdminAnomaliPage() {
                   htmlFor="anomaly-status-select"
                   className="block text-xs font-medium text-[#524E46] mb-1.5"
                 >
-                  Perbarui status penanganan
+                  Perbarui Status Penanganan
                 </label>
                 <select
                   id="anomaly-status-select"
@@ -357,13 +349,9 @@ export default function AdminAnomaliPage() {
                   className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm font-medium"
                 >
                   <option value="OPEN">OPEN — Terbuka</option>
-                  <option value="INVESTIGATING">
-                    INVESTIGATING — Dalam investigasi
-                  </option>
-                  <option value="RESOLVED">RESOLVED — Selesai ditindak</option>
-                  <option value="FALSE_POSITIVE">
-                    FALSE_POSITIVE — Bukan pelanggaran
-                  </option>
+                  <option value="INVESTIGATING">INVESTIGATING — Dalam Investigasi</option>
+                  <option value="RESOLVED">RESOLVED — Selesai Ditindak</option>
+                  <option value="FALSE_POSITIVE">FALSE_POSITIVE — Bukan Pelanggaran</option>
                 </select>
               </div>
 
@@ -380,7 +368,7 @@ export default function AdminAnomaliPage() {
                   disabled={saving}
                   className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
                 >
-                  {saving ? "Menyimpan..." : "Simpan status"}
+                  {saving ? "Menyimpan..." : "Simpan Status"}
                 </button>
               </div>
             </form>

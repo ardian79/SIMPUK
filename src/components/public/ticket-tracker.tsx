@@ -116,7 +116,7 @@ export function TicketTracker({
         <Reveal>
           <div className="text-center max-w-xl mx-auto mb-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-              Lacak status tiket laporan
+              Lacak Status Tiket Laporan
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#524E46]">
               Masukkan kode tiket Anda untuk memantau perkembangan verifikasi
@@ -133,7 +133,7 @@ export function TicketTracker({
                   htmlFor="ticket-code-input"
                   className="block text-sm font-medium text-[#1A1916]"
                 >
-                  Kode tiket laporan
+                  Kode Tiket Laporan
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1">
@@ -161,7 +161,7 @@ export function TicketTracker({
                     disabled={loading}
                     className="btn-press inline-flex h-12 shrink-0 items-center justify-center rounded-lg bg-[#166534] px-6 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
                   >
-                    {loading ? "Mencari..." : "Lacak tiket"}
+                    {loading ? "Mencari..." : "Lacak Tiket"}
                   </button>
                 </div>
               </form>

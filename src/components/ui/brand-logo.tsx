@@ -8,20 +8,17 @@ interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
   showWordmark?: boolean;
   subtitle?: string;
+  /** true = gunakan logo-putih.png (untuk background gelap/hero), false = gunakan logo-hitam.png */
   inverted?: boolean;
   className?: string;
 }
 
 const sizeMap = {
-  sm: { box: "h-8 w-8 rounded-lg", icon: "h-4 w-4", text: "text-[15px]" },
-  md: { box: "h-9 w-9 rounded-lg", icon: "h-4.5 w-4.5", text: "text-base" },
-  lg: { box: "h-10 w-10 rounded-xl", icon: "h-5 w-5", text: "text-lg" },
+  sm: { box: "h-8 w-8", icon: "h-4 w-4", text: "text-[15px]" },
+  md: { box: "h-9 w-9", icon: "h-5 w-5", text: "text-base" },
+  lg: { box: "h-10 w-10", icon: "h-5 w-5", text: "text-lg" },
 };
 
-/**
- * Slot logo kustom SIMPUK.
- * Letakkan logo Anda di `public/images/logo.png` agar otomatis menggantikan ikon default.
- */
 export function BrandLogo({
   size = "sm",
   showWordmark = true,
@@ -29,33 +26,29 @@ export function BrandLogo({
   inverted = false,
   className,
 }: BrandLogoProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const logoSrc = inverted ? "/images/logo-putih.png" : "/images/logo-hitam.png";
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const s = sizeMap[size];
+  const hasFailed = Boolean(failedSrcs[logoSrc]);
 
   return (
     <span className={cn("inline-flex items-center gap-2.5 min-w-0", className)}>
-      {!imgFailed ? (
-        <span
-          className={cn(
-            "relative flex shrink-0 items-center justify-center overflow-hidden transition-colors",
-            s.box,
-            inverted
-              ? "bg-white/15 ring-1 ring-white/25"
-              : "bg-white ring-1 ring-[#E4E0D8]"
-          )}
-        >
+      {!hasFailed ? (
+        <span className={cn("relative flex shrink-0 items-center justify-center", s.box)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/logo.png"
+            src={logoSrc}
             alt="Logo SIMPUK"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-contain p-1"
+            onError={() =>
+              setFailedSrcs((prev) => ({ ...prev, [logoSrc]: true }))
+            }
+            className="h-full w-full object-contain"
           />
         </span>
       ) : (
         <span
           className={cn(
-            "flex shrink-0 items-center justify-center transition-colors",
+            "flex shrink-0 items-center justify-center rounded-lg",
             s.box,
             inverted
               ? "bg-white/15 text-white ring-1 ring-white/25"
@@ -70,7 +63,7 @@ export function BrandLogo({
         <span className="leading-tight min-w-0">
           <span
             className={cn(
-              "block font-semibold tracking-[-0.015em] truncate",
+              "block font-semibold tracking-[-0.015em] truncate transition-colors duration-300",
               s.text,
               inverted ? "text-white" : "text-[#1A1916]"
             )}
@@ -80,7 +73,7 @@ export function BrandLogo({
           {subtitle && (
             <span
               className={cn(
-                "block text-[11px] truncate",
+                "block text-[11px] truncate transition-colors duration-300",
                 inverted ? "text-white/75" : "text-[#6E695E]"
               )}
             >

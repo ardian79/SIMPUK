@@ -9,8 +9,8 @@ const stockInSchema = z.object({
   fertilizerId: z.string().min(1, "Pilih jenis pupuk."),
   qty: z.coerce
     .number()
-    .int("Jumlah sak harus berupa bilangan bulat.")
-    .min(1, "Jumlah alokasi stok minimal 1 sak."),
+    .int("Jumlah pupuk harus berupa bilangan bulat (kg).")
+    .min(1, "Jumlah alokasi stok minimal 1 kg."),
   referenceId: z.string().trim().max(100).optional().nullable(),
   note: z.string().trim().max(300).optional().nullable(),
 });

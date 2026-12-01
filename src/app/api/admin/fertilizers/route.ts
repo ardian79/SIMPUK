@@ -7,7 +7,7 @@ const createFertilizerSchema = z.object({
   code: z.string().trim().min(2, "Kode pupuk minimal 2 karakter.").toUpperCase(),
   name: z.string().trim().min(3, "Nama pupuk wajib diisi."),
   hetPrice: z.coerce.number().int().positive("Harga HET harus lebih dari Rp0."),
-  unit: z.string().trim().min(2).default("Sak (50kg)"),
+  unit: z.string().trim().min(2).default("kg"),
 });
 
 const updateFertilizerSchema = z.object({

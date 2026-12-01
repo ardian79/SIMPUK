@@ -202,7 +202,7 @@ export async function PATCH(request: NextRequest) {
 
         if (existingQuota && q.allocatedQty < existingQuota.redeemedQty) {
           throw new Error(
-            `Alokasi kuota tidak boleh lebih kecil dari jumlah yang sudah ditebus (${existingQuota.redeemedQty} sak).`
+            `Alokasi kuota tidak boleh lebih kecil dari jumlah yang sudah ditebus (${existingQuota.redeemedQty} kg).`
           );
         }
 

@@ -2,14 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ShoppingCart,
-  ArrowRight,
-  MapPin,
-  RefreshCw,
-} from "lucide-react";
+import { ShoppingCart, ArrowRight, MapPin, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { formatRupiah } from "@/lib/format";
+import { formatKg, formatRupiah } from "@/lib/format";
 
 interface StockItem {
   id: string;
@@ -94,16 +89,16 @@ export default function KiosDashboardPage() {
           className="btn-press inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#166534] px-5 text-sm font-medium text-white hover:bg-[#14532D]"
         >
           <ShoppingCart className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          Proses penebusan baru
+          Proses Penebusan Baru
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </div>
 
-      {/* Ringkasan Transaksi Hari Ini (Hairline Ledger Strip) */}
+      {/* Ringkasan Transaksi Hari Ini */}
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-semibold text-[#1A1916]">
-            Ringkasan transaksi hari ini (WIB)
+            Ringkasan Transaksi Hari Ini (WIB)
           </h2>
           <button
             type="button"
@@ -122,7 +117,7 @@ export default function KiosDashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E4E0D8] rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
           <div className="p-5">
             <span className="text-xs font-medium text-[#6E695E]">
-              Jumlah transaksi
+              Jumlah Transaksi
             </span>
             <p className="mt-2 text-3xl font-semibold tabular-nums text-[#1A1916]">
               {loading ? "—" : data?.todaySummary.txCount ?? 0}
@@ -132,17 +127,17 @@ export default function KiosDashboardPage() {
 
           <div className="p-5">
             <span className="text-xs font-medium text-[#6E695E]">
-              Pupuk tersalurkan
+              Pupuk Tersalurkan
             </span>
             <p className="mt-2 text-3xl font-semibold tabular-nums text-[#1A1916]">
-              {loading ? "—" : `${data?.todaySummary.totalSacks ?? 0} sak`}
+              {loading ? "—" : formatKg(data?.todaySummary.totalSacks ?? 0)}
             </p>
             <p className="mt-1 text-xs text-[#6E695E]">Total keluar hari ini</p>
           </div>
 
           <div className="p-5">
             <span className="text-xs font-medium text-[#6E695E]">
-              Nilai penebusan HET
+              Nilai Penebusan HET
             </span>
             <p className="mt-2 text-3xl font-semibold tabular-nums text-[#166534]">
               {loading ? "—" : formatRupiah(data?.todaySummary.totalRevenue ?? 0)}
@@ -156,13 +151,13 @@ export default function KiosDashboardPage() {
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-semibold text-[#1A1916]">
-            Saldo stok kios saat ini
+            Saldo Stok Kios Saat Ini
           </h2>
           <Link
             href="/kios/riwayat"
             className="text-xs font-medium text-[#166534] hover:underline underline-offset-4"
           >
-            Lihat buku kas mutasi &rarr;
+            Lihat Buku Kas Mutasi &rarr;
           </Link>
         </div>
 
@@ -179,22 +174,22 @@ export default function KiosDashboardPage() {
             data.stocks.map((s) => (
               <div
                 key={s.id}
-                className="rounded-xl border border-[#E4E0D8] bg-white p-6 flex items-center justify-between gap-4"
+                className="rounded-xl border border-[#E4E0D8] bg-white p-6 flex items-center justify-between gap-4 card-lift"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="rounded-md border border-[#166534]/20 bg-[#EEF5F0] px-2 py-0.5 font-mono text-xs font-medium text-[#14532D]">
                       {s.fertilizer.code}
                     </span>
-                    {s.currentQty <= 15 && (
-                      <Badge variant="amber">Stok menipis</Badge>
+                    {s.currentQty <= 750 && (
+                      <Badge variant="amber">Stok Menipis</Badge>
                     )}
                   </div>
                   <h3 className="text-base font-semibold text-[#1A1916]">
                     {s.fertilizer.name}
                   </h3>
                   <p className="mt-1 text-xs text-[#6E695E]">
-                    HET resmi{" "}
+                    HET Resmi{" "}
                     <span className="font-medium tabular-nums text-[#1A1916]">
                       {formatRupiah(s.fertilizer.hetPrice)}
                     </span>{" "}
@@ -203,10 +198,9 @@ export default function KiosDashboardPage() {
                 </div>
                 <div className="text-right shrink-0 tabular-nums">
                   <div className="text-xs text-[#6E695E]">Tersedia</div>
-                  <div className="mt-0.5 text-3xl font-semibold text-[#1A1916]">
-                    {s.currentQty}
+                  <div className="mt-0.5 text-2xl sm:text-3xl font-semibold text-[#1A1916]">
+                    {formatKg(s.currentQty)}
                   </div>
-                  <div className="text-xs text-[#6E695E]">sak</div>
                 </div>
               </div>
             ))

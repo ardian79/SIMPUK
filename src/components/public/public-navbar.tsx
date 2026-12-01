@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const SECTION_LINKS = [
   { id: "hero", label: "Beranda" },
   { id: "cek-kuota", label: "Cek Kuota" },
-  { id: "het-stok", label: "HET & Stok" },
+  { id: "het-stok", label: "Stok" },
   { id: "lapor", label: "Lapor" },
   { id: "lacak", label: "Lacak Tiket" },
 ] as const;
@@ -20,21 +20,35 @@ export function PublicNavbar() {
   const router = useRouter();
   const isHome = pathname === "/";
 
-  const [scrolled, setScrolled] = useState(false);
+  const [inHero, setInHero] = useState(true);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Track scroll position to switch transparent hero nav -> crisp solid bar
+  // Transparan selama berada di Hero section, menjadi putih saat masuk section berikutnya
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!isHome) return;
 
-  // Active section scroll-spy on landing page
+    const updateHeroState = () => {
+      const heroEl = document.getElementById("hero");
+      if (!heroEl) {
+        setInHero(false);
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      // Tetap transparan selama bagian bawah hero masih melewati tinggi navbar (64px)
+      setInHero(rect.bottom > 64);
+    };
+
+    updateHeroState();
+    window.addEventListener("scroll", updateHeroState, { passive: true });
+    window.addEventListener("resize", updateHeroState, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeroState);
+      window.removeEventListener("resize", updateHeroState);
+    };
+  }, [isHome]);
+
+  // Active section scroll-spy pada landing page
   useEffect(() => {
     if (!isHome) return;
 
@@ -68,7 +82,11 @@ export function PublicNavbar() {
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
           setActiveSection(sectionId);
-          window.history.replaceState(null, "", sectionId === "hero" ? "/" : `/#${sectionId}`);
+          window.history.replaceState(
+            null,
+            "",
+            sectionId === "hero" ? "/" : `/#${sectionId}`
+          );
         }
       } else {
         e.preventDefault();
@@ -78,15 +96,15 @@ export function PublicNavbar() {
     [isHome, router]
   );
 
-  const overHero = isHome && !scrolled && !mobileOpen;
+  const overHero = isHome && inHero && !mobileOpen;
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-colors duration-300 no-print",
         overHero
-          ? "bg-transparent border-b border-white/10"
-          : "bg-white/95 backdrop-blur-md border-b border-[#E4E0D8]"
+          ? "bg-transparent border-b border-transparent"
+          : "bg-white border-b border-[#E4E0D8]"
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -113,7 +131,7 @@ export function PublicNavbar() {
                   overHero
                     ? active
                       ? "bg-white/15 text-white"
-                      : "text-white/80 hover:bg-white/10 hover:text-white"
+                      : "text-white/85 hover:bg-white/10 hover:text-white"
                     : active
                       ? "bg-[#EEF5F0] text-[#14532D]"
                       : "text-[#524E46] hover:bg-[#EFECE4]/70 hover:text-[#1A1916]"
@@ -128,11 +146,14 @@ export function PublicNavbar() {
         <div className="hidden md:flex items-center">
           <Link
             href="/login"
+            aria-current={pathname === "/login" ? "page" : undefined}
             className={cn(
               "btn-press inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-medium",
               overHero
-                ? "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
-                : "bg-[#166534] text-white hover:bg-[#14532D]"
+                ? "border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
+                : pathname === "/login"
+                  ? "bg-[#14532D] text-white"
+                  : "bg-[#166534] text-white hover:bg-[#14532D]"
             )}
           >
             <LogIn className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

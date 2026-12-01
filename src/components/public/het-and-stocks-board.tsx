@@ -5,7 +5,7 @@ import { Search, MapPin, RefreshCw, Lock } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Reveal } from "@/components/ui/reveal";
-import { formatRupiah } from "@/lib/format";
+import { formatKg, formatRupiah } from "@/lib/format";
 
 interface FertilizerInfo {
   id: string;
@@ -86,7 +86,7 @@ export function HetAndStocksBoard() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-                Harga HET resmi dan stok kios
+                Harga HET Resmi &amp; Stok Kios
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#524E46]">
                 Pantau harga acuan pemerintah dan ketersediaan stok pupuk di
@@ -104,7 +104,7 @@ export function HetAndStocksBoard() {
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-              Muat ulang
+              Muat Ulang
             </button>
           </div>
         </Reveal>
@@ -125,7 +125,7 @@ export function HetAndStocksBoard() {
             <div className="rounded-xl border border-[#E4E0D8] bg-white divide-y divide-[#E4E0D8] overflow-hidden card-lift">
               <div className="flex items-center justify-between bg-[#FBFBF9] px-5 py-3">
                 <span className="text-xs font-semibold text-[#1A1916]">
-                  Daftar HET pemerintah
+                  Daftar HET Pemerintah
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-[#166534]">
                   <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
@@ -153,13 +153,12 @@ export function HetAndStocksBoard() {
                       <h3 className="text-sm font-medium text-[#1A1916]">
                         {f.name}
                       </h3>
-                      <p className="text-xs text-[#6E695E]">{f.unit}</p>
                     </div>
                     <div className="text-right shrink-0 tabular-nums">
                       <div className="text-lg font-semibold text-[#166534]">
                         {formatRupiah(f.hetPrice)}
                       </div>
-                      <div className="text-xs text-[#6E695E]">per sak</div>
+                      <div className="text-xs text-[#6E695E]">per {f.unit}</div>
                     </div>
                   </div>
                 ))
@@ -195,7 +194,10 @@ export function HetAndStocksBoard() {
                 <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
                   <tr>
                     <th className="px-4 py-3 border-b border-[#E4E0D8]">
-                      Kios resmi dan lokasi
+                      Kios Resmi
+                    </th>
+                    <th className="px-4 py-3 border-b border-[#E4E0D8]">
+                      Desa
                     </th>
                     {fertilizers.map((f) => (
                       <th
@@ -211,7 +213,7 @@ export function HetAndStocksBoard() {
                   {loading ? (
                     <tr>
                       <td
-                        colSpan={Math.max(2, fertilizers.length + 1)}
+                        colSpan={Math.max(3, fertilizers.length + 2)}
                         className="px-4 py-8 text-center text-[#6E695E]"
                       >
                         Memuat data stok kios...
@@ -220,7 +222,7 @@ export function HetAndStocksBoard() {
                   ) : filteredKiosks.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={Math.max(2, fertilizers.length + 1)}
+                        colSpan={Math.max(3, fertilizers.length + 2)}
                         className="px-4 py-8 text-center text-[#6E695E]"
                       >
                         Tidak ditemukan kios resmi yang cocok dengan pencarian Anda.
@@ -233,44 +235,36 @@ export function HetAndStocksBoard() {
                       );
                       return (
                         <tr key={kiosk.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                          <td className="px-4 py-4">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-medium text-[#1A1916]">
-                                {kiosk.name}
-                              </span>
-                              <span className="font-mono text-[11px] text-[#6E695E]">
-                                {kiosk.code}
-                              </span>
-                            </div>
-                            <div className="mt-1 flex items-center gap-1.5 text-xs text-[#524E46]">
+                          <td className="px-4 py-3.5 font-medium text-[#1A1916]">
+                            {kiosk.name}
+                          </td>
+                          <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5">
                               <MapPin
                                 className="h-3.5 w-3.5 text-[#166534] shrink-0"
                                 strokeWidth={1.5}
                                 aria-hidden="true"
                               />
-                              {kiosk.village}, {kiosk.district}
-                            </div>
-                            <div className="mt-0.5 text-xs text-[#6E695E]">
-                              {kiosk.address}
-                            </div>
+                              {kiosk.village}
+                            </span>
                           </td>
                           {fertilizers.map((f) => {
                             const qty = stockByFert.get(f.id) ?? 0;
                             return (
                               <td
                                 key={f.id}
-                                className="px-4 py-4 text-right align-top tabular-nums whitespace-nowrap"
+                                className="px-4 py-3.5 text-right tabular-nums whitespace-nowrap"
                               >
                                 <span
                                   className={
-                                    qty > 15
+                                    qty > 750
                                       ? "font-semibold text-[#166534]"
                                       : qty > 0
                                         ? "font-semibold text-[#92400E]"
                                         : "font-semibold text-[#B91C1C]"
                                   }
                                 >
-                                  {qty} sak
+                                  {formatKg(qty)}
                                 </span>
                               </td>
                             );

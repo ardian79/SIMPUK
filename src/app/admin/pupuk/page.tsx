@@ -24,8 +24,8 @@ export default function AdminPupukPage() {
   const [editing, setEditing] = useState<FertilizerRow | null>(null);
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
-  const [hetPrice, setHetPrice] = useState("112500");
-  const [unit, setUnit] = useState("Sak (50kg)");
+  const [hetPrice, setHetPrice] = useState("2250");
+  const [unit, setUnit] = useState("kg");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,8 +53,8 @@ export default function AdminPupukPage() {
     setEditing(null);
     setCode("");
     setName("");
-    setHetPrice("112500");
-    setUnit("Sak (50kg)");
+    setHetPrice("2250");
+    setUnit("kg");
     setError(null);
     setModalOpen(true);
   };
@@ -102,10 +102,10 @@ export default function AdminPupukPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-            Master pupuk dan harga HET resmi
+            Master Pupuk &amp; Harga HET Resmi
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
-            Atur daftar jenis pupuk bersubsidi dan Harga Eceran Tertinggi yang dikunci otomatis di kasir kios.
+            Atur daftar jenis pupuk bersubsidi dan Harga Eceran Tertinggi per kg yang dikunci otomatis.
           </p>
         </div>
 
@@ -115,16 +115,15 @@ export default function AdminPupukPage() {
           className="btn-press inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
         >
           <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          Tambah jenis pupuk
+          Tambah Jenis Pupuk
         </button>
       </div>
 
       <div className="flex items-start gap-2.5 rounded-lg border border-[#166534]/20 bg-[#EEF5F0]/70 p-4 text-xs text-[#14532D] leading-relaxed">
         <Info className="h-4 w-4 shrink-0 text-[#166534] mt-0.5" strokeWidth={1.75} aria-hidden="true" />
         <span>
-          <strong>Integritas riwayat:</strong> Perubahan harga HET hanya berlaku
-          untuk transaksi penebusan baru. Seluruh transaksi sebelumnya tetap
-          menyimpan snapshot harga HET saat transaksi tercatat.
+          <strong>Integritas Riwayat:</strong> Perubahan harga HET hanya berlaku
+          untuk transaksi penebusan baru dan tidak mengubah riwayat transaksi lama.
         </span>
       </div>
 
@@ -133,10 +132,10 @@ export default function AdminPupukPage() {
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
               <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama pupuk</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Pupuk</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8]">Satuan</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET terkunci</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Diperbarui (WIB)</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET Terkunci</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Diperbarui</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
             </tr>
           </thead>
@@ -149,31 +148,32 @@ export default function AdminPupukPage() {
               </tr>
             ) : (
               fertilizers.map((f) => (
-                <tr key={f.id} className="hover:bg-[#F7F5F0]/60">
-                  <td className="px-4 py-4">
+                <tr key={f.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                  <td className="px-4 py-3.5">
                     <Badge variant="emerald" className="font-mono">{f.code}</Badge>
                   </td>
-                  <td className="px-4 py-4 font-medium text-[#1A1916]">
+                  <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
                     {f.name}
                   </td>
-                  <td className="px-4 py-4 text-[#524E46]">{f.unit}</td>
-                  <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-xs text-[#524E46]">{f.unit}</td>
+                  <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
                     <span className="inline-flex items-center gap-1.5">
                       <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {formatRupiah(f.hetPrice)}
                     </span>
                   </td>
-                  <td className="px-4 py-4 text-xs text-[#6E695E]">
+                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
                     {formatDateTimeWIB(f.updatedAt)}
                   </td>
-                  <td className="px-4 py-4 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => openEdit(f)}
-                      className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3 text-xs font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
+                      title="Ubah Harga HET"
+                      aria-label={`Edit ${f.name}`}
+                      className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
                     >
-                      <Pencil className="h-3.5 w-3.5 text-[#524E46]" strokeWidth={1.5} aria-hidden="true" />
-                      Ubah HET
+                      <Pencil className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -186,7 +186,7 @@ export default function AdminPupukPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editing ? `Edit pupuk dan HET (${editing.code})` : "Tambah jenis pupuk"}
+        title={editing ? `Edit Pupuk & HET (${editing.code})` : "Tambah Jenis Pupuk"}
         maxWidthClass="max-w-md"
       >
         {error && (
@@ -202,7 +202,7 @@ export default function AdminPupukPage() {
         <form onSubmit={handleSave} className="space-y-4">
           <div>
             <label htmlFor="fert-code" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Kode pupuk *
+              Kode Pupuk *
             </label>
             <input
               id="fert-code"
@@ -218,7 +218,7 @@ export default function AdminPupukPage() {
 
           <div>
             <label htmlFor="fert-name" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Nama pupuk bersubsidi *
+              Nama Pupuk Bersubsidi *
             </label>
             <input
               id="fert-name"
@@ -233,13 +233,13 @@ export default function AdminPupukPage() {
 
           <div>
             <label htmlFor="fert-het" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Harga HET resmi (Rupiah per sak) *
+              Harga HET Resmi (Rupiah per kg) *
             </label>
             <input
               id="fert-het"
               type="number"
-              min={1000}
-              step={500}
+              min={100}
+              step={50}
               required
               value={hetPrice}
               onChange={(e) => setHetPrice(e.target.value)}

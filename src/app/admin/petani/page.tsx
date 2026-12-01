@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import {
-  Search,
-  UserPlus,
-  Pencil,
-  AlertCircle,
-  MapPin,
-} from "lucide-react";
+import { Search, UserPlus, Pencil, AlertCircle } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
-import { ACTIVE_SEASON } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg } from "@/lib/format";
 
 interface FertilizerRef {
   id: string;
@@ -97,7 +91,7 @@ export default function AdminPetaniPage() {
     setCommodity("Padi");
     const initialQuotas: Record<string, number> = {};
     fertilizers.forEach((f) => {
-      initialQuotas[f.id] = 4;
+      initialQuotas[f.id] = 200;
     });
     setQuotaInputs(initialQuotas);
     setFormError(null);
@@ -177,16 +171,11 @@ export default function AdminPetaniPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-              Master petani e-RDKK dan kuota
-            </h1>
-            <span className="rounded-md border border-[#D6D1C6] bg-white px-2 py-0.5 font-mono text-xs text-[#524E46]">
-              {ACTIVE_SEASON}
-            </span>
-          </div>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+            Master Petani e-RDKK &amp; Kuota
+          </h1>
           <p className="mt-1 text-sm text-[#524E46]">
-            Kelola data penerima pupuk bersubsidi dan alokasi kuota per jenis pupuk.
+            Kelola data penerima pupuk bersubsidi dan alokasi kuota (kg) per jenis pupuk.
           </p>
         </div>
 
@@ -196,7 +185,7 @@ export default function AdminPetaniPage() {
           className="btn-press inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
         >
           <UserPlus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          Tambah petani
+          Tambah Petani
         </button>
       </div>
 
@@ -210,7 +199,7 @@ export default function AdminPetaniPage() {
               aria-hidden="true"
             />
             <label htmlFor="admin-farmer-search" className="sr-only">
-              Cari NIK atau nama petani
+              Cari NIK atau Nama Petani
             </label>
             <input
               id="admin-farmer-search"
@@ -222,12 +211,12 @@ export default function AdminPetaniPage() {
             />
           </div>
           <select
-            aria-label="Filter desa"
+            aria-label="Filter Desa"
             value={villageFilter}
             onChange={(e) => setVillageFilter(e.target.value)}
             className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
           >
-            <option value="">Semua desa</option>
+            <option value="">Semua Desa</option>
             {villages.map((v) => (
               <option key={v} value={v}>
                 {v}
@@ -237,19 +226,21 @@ export default function AdminPetaniPage() {
         </div>
       </search>
 
-      {/* Tabel Petani */}
+      {/* Tabel Minimalis: 1 Informasi Per Kolom */}
       <TableWrapper label="Daftar Master Petani e-RDKK">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Petani dan NIK</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Wilayah dan lahan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Petani</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">NIK</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Desa</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Komoditas</th>
               {fertilizers.map((f) => (
                 <th
                   key={f.id}
                   className="px-4 py-3 border-b border-[#E4E0D8] text-right font-mono"
                 >
-                  {f.code}
+                  Sisa {f.code}
                 </th>
               ))}
               <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
@@ -259,7 +250,7 @@ export default function AdminPetaniPage() {
             {loading ? (
               <tr>
                 <td
-                  colSpan={fertilizers.length + 3}
+                  colSpan={fertilizers.length + 5}
                   className="px-4 py-8 text-center text-[#6E695E]"
                 >
                   Memuat data petani...
@@ -268,7 +259,7 @@ export default function AdminPetaniPage() {
             ) : farmers.length === 0 ? (
               <tr>
                 <td
-                  colSpan={fertilizers.length + 3}
+                  colSpan={fertilizers.length + 5}
                   className="px-4 py-8 text-center text-[#6E695E]"
                 >
                   Tidak ada data petani yang cocok.
@@ -280,23 +271,18 @@ export default function AdminPetaniPage() {
                   farmer.quotas.map((q) => [q.fertilizerId, q])
                 );
                 return (
-                  <tr key={farmer.id} className="hover:bg-[#F7F5F0]/60">
-                    <td className="px-4 py-3.5">
-                      <div className="font-medium text-[#1A1916]">
-                        {farmer.fullName}
-                      </div>
-                      <div className="font-mono text-xs text-[#6E695E]">
-                        {farmer.nik}
-                      </div>
+                  <tr key={farmer.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                      {farmer.fullName}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46]">
-                      <div className="flex items-center gap-1.5 font-medium text-[#1A1916]">
-                        <MapPin className="h-3.5 w-3.5 text-[#166534]" strokeWidth={1.5} aria-hidden="true" />
-                        {farmer.village}, {farmer.district}
-                      </div>
-                      <div className="text-[#6E695E] mt-0.5">
-                        {farmer.commodity} · {farmer.landAreaHa} Ha
-                      </div>
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                      {farmer.nik}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                      {farmer.village}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                      {farmer.commodity}
                     </td>
                     {fertilizers.map((f) => {
                       const q = quotaMap.get(f.id);
@@ -307,13 +293,11 @@ export default function AdminPetaniPage() {
                         <td
                           key={f.id}
                           className="px-4 py-3.5 text-right tabular-nums whitespace-nowrap"
+                          title={`Alokasi ${formatKg(allocated)} · Ditebus ${formatKg(redeemed)}`}
                         >
-                          <div className="font-semibold text-[#1A1916]">
-                            {remaining} / {allocated} sak
-                          </div>
-                          <div className="text-xs text-[#6E695E]">
-                            Ditebus {redeemed}
-                          </div>
+                          <span className="font-semibold text-[#1A1916]">
+                            {formatKg(remaining)}
+                          </span>
                         </td>
                       );
                     })}
@@ -321,10 +305,11 @@ export default function AdminPetaniPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(farmer)}
-                        className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3 text-xs font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
+                        title="Edit Petani & Kuota"
+                        aria-label={`Edit ${farmer.fullName}`}
+                        className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
                       >
-                        <Pencil className="h-3.5 w-3.5 text-[#524E46]" strokeWidth={1.5} aria-hidden="true" />
-                        Edit
+                        <Pencil className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -339,8 +324,8 @@ export default function AdminPetaniPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editingFarmer ? "Edit petani dan alokasi kuota" : "Tambah petani e-RDKK"}
-        description={`Pengaturan data penerima dan kuota pupuk musim ${ACTIVE_SEASON}.`}
+        title={editingFarmer ? "Edit Petani & Alokasi Kuota" : "Tambah Petani e-RDKK"}
+        description={`Pengaturan data penerima dan kuota pupuk (kg) musim ${ACTIVE_SEASON}.`}
         maxWidthClass="max-w-xl"
       >
         {formError && (
@@ -356,11 +341,8 @@ export default function AdminPetaniPage() {
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label
-                htmlFor="farmer-nik"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
-                NIK (16 digit) *
+              <label htmlFor="farmer-nik" className="block text-xs font-medium text-[#524E46] mb-1.5">
+                NIK (16 Digit) *
               </label>
               <input
                 id="farmer-nik"
@@ -379,11 +361,8 @@ export default function AdminPetaniPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="farmer-name"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
-                Nama lengkap *
+              <label htmlFor="farmer-name" className="block text-xs font-medium text-[#524E46] mb-1.5">
+                Nama Lengkap *
               </label>
               <input
                 id="farmer-name"
@@ -396,10 +375,7 @@ export default function AdminPetaniPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="farmer-village"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
+              <label htmlFor="farmer-village" className="block text-xs font-medium text-[#524E46] mb-1.5">
                 Desa *
               </label>
               <input
@@ -413,10 +389,7 @@ export default function AdminPetaniPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="farmer-district"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
+              <label htmlFor="farmer-district" className="block text-xs font-medium text-[#524E46] mb-1.5">
                 Kecamatan *
               </label>
               <input
@@ -430,11 +403,8 @@ export default function AdminPetaniPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="farmer-land"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
-                Luas lahan (Ha) *
+              <label htmlFor="farmer-land" className="block text-xs font-medium text-[#524E46] mb-1.5">
+                Luas Lahan (Ha) *
               </label>
               <input
                 id="farmer-land"
@@ -449,11 +419,8 @@ export default function AdminPetaniPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="farmer-commodity"
-                className="block text-xs font-medium text-[#524E46] mb-1.5"
-              >
-                Komoditas utama *
+              <label htmlFor="farmer-commodity" className="block text-xs font-medium text-[#524E46] mb-1.5">
+                Komoditas Utama *
               </label>
               <input
                 id="farmer-commodity"
@@ -469,7 +436,7 @@ export default function AdminPetaniPage() {
 
           <div className="border-t border-[#E4E0D8] pt-4">
             <p className="text-xs font-semibold text-[#1A1916] mb-3">
-              Alokasi kuota musim {ACTIVE_SEASON} (sak)
+              Alokasi Kuota Musim {ACTIVE_SEASON} (kg)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {fertilizers.map((f) => {
@@ -482,10 +449,7 @@ export default function AdminPetaniPage() {
                     className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-3"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <label
-                        htmlFor={`quota-${f.id}`}
-                        className="text-xs font-medium text-[#1A1916]"
-                      >
+                      <label htmlFor={`quota-${f.id}`} className="text-xs font-medium text-[#1A1916]">
                         {f.name}
                       </label>
                       <Badge variant="emerald">{f.code}</Badge>
@@ -494,6 +458,7 @@ export default function AdminPetaniPage() {
                       id={`quota-${f.id}`}
                       type="number"
                       min={redeemed}
+                      step={50}
                       required
                       value={quotaInputs[f.id] ?? 0}
                       onChange={(e) =>
@@ -509,7 +474,7 @@ export default function AdminPetaniPage() {
                     />
                     {editingFarmer && (
                       <p className="mt-1 text-xs text-[#6E695E]">
-                        Sudah ditebus: {redeemed} sak
+                        Sudah ditebus: {formatKg(redeemed)}
                       </p>
                     )}
                   </div>
@@ -531,7 +496,7 @@ export default function AdminPetaniPage() {
               disabled={saving}
               className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
             >
-              {saving ? "Menyimpan..." : "Simpan data petani"}
+              {saving ? "Menyimpan..." : "Simpan Data Petani"}
             </button>
           </div>
         </form>

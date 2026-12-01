@@ -38,22 +38,22 @@ function ensureSampleUploads() {
 }
 
 async function main() {
-  console.log("Memulai seeding data SIMPUK (Skenario Desa Silo, Kab. Jember)...");
+  console.log("Memulai seeding data SIMPUK (Satuan kg — 1 sak = 50 kg)...");
   ensureSampleUploads();
 
-  // 1. Master Pupuk & HET
+  // 1. Master Pupuk & HET per kg (Rp112.500 / 50kg = Rp2.250/kg; Rp115.000 / 50kg = Rp2.300/kg)
   const urea = await prisma.fertilizer.upsert({
     where: { code: "UREA" },
     update: {
       name: "Pupuk Urea Subsidi",
-      hetPrice: 112500,
-      unit: "Sak (50kg)",
+      hetPrice: 2250,
+      unit: "kg",
     },
     create: {
       code: "UREA",
       name: "Pupuk Urea Subsidi",
-      hetPrice: 112500,
-      unit: "Sak (50kg)",
+      hetPrice: 2250,
+      unit: "kg",
     },
   });
 
@@ -61,14 +61,14 @@ async function main() {
     where: { code: "NPK" },
     update: {
       name: "Pupuk NPK Phonska Subsidi",
-      hetPrice: 115000,
-      unit: "Sak (50kg)",
+      hetPrice: 2300,
+      unit: "kg",
     },
     create: {
       code: "NPK",
       name: "Pupuk NPK Phonska Subsidi",
-      hetPrice: 115000,
-      unit: "Sak (50kg)",
+      hetPrice: 2300,
+      unit: "kg",
     },
   });
 
@@ -111,12 +111,12 @@ async function main() {
     },
   });
 
-  // Stok awal kios (idempotent: create if missing)
+  // Stok awal kios dalam kg (120 sak = 6000 kg, 100 sak = 5000 kg, 80 sak = 4000 kg, 75 sak = 3750 kg)
   const initialStocks = [
-    { kiosk: kiosSilo, fertilizer: urea, qty: 120, ref: "SJ-DIST-2026-001" },
-    { kiosk: kiosSilo, fertilizer: npk, qty: 100, ref: "SJ-DIST-2026-002" },
-    { kiosk: kiosGarahan, fertilizer: urea, qty: 80, ref: "SJ-DIST-2026-003" },
-    { kiosk: kiosGarahan, fertilizer: npk, qty: 75, ref: "SJ-DIST-2026-004" },
+    { kiosk: kiosSilo, fertilizer: urea, qty: 6000, ref: "SJ-DIST-2026-001" },
+    { kiosk: kiosSilo, fertilizer: npk, qty: 5000, ref: "SJ-DIST-2026-002" },
+    { kiosk: kiosGarahan, fertilizer: urea, qty: 4000, ref: "SJ-DIST-2026-003" },
+    { kiosk: kiosGarahan, fertilizer: npk, qty: 3750, ref: "SJ-DIST-2026-004" },
   ];
 
   for (const s of initialStocks) {
@@ -210,7 +210,7 @@ async function main() {
     },
   });
 
-  // 4. Master Petani e-RDKK (5 Petani di Kecamatan Silo, Musim 2026-MT1)
+  // 4. Master Petani e-RDKK (Kuota dalam kg: 1 sak = 50 kg)
   const farmersData = [
     {
       nik: "3509120101750001",
@@ -220,8 +220,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.5,
       commodity: "Padi & Kopi",
-      ureaQuota: 6,
-      npkQuota: 6,
+      ureaQuota: 300, // 6 sak
+      npkQuota: 300,  // 6 sak
     },
     {
       nik: "3509120203800002",
@@ -231,8 +231,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.0,
       commodity: "Kopi",
-      ureaQuota: 4,
-      npkQuota: 5,
+      ureaQuota: 200, // 4 sak
+      npkQuota: 250,  // 5 sak
     },
     {
       nik: "3509120506780003",
@@ -242,8 +242,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 2.0,
       commodity: "Padi",
-      ureaQuota: 8,
-      npkQuota: 8,
+      ureaQuota: 400, // 8 sak
+      npkQuota: 400,  // 8 sak
     },
     {
       nik: "3509121011820004",
@@ -253,8 +253,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 0.75,
       commodity: "Jagung",
-      ureaQuota: 3,
-      npkQuota: 3,
+      ureaQuota: 150, // 3 sak
+      npkQuota: 150,  // 3 sak
     },
     {
       nik: "3509121504900005",
@@ -264,8 +264,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.2,
       commodity: "Padi",
-      ureaQuota: 5,
-      npkQuota: 5,
+      ureaQuota: 250, // 5 sak
+      npkQuota: 250,  // 5 sak
     },
   ];
 
@@ -331,7 +331,7 @@ async function main() {
     });
   }
 
-  // 5. Contoh 2 Transaksi Penebusan & 1 AnomalyAlert (Idempotent)
+  // 5. Contoh 2 Transaksi Penebusan (100 kg = 2 sak) & 1 AnomalyAlert
   const slamet = createdFarmers["3509120101750001"];
   const siti = createdFarmers["3509120203800002"];
 
@@ -341,7 +341,7 @@ async function main() {
   });
 
   if (!existingTrx1 && slamet) {
-    const qty1 = 2;
+    const qty1 = 100; // 2 sak = 100 kg
     const trx1 = await prisma.redemption.create({
       data: {
         receiptCode: trx1Code,
@@ -353,7 +353,7 @@ async function main() {
         lockedHetPrice: urea.hetPrice,
         totalPrice: qty1 * urea.hetPrice,
         proofPhotoUrl: "/uploads/redemptions/sample-bukti.jpg",
-        createdAt: new Date("2026-03-01T02:15:00.000Z"), // 09:15 WIB
+        createdAt: new Date("2026-03-01T02:15:00.000Z"),
       },
     });
 
@@ -400,7 +400,7 @@ async function main() {
   let trx2Id = existingTrx2?.id;
 
   if (!existingTrx2 && siti) {
-    const qty2 = 2;
+    const qty2 = 100; // 2 sak = 100 kg
     const trx2 = await prisma.redemption.create({
       data: {
         receiptCode: trx2Code,
@@ -412,7 +412,7 @@ async function main() {
         lockedHetPrice: npk.hetPrice,
         totalPrice: qty2 * npk.hetPrice,
         proofPhotoUrl: "/uploads/redemptions/sample-bukti.jpg",
-        createdAt: new Date("2026-03-02T15:30:00.000Z"), // 22:30 WIB (Odd hours!)
+        createdAt: new Date("2026-03-02T15:30:00.000Z"),
       },
     });
     trx2Id = trx2.id;
@@ -452,7 +452,6 @@ async function main() {
     });
   }
 
-  // Contoh 1 AnomalyAlert (ODD_HOURS, YELLOW, OPEN)
   if (trx2Id) {
     const existingAlert = await prisma.anomalyAlert.findFirst({
       where: {
@@ -476,7 +475,6 @@ async function main() {
     }
   }
 
-  // Contoh 1 WhistleblowReport (SMPK-2026-0001)
   await prisma.whistleblowReport.upsert({
     where: { ticketCode: "SMPK-2026-0001" },
     update: {},
@@ -486,15 +484,15 @@ async function main() {
       locationDetail: "Dusun Krajan, Desa Silo",
       category: ReportCategory.OVER_HET,
       description:
-        "Oknum menjual NPK Phonska seharga Rp300.000 per sak jauh di atas HET",
+        "Oknum menjual NPK Phonska seharga Rp6.000 per kg (Rp300.000 per 50 kg) jauh di atas HET",
       evidencePhotoUrl: "/uploads/reports/sample-laporan.jpg",
       status: ReportStatus.VERIFIKASI_LAPANGAN,
       adminNote:
-        "Tim pengawas Dinas Pertanian Jember sedang melakukan verifikasi lapangan bersama aparat terkait.",
+        "Tim pengawas Dinas Pertanian sedang melakukan verifikasi lapangan bersama aparat terkait.",
     },
   });
 
-  console.log("Seeding SIMPUK selesai dengan sukses!");
+  console.log("Seeding SIMPUK (satuan kg) selesai dengan sukses!");
 }
 
 main()

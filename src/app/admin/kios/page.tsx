@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import {
-  Plus,
-  PackagePlus,
-  AlertCircle,
-  CheckCircle2,
-  MapPin,
-  User,
-} from "lucide-react";
+import { Plus, PackagePlus, AlertCircle, CheckCircle2, Power } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { formatKg } from "@/lib/format";
 
 interface FertilizerRef {
   id: string;
@@ -63,7 +57,7 @@ export default function AdminKiosPage() {
   const [stockInOpen, setStockInOpen] = useState(false);
   const [stockKioskId, setStockKioskId] = useState("");
   const [stockFertId, setStockFertId] = useState("");
-  const [stockQty, setStockQty] = useState(20);
+  const [stockQty, setStockQty] = useState(1000);
   const [stockRef, setStockRef] = useState("");
   const [stockNote, setStockNote] = useState("");
   const [savingStock, setSavingStock] = useState(false);
@@ -98,7 +92,7 @@ export default function AdminKiosPage() {
   const openStockInModal = (kioskId?: string) => {
     setStockKioskId(kioskId ?? kiosks[0]?.id ?? "");
     setStockFertId(fertilizers[0]?.id ?? "");
-    setStockQty(20);
+    setStockQty(1000);
     setStockRef("");
     setStockNote("");
     setStockError(null);
@@ -195,10 +189,10 @@ export default function AdminKiosPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-            Kios resmi dan alokasi stok
+            Kios Resmi &amp; Alokasi Stok
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
-            Kelola kios penyalur resmi, akun login petugas, dan distribusi stok masuk dari distributor.
+            Kelola kios penyalur resmi, akun login petugas, dan distribusi stok masuk (kg).
           </p>
         </div>
 
@@ -210,7 +204,7 @@ export default function AdminKiosPage() {
             className="btn-press inline-flex h-10 items-center gap-2 rounded-lg border border-[#166534]/30 bg-[#EEF5F0] px-4 text-sm font-medium text-[#14532D] hover:bg-[#E2EFE6] disabled:opacity-50 cursor-pointer"
           >
             <PackagePlus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            Alokasi stok masuk
+            Alokasi Stok Masuk
           </button>
           <button
             type="button"
@@ -221,7 +215,7 @@ export default function AdminKiosPage() {
             className="btn-press inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
           >
             <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            Tambah kios
+            Tambah Kios
           </button>
         </div>
       </div>
@@ -236,12 +230,14 @@ export default function AdminKiosPage() {
         </div>
       )}
 
+      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Kios Resmi dan Saldo Stok">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kios resmi</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Akun login</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Kios</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Desa</th>
               {fertilizers.map((f) => (
                 <th
                   key={f.id}
@@ -258,7 +254,7 @@ export default function AdminKiosPage() {
             {loading ? (
               <tr>
                 <td
-                  colSpan={fertilizers.length + 4}
+                  colSpan={fertilizers.length + 5}
                   className="px-4 py-8 text-center text-[#6E695E]"
                 >
                   Memuat data kios...
@@ -267,7 +263,7 @@ export default function AdminKiosPage() {
             ) : kiosks.length === 0 ? (
               <tr>
                 <td
-                  colSpan={fertilizers.length + 4}
+                  colSpan={fertilizers.length + 5}
                   className="px-4 py-8 text-center text-[#6E695E]"
                 >
                   Belum ada kios resmi terdaftar.
@@ -279,65 +275,55 @@ export default function AdminKiosPage() {
                   kiosk.stocks.map((s) => [s.fertilizerId, s.currentQty])
                 );
                 return (
-                  <tr key={kiosk.id} className="hover:bg-[#F7F5F0]/60">
-                    <td className="px-4 py-4">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium text-[#1A1916]">
-                          {kiosk.name}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#6E695E]">
-                          {kiosk.code}
-                        </span>
-                      </div>
-                      <div className="mt-1 flex items-center gap-1.5 text-xs text-[#524E46]">
-                        <MapPin className="h-3.5 w-3.5 text-[#166534] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                        {kiosk.village}, {kiosk.district}
-                      </div>
+                  <tr key={kiosk.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                      {kiosk.code}
                     </td>
-                    <td className="px-4 py-4 text-xs">
-                      {kiosk.users.length === 0 ? (
-                        <span className="text-[#6E695E]">Belum ada akun</span>
-                      ) : (
-                        kiosk.users.map((u) => (
-                          <div key={u.id} className="flex items-center gap-1.5 text-[#524E46]">
-                            <User className="h-3.5 w-3.5 text-[#6E695E]" strokeWidth={1.5} aria-hidden="true" />
-                            <span className="font-mono">{u.email}</span>
-                          </div>
-                        ))
-                      )}
+                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                      {kiosk.name}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                      {kiosk.village}
                     </td>
                     {fertilizers.map((f) => {
                       const qty = stockMap.get(f.id) ?? 0;
                       return (
                         <td
                           key={f.id}
-                          className="px-4 py-4 text-right font-semibold tabular-nums text-[#1A1916] whitespace-nowrap"
+                          className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#1A1916] whitespace-nowrap"
                         >
-                          {qty} sak
+                          {formatKg(qty)}
                         </td>
                       );
                     })}
-                    <td className="px-4 py-4">
+                    <td className="px-4 py-3.5">
                       <Badge variant={kiosk.isActive ? "emerald" : "slate"}>
                         {kiosk.isActive ? "Aktif" : "Nonaktif"}
                       </Badge>
                     </td>
-                    <td className="px-4 py-4 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => openStockInModal(kiosk.id)}
-                          className="btn-press inline-flex h-9 items-center gap-1 rounded-lg border border-[#166534]/25 bg-[#EEF5F0] px-2.5 text-xs font-medium text-[#14532D] hover:bg-[#E2EFE6] cursor-pointer"
+                          title="Alokasi Stok Masuk"
+                          aria-label={`Tambah Stok ${kiosk.name}`}
+                          className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#166534]/25 bg-[#EEF5F0] text-[#14532D] hover:bg-[#E2EFE6] cursor-pointer"
                         >
-                          <PackagePlus className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                          + Stok
+                          <PackagePlus className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                         </button>
                         <button
                           type="button"
                           onClick={() => toggleActive(kiosk)}
-                          className="btn-press inline-flex h-9 items-center rounded-lg border border-[#D6D1C6] bg-white px-2.5 text-xs font-medium text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
+                          title={kiosk.isActive ? "Nonaktifkan Kios" : "Aktifkan Kios"}
+                          aria-label={kiosk.isActive ? `Nonaktifkan ${kiosk.name}` : `Aktifkan ${kiosk.name}`}
+                          className={`btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border cursor-pointer ${
+                            kiosk.isActive
+                              ? "border-[#D6D1C6] bg-white text-[#524E46] hover:border-[#B91C1C]/30 hover:bg-[#FDF2F2] hover:text-[#991B1B]"
+                              : "border-[#166534]/25 bg-[#EEF5F0] text-[#14532D] hover:bg-[#E2EFE6]"
+                          }`}
                         >
-                          {kiosk.isActive ? "Nonaktifkan" : "Aktifkan"}
+                          <Power className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                         </button>
                       </div>
                     </td>
@@ -353,8 +339,8 @@ export default function AdminKiosPage() {
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Tambah kios resmi baru"
-        description="Daftarkan kios penyalur resmi beserta opsi pembuatan akun login petugas kios."
+        title="Tambah Kios Resmi Baru"
+        description="Daftarkan kios penyalur resmi beserta opsi pembuatan akun login petugas."
         maxWidthClass="max-w-xl"
       >
         {kioskError && (
@@ -371,7 +357,7 @@ export default function AdminKiosPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="kiosk-code" className="block text-xs font-medium text-[#524E46] mb-1.5">
-                Kode kios *
+                Kode Kios *
               </label>
               <input
                 id="kiosk-code"
@@ -385,7 +371,7 @@ export default function AdminKiosPage() {
             </div>
             <div>
               <label htmlFor="kiosk-name" className="block text-xs font-medium text-[#524E46] mb-1.5">
-                Nama kios resmi *
+                Nama Kios Resmi *
               </label>
               <input
                 id="kiosk-name"
@@ -427,7 +413,7 @@ export default function AdminKiosPage() {
 
           <div>
             <label htmlFor="kiosk-address" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Alamat lengkap *
+              Alamat Lengkap *
             </label>
             <textarea
               id="kiosk-address"
@@ -435,7 +421,7 @@ export default function AdminKiosPage() {
               rows={2}
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              placeholder="Jl. Raya Silo No. 20, Desa Silo, Kec. Silo, Kab. Jember"
+              placeholder="Jl. Raya Silo No. 20"
               className="w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] p-3 text-sm"
             />
           </div>
@@ -448,14 +434,14 @@ export default function AdminKiosPage() {
                 onChange={(e) => setCreateAccount(e.target.checked)}
                 className="h-4 w-4 accent-[#166534]"
               />
-              Buat sekaligus akun login pengelola kios
+              Buat Sekaligus Akun Login Pengelola Kios
             </label>
 
             {createAccount && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="sm:col-span-2">
                   <label htmlFor="kiosk-acc-name" className="block text-xs font-medium text-[#524E46] mb-1">
-                    Nama petugas kios
+                    Nama Petugas Kios
                   </label>
                   <input
                     id="kiosk-acc-name"
@@ -468,7 +454,7 @@ export default function AdminKiosPage() {
                 </div>
                 <div>
                   <label htmlFor="kiosk-acc-email" className="block text-xs font-medium text-[#524E46] mb-1">
-                    Email login kios *
+                    Email Login Kios *
                   </label>
                   <input
                     id="kiosk-acc-email"
@@ -476,13 +462,13 @@ export default function AdminKiosPage() {
                     required={createAccount}
                     value={accountEmail}
                     onChange={(e) => setAccountEmail(e.target.value)}
-                    placeholder="kios.baru@simpuk.id"
+                    placeholder="Masukkan email"
                     className="h-10 w-full rounded-md border border-[#D6D1C6] bg-white px-3 text-sm"
                   />
                 </div>
                 <div>
                   <label htmlFor="kiosk-acc-pass" className="block text-xs font-medium text-[#524E46] mb-1">
-                    Kata sandi awal *
+                    Kata Sandi Awal *
                   </label>
                   <input
                     id="kiosk-acc-pass"
@@ -511,7 +497,7 @@ export default function AdminKiosPage() {
               disabled={savingKiosk}
               className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
             >
-              {savingKiosk ? "Menyimpan..." : "Simpan kios"}
+              {savingKiosk ? "Menyimpan..." : "Simpan Kios"}
             </button>
           </div>
         </form>
@@ -521,8 +507,8 @@ export default function AdminKiosPage() {
       <Modal
         open={stockInOpen}
         onClose={() => setStockInOpen(false)}
-        title="Alokasi stok masuk ke kios"
-        description="Menambah saldo stok kios dan mencatat mutasi IN dari distributor."
+        title="Alokasi Stok Masuk Ke Kios"
+        description="Menambah saldo stok kios (kg) dan mencatat mutasi masuk dari distributor."
         maxWidthClass="max-w-md"
       >
         {stockError && (
@@ -538,7 +524,7 @@ export default function AdminKiosPage() {
         <form onSubmit={handleStockIn} className="space-y-4">
           <div>
             <label htmlFor="stock-kiosk" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Kios tujuan *
+              Kios Tujuan *
             </label>
             <select
               id="stock-kiosk"
@@ -557,7 +543,7 @@ export default function AdminKiosPage() {
 
           <div>
             <label htmlFor="stock-fert" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Jenis pupuk *
+              Jenis Pupuk *
             </label>
             <select
               id="stock-fert"
@@ -576,12 +562,13 @@ export default function AdminKiosPage() {
 
           <div>
             <label htmlFor="stock-qty" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Jumlah masuk (sak) *
+              Jumlah Masuk (kg) *
             </label>
             <input
               id="stock-qty"
               type="number"
               min={1}
+              step={50}
               required
               value={stockQty}
               onChange={(e) =>
@@ -593,7 +580,7 @@ export default function AdminKiosPage() {
 
           <div>
             <label htmlFor="stock-ref" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Nomor surat jalan distributor
+              Nomor Surat Jalan Distributor
             </label>
             <input
               id="stock-ref"
@@ -607,7 +594,7 @@ export default function AdminKiosPage() {
 
           <div>
             <label htmlFor="stock-note" className="block text-xs font-medium text-[#524E46] mb-1.5">
-              Catatan pengiriman
+              Catatan Pengiriman
             </label>
             <textarea
               id="stock-note"
@@ -632,7 +619,7 @@ export default function AdminKiosPage() {
               disabled={savingStock}
               className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
             >
-              {savingStock ? "Memproses..." : "Catat stok masuk"}
+              {savingStock ? "Memproses..." : "Catat Stok Masuk"}
             </button>
           </div>
         </form>

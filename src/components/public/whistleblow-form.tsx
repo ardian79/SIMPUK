@@ -22,22 +22,22 @@ interface KioskOption {
 const CATEGORIES = [
   {
     value: "OVER_HET",
-    label: "Penjualan di atas HET",
+    label: "Penjualan Di Atas HET",
     desc: "Pupuk dijual melebihi harga HET resmi pemerintah.",
   },
   {
     value: "HOARDING",
-    label: "Penimbunan pupuk",
+    label: "Penimbunan Pupuk",
     desc: "Stok disembunyikan atau dialihkan ke pihak tidak berhak.",
   },
   {
     value: "FAKE_DATA",
-    label: "Manipulasi data penerima",
+    label: "Manipulasi Data Penerima",
     desc: "Pemalsuan nama penerima atau pemotongan kuota e-RDKK.",
   },
   {
     value: "OTHER",
-    label: "Pelanggaran lainnya",
+    label: "Pelanggaran Lainnya",
     desc: "Bentuk kecurangan distribusi pupuk bersubsidi lainnya.",
   },
 ] as const;
@@ -152,7 +152,7 @@ export function WhistleblowForm({
           <Reveal className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-                Lapor pelanggaran anonim
+                Lapor Pelanggaran Anonim
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#524E46]">
                 Laporkan penjualan pupuk di atas HET, penimbunan, atau manipulasi
@@ -163,7 +163,7 @@ export function WhistleblowForm({
             <div className="rounded-xl border border-[#166534]/20 bg-[#EEF5F0]/75 p-4 text-sm text-[#14532D] space-y-1.5">
               <div className="flex items-center gap-2 font-semibold">
                 <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                Jaminan anonimitas penuh
+                Jaminan Anonimitas Penuh
               </div>
               <p className="text-xs leading-relaxed text-[#14532D]/90">
                 Sistem tidak meminta dan tidak menyimpan nama, NIK, nomor
@@ -172,7 +172,7 @@ export function WhistleblowForm({
             </div>
 
             <div className="rounded-xl border border-[#E4E0D8] bg-white p-4 space-y-2.5 text-xs text-[#524E46]">
-              <p className="font-semibold text-[#1A1916]">Cara kerja pelaporan</p>
+              <p className="font-semibold text-[#1A1916]">Cara Kerja Pelaporan</p>
               <ol className="space-y-2 list-decimal list-inside">
                 <li>Lengkapi lokasi, kategori, kronologi, dan foto bukti.</li>
                 <li>Simpan kode tiket unik yang diterbitkan sistem.</li>
@@ -437,7 +437,7 @@ export function WhistleblowForm({
                     disabled={submitting}
                     className="btn-press flex h-12 w-full items-center justify-center rounded-lg bg-[#B91C1C] px-6 text-sm font-medium text-white hover:bg-[#991B1B] disabled:opacity-60 cursor-pointer"
                   >
-                    {submitting ? "Mengirim laporan..." : "Kirim laporan anonim"}
+                    {submitting ? "Mengirim Laporan..." : "Kirim Laporan Anonim"}
                   </button>
                 </form>
               </div>

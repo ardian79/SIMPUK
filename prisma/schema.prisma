@@ -83,8 +83,8 @@ model Fertilizer {
   id          String          @id @default(cuid())
   code        String          @unique
   name        String
-  hetPrice    Int // Harga dalam Rupiah per sak (50kg)
-  unit        String          @default("Sak (50kg)")
+  hetPrice    Int // Harga dalam Rupiah per kg
+  unit        String          @default("kg")
   quotas      FarmerQuota[]
   stocks      KioskStock[]
   mutations   StockMutation[]

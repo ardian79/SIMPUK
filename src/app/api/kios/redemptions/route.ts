@@ -14,8 +14,8 @@ const redemptionInputSchema = z.object({
   fertilizerId: z.string().min(1, "Jenis pupuk wajib dipilih."),
   qty: z.coerce
     .number()
-    .int("Jumlah sak harus berupa bilangan bulat.")
-    .min(1, "Jumlah penebusan minimal 1 sak."),
+    .int("Jumlah pupuk harus berupa bilangan bulat (kg).")
+    .min(1, "Jumlah penebusan minimal 1 kg."),
 });
 
 class BusinessValidationError extends Error {

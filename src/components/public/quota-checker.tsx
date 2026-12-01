@@ -14,7 +14,7 @@ import { Modal } from "@/components/ui/modal";
 import { Badge } from "@/components/ui/badge";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Reveal } from "@/components/ui/reveal";
-import { ACTIVE_SEASON, formatRupiah } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg, formatRupiah } from "@/lib/format";
 
 interface QuotaItem {
   id: string;
@@ -92,7 +92,7 @@ export function QuotaChecker() {
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-              Cek kuota pupuk e-RDKK
+              Cek Kuota Pupuk e-RDKK
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#524E46]">
               Masukkan 16 digit NIK untuk memeriksa sisa kuota musim tanam{" "}
@@ -110,7 +110,7 @@ export function QuotaChecker() {
                   htmlFor="nik-search-input"
                   className="block text-sm font-medium text-[#1A1916]"
                 >
-                  Nomor Induk Kependudukan (16 digit)
+                  Nomor Induk Kependudukan (16 Digit)
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1">
@@ -147,7 +147,7 @@ export function QuotaChecker() {
                     disabled={loading}
                     className="btn-press inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#166534] px-6 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
                   >
-                    {loading ? "Memeriksa..." : "Cek kuota"}
+                    {loading ? "Memeriksa..." : "Cek Kuota"}
                   </button>
                 </div>
               </form>
@@ -213,11 +213,11 @@ export function QuotaChecker() {
                 <table className="w-full text-left text-sm">
                   <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
                     <tr>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8]">Jenis pupuk</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET resmi</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8]">Jenis Pupuk</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET / kg</th>
                       <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Alokasi</th>
                       <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Ditebus</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Sisa kuota</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Sisa Kuota</th>
                       <th className="px-4 py-3 border-b border-[#E4E0D8] min-w-[140px]">Serapan</th>
                     </tr>
                   </thead>
@@ -229,22 +229,19 @@ export function QuotaChecker() {
                           : 0;
                       return (
                         <tr key={q.id}>
-                          <td className="px-4 py-3.5">
-                            <div className="font-medium text-[#1A1916]">
-                              {q.fertilizerName}
-                            </div>
-                            <div className="text-xs text-[#6E695E]">{q.unit}</div>
+                          <td className="px-4 py-3.5 font-medium text-[#1A1916]">
+                            {q.fertilizerName}
                           </td>
-                          <td className="px-4 py-3.5 text-right font-medium tabular-nums text-[#1A1916]">
+                          <td className="px-4 py-3.5 text-right font-medium tabular-nums text-[#1A1916] whitespace-nowrap">
                             {formatRupiah(q.hetPrice)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46]">
-                            {q.allocatedQty} sak
+                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46] whitespace-nowrap">
+                            {formatKg(q.allocatedQty)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46]">
-                            {q.redeemedQty} sak
+                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46] whitespace-nowrap">
+                            {formatKg(q.redeemedQty)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums">
+                          <td className="px-4 py-3.5 text-right tabular-nums whitespace-nowrap">
                             <span
                               className={
                                 q.remainingQty > 0
@@ -252,7 +249,7 @@ export function QuotaChecker() {
                                   : "font-medium text-[#6E695E]"
                               }
                             >
-                              {q.remainingQty} sak
+                              {formatKg(q.remainingQty)}
                             </span>
                           </td>
                           <td className="px-4 py-3.5">
@@ -360,7 +357,7 @@ export function QuotaChecker() {
               className="btn-press inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
             >
               <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              Cetak / simpan kartu
+              Cetak / Simpan Kartu
             </button>
           </div>
         </Modal>

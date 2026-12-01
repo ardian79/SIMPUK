@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import {
-  Eye,
-  RefreshCw,
-  CheckCircle2,
-  MapPin,
-  ShieldCheck,
-} from "lucide-react";
+import { Eye, RefreshCw, CheckCircle2, ShieldCheck } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
@@ -110,11 +104,11 @@ export default function AdminLaporanPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-            Tindak lanjut laporan anonim
+            Tindak Lanjut Laporan Anonim
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
             Tinjau bukti pelanggaran, perbarui status verifikasi lapangan, dan
-            publikasikan catatan resmi untuk pelapor melalui kode tiket.
+            publikasikan catatan resmi melalui kode tiket.
           </p>
         </div>
 
@@ -128,7 +122,7 @@ export default function AdminLaporanPage() {
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          Muat ulang
+          Muat Ulang
         </button>
       </div>
 
@@ -144,39 +138,41 @@ export default function AdminLaporanPage() {
 
       <div className="flex flex-wrap gap-2.5">
         <select
-          aria-label="Filter status laporan"
+          aria-label="Filter Status Laporan"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
         >
-          <option value="">Semua status</option>
+          <option value="">Semua Status</option>
           <option value="DITERIMA">Diterima</option>
-          <option value="VERIFIKASI_LAPANGAN">Verifikasi lapangan</option>
-          <option value="SELESAI">Selesai ditindaklanjuti</option>
+          <option value="VERIFIKASI_LAPANGAN">Verifikasi Lapangan</option>
+          <option value="SELESAI">Selesai Ditindaklanjuti</option>
           <option value="DITOLAK">Ditolak</option>
         </select>
 
         <select
-          aria-label="Filter kategori pelanggaran"
+          aria-label="Filter Kategori Pelanggaran"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
           className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
         >
-          <option value="">Semua kategori</option>
-          <option value="OVER_HET">Penjualan di atas HET</option>
-          <option value="HOARDING">Penimbunan pupuk</option>
-          <option value="FAKE_DATA">Manipulasi data penerima</option>
-          <option value="OTHER">Pelanggaran lainnya</option>
+          <option value="">Semua Kategori</option>
+          <option value="OVER_HET">Penjualan Di Atas HET</option>
+          <option value="HOARDING">Penimbunan Pupuk</option>
+          <option value="FAKE_DATA">Manipulasi Data Penerima</option>
+          <option value="OTHER">Pelanggaran Lainnya</option>
         </select>
       </div>
 
+      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Tiket Laporan Anonim">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode tiket dan tanggal</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kategori dan lokasi</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kronologi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Tiket</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Tanggal</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kategori</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Lokasi</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8]">Status</th>
               <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
             </tr>
@@ -184,43 +180,32 @@ export default function AdminLaporanPage() {
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-[#6E695E]">
+                <td colSpan={6} className="px-4 py-8 text-center text-[#6E695E]">
                   Memuat daftar laporan anonim...
                 </td>
               </tr>
             ) : reports.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-[#6E695E]">
+                <td colSpan={6} className="px-4 py-8 text-center text-[#6E695E]">
                   Tidak ada laporan anonim sesuai filter.
                 </td>
               </tr>
             ) : (
               reports.map((r) => (
-                <tr key={r.id} className="hover:bg-[#F7F5F0]/60">
-                  <td className="px-4 py-4">
-                    <div className="font-mono text-xs font-semibold text-[#1A1916]">
-                      {r.ticketCode}
-                    </div>
-                    <div className="text-xs text-[#6E695E] mt-0.5">
-                      {formatDateTimeWIB(r.createdAt)}
-                    </div>
+                <tr key={r.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#1A1916] whitespace-nowrap">
+                    {r.ticketCode}
                   </td>
-                  <td className="px-4 py-4">
-                    <div className="text-xs font-semibold text-[#1A1916]">
-                      {REPORT_CATEGORY_LABELS[r.category] ?? r.category}
-                    </div>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs text-[#524E46]">
-                      <MapPin className="h-3.5 w-3.5 text-[#166534] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                      {r.locationDetail}
-                    </div>
-                    <div className="text-xs text-[#6E695E]">
-                      {r.kiosk ? `Kios: ${r.kiosk.name}` : "Oknum luar kios"}
-                    </div>
+                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                    {formatDateTimeWIB(r.createdAt)}
                   </td>
-                  <td className="px-4 py-4 max-w-sm text-xs text-[#524E46] line-clamp-3 leading-relaxed">
-                    {r.description}
+                  <td className="px-4 py-3.5 text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                    {REPORT_CATEGORY_LABELS[r.category] ?? r.category}
                   </td>
-                  <td className="px-4 py-4">
+                  <td className="px-4 py-3.5 text-xs text-[#524E46] max-w-[220px] truncate">
+                    {r.locationDetail}
+                  </td>
+                  <td className="px-4 py-3.5">
                     <Badge
                       variant={
                         r.status === "SELESAI"
@@ -235,14 +220,15 @@ export default function AdminLaporanPage() {
                       {REPORT_STATUS_LABELS[r.status] ?? r.status}
                     </Badge>
                   </td>
-                  <td className="px-4 py-4 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => openFollowUp(r)}
-                      className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#166534] px-3 text-xs font-medium text-white hover:bg-[#14532D] cursor-pointer"
+                      title="Tindak Lanjut Laporan"
+                      aria-label={`Tindak lanjut ${r.ticketCode}`}
+                      className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#166534]/25 bg-[#EEF5F0] text-[#14532D] hover:bg-[#E2EFE6] cursor-pointer"
                     >
-                      <Eye className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      Tindak lanjut
+                      <Eye className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -255,7 +241,7 @@ export default function AdminLaporanPage() {
       <Modal
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
-        title={selected ? `Tindak lanjut tiket ${selected.ticketCode}` : "Detail laporan"}
+        title={selected ? `Tindak Lanjut Tiket ${selected.ticketCode}` : "Detail Laporan"}
         description="Identitas pelapor tidak dicatat oleh sistem (anonim penuh)."
         maxWidthClass="max-w-xl"
       >
@@ -268,25 +254,25 @@ export default function AdminLaporanPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-xl border border-[#E4E0D8] bg-[#E4E0D8] overflow-hidden text-xs">
               <div className="bg-white p-3.5">
-                <span className="text-[#6E695E] block">Kategori pelanggaran</span>
+                <span className="text-[#6E695E] block">Kategori Pelanggaran</span>
                 <span className="font-semibold text-[#1A1916] mt-0.5 block">
                   {REPORT_CATEGORY_LABELS[selected.category]}
                 </span>
               </div>
               <div className="bg-white p-3.5">
-                <span className="text-[#6E695E] block">Lokasi dan kios terlapor</span>
+                <span className="text-[#6E695E] block">Lokasi &amp; Kios Terlapor</span>
                 <span className="font-semibold text-[#1A1916] block mt-0.5">
                   {selected.locationDetail}
                 </span>
                 <span className="text-[#6E695E]">
-                  {selected.kiosk ? selected.kiosk.name : "Oknum luar kios / tidak diketahui"}
+                  {selected.kiosk ? selected.kiosk.name : "Oknum Luar Kios / Tidak Diketahui"}
                 </span>
               </div>
             </div>
 
             <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-4">
               <p className="text-xs font-medium text-[#524E46] mb-1">
-                Kronologi laporan
+                Kronologi Laporan
               </p>
               <p className="text-sm text-[#1A1916] leading-relaxed whitespace-pre-line">
                 {selected.description}
@@ -295,7 +281,7 @@ export default function AdminLaporanPage() {
 
             <div>
               <p className="text-xs font-medium text-[#524E46] mb-2">
-                Foto bukti pelanggaran
+                Foto Bukti Pelanggaran
               </p>
               <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-3 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -316,7 +302,7 @@ export default function AdminLaporanPage() {
                   htmlFor="report-status-select"
                   className="block text-xs font-medium text-[#524E46] mb-1.5"
                 >
-                  Status penanganan *
+                  Status Penanganan *
                 </label>
                 <select
                   id="report-status-select"
@@ -338,7 +324,7 @@ export default function AdminLaporanPage() {
                   htmlFor="report-admin-note"
                   className="block text-xs font-medium text-[#524E46] mb-1.5"
                 >
-                  Catatan publik Dinas Pertanian (tampil di halaman /lacak)
+                  Catatan Publik Dinas Pertanian
                 </label>
                 <textarea
                   id="report-admin-note"
@@ -364,7 +350,7 @@ export default function AdminLaporanPage() {
                   disabled={saving}
                   className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
                 >
-                  {saving ? "Menyimpan..." : "Simpan tindak lanjut"}
+                  {saving ? "Menyimpan..." : "Simpan Tindak Lanjut"}
                 </button>
               </div>
             </form>

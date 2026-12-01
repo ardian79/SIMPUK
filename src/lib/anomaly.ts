@@ -75,14 +75,14 @@ export async function evaluateAnomalies(ctx: EvaluateContext) {
     });
   }
 
-  // Rule 3: MAX_QUOTA_BURST (100% kuota sekaligus dalam 1 transaksi dengan qty >= 5 sak)
-  if (redemption.qty >= 5 && redemption.qty >= allocatedQty) {
+  // Rule 3: MAX_QUOTA_BURST (100% kuota sekaligus dalam 1 transaksi dengan qty >= 250 kg / setara 5 sak)
+  if (redemption.qty >= 250 && redemption.qty >= allocatedQty) {
     alertsToCreate.push({
       kioskId: redemption.kioskId,
       redemptionId: redemption.id,
       ruleType: AnomalyRuleType.MAX_QUOTA_BURST,
       severity: AnomalySeverity.YELLOW,
-      message: `Petani ${farmerName} menebus 100% alokasi ${fertilizerName} (${redemption.qty} sak) sekaligus dalam satu transaksi di ${kioskName}.`,
+      message: `Petani ${farmerName} menebus 100% alokasi ${fertilizerName} (${redemption.qty} kg) sekaligus dalam satu transaksi di ${kioskName}.`,
     });
   }
 
