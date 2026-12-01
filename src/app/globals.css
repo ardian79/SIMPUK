@@ -1,23 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  /* Warm Agro-Civic Neutral Ramp (WCAG >= 4.5:1 verified) */
+  --surface-page: #f7f5f0;
+  --surface-card: #ffffff;
+  --surface-raised: #efece4;
+  --surface-subtle: #f3f0e8;
+
+  --ink-primary: #1a1916;
+  --ink-secondary: #524e46;
+  --ink-muted: #6e695e;
+
+  --border-hairline: rgba(26, 25, 22, 0.1);
+  --border-strong: rgba(26, 25, 22, 0.18);
+
+  /* Brand & Semantic Tokens */
+  --brand-primary: #166534;
+  --brand-primary-hover: #14532d;
+  --brand-tint: #eef5f0;
+  --brand-border: rgba(22, 101, 52, 0.22);
+
+  --semantic-warn: #92400e;
+  --semantic-warn-bg: #fdf6e7;
+  --semantic-warn-border: rgba(146, 64, 14, 0.22);
+
+  --semantic-danger: #b91c1c;
+  --semantic-danger-hover: #991b1b;
+  --semantic-danger-bg: #fdf2f2;
+  --semantic-danger-border: rgba(185, 28, 28, 0.22);
+
+  /* Single Motion Easing */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --background: var(--surface-page);
+  --foreground: var(--ink-primary);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --color-background: var(--surface-page);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Browser Surface Craft */
+::selection {
+  background-color: #d1e7d8;
+  color: #14532d;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  background: var(--surface-page);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  caret-color: var(--brand-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Native <dialog> modal scroll containment & top-layer styling (modern-web-guidance) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 25, 22, 0.22) transparent;
+}
+
+:where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment & top-layer styling */
 dialog:not([open]) {
   display: none;
 }
@@ -25,6 +82,7 @@ dialog:not([open]) {
 dialog[open] {
   display: flex;
   flex-direction: column;
+  animation: dialog-enter 220ms var(--ease-out-expo);
 }
 
 dialog:modal {
@@ -32,10 +90,59 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgb(15 23 42 / 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(26, 25, 22, 0.5);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero initial entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 540ms var(--ease-out-expo) both;
+}
+
+.animate-hero-rise-delay {
+  animation: hero-rise 580ms var(--ease-out-expo) 90ms both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: hero-rise 620ms var(--ease-out-expo) 180ms both;
+}
+
+/* Scroll reveal micro-interaction */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 520ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Responsive table wrapper */
@@ -63,6 +170,51 @@ textarea {
   font-size: max(1rem, 1em);
 }
 
+/* Quiet press & hover micro-interactions */
+.btn-press {
+  transition:
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo),
+    transform 140ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.card-lift {
+  transition:
+    border-color 180ms var(--ease-out-expo),
+    box-shadow 240ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+}
+
+.card-lift:hover {
+  border-color: rgba(22, 101, 52, 0.28);
+  box-shadow: 0 10px 28px rgba(26, 25, 22, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Print utilities for Kartu QR & Struk Digital */
 @media print {
   .no-print {
@@ -71,6 +223,7 @@ textarea {
 
   body {
     background: #ffffff !important;
+    color: #000000 !important;
   }
 
   dialog[open] {

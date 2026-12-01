@@ -32,39 +32,39 @@ export function DistributionChart({
   const data = mode === "fertilizer" ? byFertilizer : byKiosk;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+    <div className="rounded-xl border border-[#E4E0D8] bg-white p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
-          <h2 className="text-base font-extrabold text-slate-900">
-            Grafik Distribusi &amp; Ketersediaan Pupuk (Sak)
+          <h2 className="text-base font-semibold text-[#1A1916]">
+            Distribusi dan ketersediaan pupuk (sak)
           </h2>
-          <p className="text-xs text-slate-500">
-            Perbandingan total stok tersedia di kios vs total tersalurkan ke petani
+          <p className="mt-0.5 text-xs text-[#6E695E]">
+            Perbandingan saldo stok tersedia di kios dengan jumlah yang telah tersalurkan ke petani
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 self-start">
+        <div className="inline-flex rounded-lg border border-[#E4E0D8] bg-[#EFECE4] p-1 self-start">
           <button
             type="button"
             onClick={() => setMode("fertilizer")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+            className={`btn-press rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
               mode === "fertilizer"
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#1A1916]"
+                : "text-[#524E46] hover:text-[#1A1916]"
             }`}
           >
-            Per Jenis Pupuk
+            Per jenis pupuk
           </button>
           <button
             type="button"
             onClick={() => setMode("kiosk")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+            className={`btn-press rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
               mode === "kiosk"
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#1A1916]"
+                : "text-[#524E46] hover:text-[#1A1916]"
             }`}
           >
-            Per Kios Resmi
+            Per kios resmi
           </button>
         </div>
       </div>
@@ -73,38 +73,54 @@ export function DistributionChart({
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
-            margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
+            margin={{ top: 8, right: 16, left: 0, bottom: 8 }}
+            barGap={6}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E4E0D8" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fontSize: 12, fill: "#475569" }}
+              tick={{ fontSize: 12, fill: "#524E46" }}
+              axisLine={{ stroke: "#E4E0D8" }}
+              tickLine={false}
               interval={0}
               tickFormatter={(val: string) =>
                 val.length > 22 ? `${val.slice(0, 20)}…` : val
               }
             />
-            <YAxis tick={{ fontSize: 12, fill: "#475569" }} allowDecimals={false} />
+            <YAxis
+              tick={{ fontSize: 12, fill: "#6E695E" }}
+              axisLine={false}
+              tickLine={false}
+              allowDecimals={false}
+            />
             <Tooltip
+              cursor={{ fill: "rgba(26, 25, 22, 0.03)" }}
               contentStyle={{
-                borderRadius: "12px",
-                borderColor: "#cbd5e1",
+                borderRadius: "8px",
+                borderColor: "#E4E0D8",
+                backgroundColor: "#FFFFFF",
+                boxShadow: "0 4px 16px rgba(26, 25, 22, 0.08)",
                 fontSize: "12px",
+                color: "#1A1916",
               }}
               formatter={(value) => [`${value} sak`, ""]}
             />
-            <Legend wrapperStyle={{ fontSize: "12px" }} />
+            <Legend
+              wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "#524E46" }}
+            />
             <Bar
               dataKey="stokTersedia"
-              name="Stok Tersedia (Sak)"
-              fill="#059669"
-              radius={[6, 6, 0, 0]}
+              name="Stok tersedia (sak)"
+              fill="#166534"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={44}
             />
             <Bar
               dataKey="tersalurkan"
-              name="Tersalurkan (Sak)"
-              fill="#0f172a"
-              radius={[6, 6, 0, 0]}
+              name="Tersalurkan (sak)"
+              fill="#A8A29E"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={44}
             />
           </BarChart>
         </ResponsiveContainer>

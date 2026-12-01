@@ -54,14 +54,12 @@ export function QrScannerModal({
                 });
             }
           },
-          () => {
-            // Frame without QR code — ignore
-          }
+          () => {}
         );
       } catch {
         if (!cancelled) {
           setCameraError(
-            "Kamera tidak tersedia atau izin kamera ditolak. Anda dapat memasukkan kode token QR secara manual di bawah ini."
+            "Kamera tidak tersedia atau izin kamera ditolak. Masukkan kode token QR secara manual di bawah."
           );
         }
       }
@@ -98,32 +96,32 @@ export function QrScannerModal({
       maxWidthClass="max-w-md"
     >
       <div className="space-y-4">
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900 min-h-[240px] flex items-center justify-center relative">
+        <div className="overflow-hidden rounded-xl border border-[#E4E0D8] bg-[#1A1916] min-h-[240px] flex items-center justify-center relative">
           <div id={containerId} className="w-full" />
           {cameraError && (
-            <div className="p-5 text-center text-white space-y-2">
-              <Camera className="h-8 w-8 mx-auto text-slate-400" />
-              <p className="text-xs text-slate-200">{cameraError}</p>
+            <div className="p-5 text-center text-[#F7F5F0] space-y-2">
+              <Camera className="h-7 w-7 mx-auto text-[#A8A29E]" strokeWidth={1.5} aria-hidden="true" />
+              <p className="text-xs text-[#E4E0D8] leading-relaxed">{cameraError}</p>
             </div>
           )}
         </div>
 
         {cameraError && (
-          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-            <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+          <div className="flex items-start gap-2 rounded-lg border border-[#92400E]/20 bg-[#FDF6E7] p-3 text-xs text-[#92400E]">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
             <span>
-              Tips demo desktop: salin <code>qrToken</code> dari Kartu QR petani
-              (misal <code>QR-SMPK-SILO-0001</code>) lalu tempel di kolom berikut.
+              Untuk demo di desktop, salin token dari Kartu QR petani (contoh{" "}
+              <code className="font-mono">QR-SMPK-SILO-0001</code>) lalu tempel di bawah.
             </span>
           </div>
         )}
 
-        <form onSubmit={handleManualSubmit} className="space-y-2 border-t border-slate-200 pt-4">
+        <form onSubmit={handleManualSubmit} className="space-y-2 border-t border-[#E4E0D8] pt-4">
           <label
             htmlFor="manual-qr-input"
-            className="block text-xs font-semibold text-slate-700"
+            className="block text-xs font-medium text-[#524E46]"
           >
-            Atau Masukkan Token QR Manual
+            Atau masukkan token QR manual
           </label>
           <div className="flex gap-2">
             <input
@@ -131,12 +129,12 @@ export function QrScannerModal({
               type="text"
               value={manualToken}
               onChange={(e) => setManualToken(e.target.value)}
-              placeholder="Contoh: QR-SMPK-SILO-0001"
-              className="h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-mono text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              placeholder="QR-SMPK-SILO-0001"
+              className="h-11 flex-1 rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3.5 font-mono text-sm text-[#1A1916] focus:border-[#166534] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
-              className="h-11 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800"
+              className="btn-press h-11 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
             >
               Gunakan
             </button>

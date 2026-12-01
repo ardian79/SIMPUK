@@ -1,11 +1,5 @@
-import { QuotaChecker } from "@/components/public/quota-checker";
-import { HetAndStocksBoard } from "@/components/public/het-and-stocks-board";
+import { LandingSections } from "@/components/public/landing-sections";
 
 export default function HomePage() {
-  return (
-    <>
-      <QuotaChecker />
-      <HetAndStocksBoard />
-    </>
-  );
+  return <LandingSections />;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Tag, Plus, Pencil, AlertCircle, Lock, Info } from "lucide-react";
+import { Plus, Pencil, AlertCircle, Lock, Info } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
@@ -99,89 +99,80 @@ export default function AdminPupukPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Master Pupuk &amp; Harga HET Resmi
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+            Master pupuk dan harga HET resmi
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Atur daftar jenis pupuk bersubsidi dan Harga Eceran Tertinggi (HET)
-            yang dikunci otomatis di seluruh kasir kios.
+          <p className="mt-1 text-sm text-[#524E46]">
+            Atur daftar jenis pupuk bersubsidi dan Harga Eceran Tertinggi yang dikunci otomatis di kasir kios.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
+          className="btn-press inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
         >
-          <Plus className="h-4 w-4" />
-          Tambah Jenis Pupuk
+          <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          Tambah jenis pupuk
         </button>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950">
-        <Info className="h-4 w-4 shrink-0 text-emerald-700 mt-0.5" />
+      <div className="flex items-start gap-2.5 rounded-lg border border-[#166534]/20 bg-[#EEF5F0]/70 p-4 text-xs text-[#14532D] leading-relaxed">
+        <Info className="h-4 w-4 shrink-0 text-[#166534] mt-0.5" strokeWidth={1.75} aria-hidden="true" />
         <span>
-          <strong>Integritas Riwayat:</strong> Perubahan harga HET hanya berlaku
-          untuk transaksi penebusan <strong>baru</strong>. Seluruh riwayat
-          transaksi lama tetap mempertahankan snapshot harga HET saat transaksi
-          terjadi.
+          <strong>Integritas riwayat:</strong> Perubahan harga HET hanya berlaku
+          untuk transaksi penebusan baru. Seluruh transaksi sebelumnya tetap
+          menyimpan snapshot harga HET saat transaksi tercatat.
         </span>
       </div>
 
       <TableWrapper label="Daftar Master Pupuk dan Harga HET">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+          <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-slate-200">Kode</th>
-              <th className="px-4 py-3 border-b border-slate-200">Nama Pupuk</th>
-              <th className="px-4 py-3 border-b border-slate-200">Satuan</th>
-              <th className="px-4 py-3 border-b border-slate-200 text-right">
-                HET Terkunci
-              </th>
-              <th className="px-4 py-3 border-b border-slate-200">
-                Diperbarui (WIB)
-              </th>
-              <th className="px-4 py-3 border-b border-slate-200 text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama pupuk</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Satuan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET terkunci</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8]">Diperbarui (WIB)</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 bg-white">
+          <tbody className="divide-y divide-[#E4E0D8] bg-white">
             {loading ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                <td colSpan={6} className="px-4 py-8 text-center text-[#6E695E]">
                   Memuat data pupuk...
                 </td>
               </tr>
             ) : (
               fertilizers.map((f) => (
-                <tr key={f.id} className="hover:bg-slate-50/70">
+                <tr key={f.id} className="hover:bg-[#F7F5F0]/60">
                   <td className="px-4 py-4">
-                    <Badge variant="emerald">{f.code}</Badge>
+                    <Badge variant="emerald" className="font-mono">{f.code}</Badge>
                   </td>
-                  <td className="px-4 py-4 font-bold text-slate-900">
-                    <span className="inline-flex items-center gap-2">
-                      <Tag className="h-4 w-4 text-emerald-700" />
-                      {f.name}
-                    </span>
+                  <td className="px-4 py-4 font-medium text-[#1A1916]">
+                    {f.name}
                   </td>
-                  <td className="px-4 py-4 text-slate-600">{f.unit}</td>
-                  <td className="px-4 py-4 text-right font-extrabold tabular-nums text-emerald-700">
-                    <span className="inline-flex items-center gap-1">
-                      <Lock className="h-3.5 w-3.5" />
+                  <td className="px-4 py-4 text-[#524E46]">{f.unit}</td>
+                  <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {formatRupiah(f.hetPrice)}
                     </span>
                   </td>
-                  <td className="px-4 py-4 text-xs text-slate-500">
+                  <td className="px-4 py-4 text-xs text-[#6E695E]">
                     {formatDateTimeWIB(f.updatedAt)}
                   </td>
                   <td className="px-4 py-4 text-right">
                     <button
                       type="button"
                       onClick={() => openEdit(f)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3 text-xs font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
                     >
-                      <Pencil className="h-3.5 w-3.5" />
+                      <Pencil className="h-3.5 w-3.5 text-[#524E46]" strokeWidth={1.5} aria-hidden="true" />
                       Ubah HET
                     </button>
                   </td>
@@ -195,23 +186,23 @@ export default function AdminPupukPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editing ? `Edit Pupuk & HET (${editing.code})` : "Tambah Jenis Pupuk"}
+        title={editing ? `Edit pupuk dan HET (${editing.code})` : "Tambah jenis pupuk"}
         maxWidthClass="max-w-md"
       >
         {error && (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+            className="mb-4 flex items-start gap-2 rounded-lg border border-[#B91C1C]/20 bg-[#FDF2F2] p-3.5 text-sm text-[#991B1B]"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#B91C1C] mt-0.5" strokeWidth={1.75} aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label htmlFor="fert-code" className="block text-xs font-bold text-slate-700 mb-1">
-              Kode Pupuk *
+            <label htmlFor="fert-code" className="block text-xs font-medium text-[#524E46] mb-1.5">
+              Kode pupuk *
             </label>
             <input
               id="fert-code"
@@ -221,13 +212,13 @@ export default function AdminPupukPage() {
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="UREA / NPK / ORGANIK"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-sm disabled:bg-slate-100"
+              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 font-mono text-sm disabled:bg-[#EFECE4]"
             />
           </div>
 
           <div>
-            <label htmlFor="fert-name" className="block text-xs font-bold text-slate-700 mb-1">
-              Nama Pupuk Bersubsidi *
+            <label htmlFor="fert-name" className="block text-xs font-medium text-[#524E46] mb-1.5">
+              Nama pupuk bersubsidi *
             </label>
             <input
               id="fert-name"
@@ -236,13 +227,13 @@ export default function AdminPupukPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Pupuk Urea Subsidi"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="fert-het" className="block text-xs font-bold text-slate-700 mb-1">
-              Harga HET Resmi (Rupiah per Sak) *
+            <label htmlFor="fert-het" className="block text-xs font-medium text-[#524E46] mb-1.5">
+              Harga HET resmi (Rupiah per sak) *
             </label>
             <input
               id="fert-het"
@@ -252,12 +243,12 @@ export default function AdminPupukPage() {
               required
               value={hetPrice}
               onChange={(e) => setHetPrice(e.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-bold tabular-nums text-sm"
+              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 font-semibold tabular-nums text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="fert-unit" className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="fert-unit" className="block text-xs font-medium text-[#524E46] mb-1.5">
               Satuan *
             </label>
             <input
@@ -266,22 +257,22 @@ export default function AdminPupukPage() {
               required
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm"
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E0D8]">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700"
+              className="btn-press h-10 rounded-lg border border-[#D6D1C6] bg-white px-4 text-sm font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-11 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="btn-press h-10 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
             >
               {saving ? "Menyimpan..." : "Simpan HET"}
             </button>

@@ -1,18 +1,10 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import Link from "next/link";
-import {
-  Tag,
-  Store,
-  Search,
-  MapPin,
-  Megaphone,
-  ShieldAlert,
-  RefreshCw,
-} from "lucide-react";
+import { Search, MapPin, RefreshCw, Lock } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
-import { Badge } from "@/components/ui/badge";
+import { ImageSlot } from "@/components/ui/image-slot";
+import { Reveal } from "@/components/ui/reveal";
 import { formatRupiah } from "@/lib/format";
 
 interface FertilizerInfo {
@@ -85,130 +77,105 @@ export function HetAndStocksBoard() {
   }, [kiosks, query]);
 
   return (
-    <section className="py-10 sm:py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Kolom Kiri: Daftar HET Resmi */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <Tag className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    Daftar HET Resmi
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Harga Eceran Tertinggi Pemerintah (Terkunci di Sistem)
-                  </p>
-                </div>
-              </div>
+    <section
+      id="het-stok"
+      className="scroll-mt-16 border-b border-[#E4E0D8] bg-[#F3F0E8]/75 py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+                Harga HET resmi dan stok kios
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#524E46]">
+                Pantau harga acuan pemerintah dan ketersediaan stok pupuk di
+                kios resmi secara transparan.
+              </p>
             </div>
 
-            <div className="space-y-3">
+            <button
+              type="button"
+              onClick={loadData}
+              className="btn-press inline-flex h-10 items-center gap-1.5 self-start sm:self-auto rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-xs font-medium text-[#524E46] hover:bg-[#EFECE4] hover:text-[#1A1916] cursor-pointer"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              Muat ulang
+            </button>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Kolom Kiri: Gambar Distribusi + Daftar HET Resmi */}
+          <Reveal delayMs={60} className="lg:col-span-5 space-y-5">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#E4E0D8] bg-white">
+              <ImageSlot
+                src="/images/section-het.jpg"
+                alt="Distribusi pupuk bersubsidi resmi"
+                placeholderPath="public/images/section-het.jpg"
+                placeholderLabel="Gambar section HET & Stok (1200×800)"
+                variant="card"
+              />
+            </div>
+
+            <div className="rounded-xl border border-[#E4E0D8] bg-white divide-y divide-[#E4E0D8] overflow-hidden card-lift">
+              <div className="flex items-center justify-between bg-[#FBFBF9] px-5 py-3">
+                <span className="text-xs font-semibold text-[#1A1916]">
+                  Daftar HET pemerintah
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs text-[#166534]">
+                  <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                  Terkunci
+                </span>
+              </div>
               {loading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+                <div className="p-5 text-sm text-[#6E695E]">
                   Memuat daftar harga HET resmi...
                 </div>
               ) : fertilizers.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+                <div className="p-5 text-sm text-[#6E695E]">
                   Belum ada data pupuk terdaftar.
                 </div>
               ) : (
                 fertilizers.map((f) => (
                   <div
                     key={f.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex items-center justify-between gap-4"
+                    className="flex items-center justify-between gap-4 px-5 py-4"
                   >
                     <div>
-                      <Badge variant="emerald" className="mb-1.5">
+                      <span className="inline-block rounded-md border border-[#166534]/20 bg-[#EEF5F0] px-2 py-0.5 font-mono text-xs font-medium text-[#14532D] mb-1">
                         {f.code}
-                      </Badge>
-                      <h3 className="font-bold text-slate-900">{f.name}</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Satuan: {f.unit}
-                      </p>
+                      </span>
+                      <h3 className="text-sm font-medium text-[#1A1916]">
+                        {f.name}
+                      </h3>
+                      <p className="text-xs text-[#6E695E]">{f.unit}</p>
                     </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-xs font-medium text-slate-500">
-                        HET Resmi
-                      </div>
-                      <div className="text-xl font-extrabold tabular-nums text-emerald-700">
+                    <div className="text-right shrink-0 tabular-nums">
+                      <div className="text-lg font-semibold text-[#166534]">
                         {formatRupiah(f.hetPrice)}
                       </div>
-                      <div className="text-[11px] text-slate-400">per sak</div>
+                      <div className="text-xs text-[#6E695E]">per sak</div>
                     </div>
                   </div>
                 ))
               )}
             </div>
-
-            {/* Banner Lapor Pelanggaran */}
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white">
-                  <ShieldAlert className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-rose-950">
-                    Menemukan Penjualan di Atas HET?
-                  </h3>
-                  <p className="mt-1 text-xs text-rose-900/80 leading-relaxed">
-                    Laporkan secara <strong>100% anonim</strong> tanpa mencantumkan
-                    nama, NIK, atau nomor HP. Anda akan menerima kode tiket untuk
-                    memantau tindak lanjut Dinas Pertanian.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Link
-                      href="/lapor"
-                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-rose-600 px-4 text-xs font-bold text-white shadow-sm hover:bg-rose-700"
-                    >
-                      <Megaphone className="h-3.5 w-3.5" />
-                      Lapor Pelanggaran
-                    </Link>
-                    <Link
-                      href="/lacak"
-                      className="inline-flex h-10 items-center rounded-xl border border-rose-300 bg-white px-4 text-xs font-bold text-rose-700 hover:bg-rose-50"
-                    >
-                      Lacak Kode Tiket
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </Reveal>
 
           {/* Kolom Kanan: Tabel Stok Kios Resmi */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <Store className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    Stok Kios Resmi Real-Time
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Ketersediaan pupuk subsidi di kios resmi Kecamatan Silo
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={loadData}
-                className="inline-flex h-10 items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-                Muat Ulang
-              </button>
-            </div>
-
+          <Reveal delayMs={120} className="lg:col-span-7 space-y-4">
             <search>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E695E]"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
                 <label htmlFor="kiosk-filter" className="sr-only">
                   Cari nama kios atau desa
                 </label>
@@ -217,35 +184,35 @@ export function HetAndStocksBoard() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Cari nama kios atau desa (misal: Silo, Garahan)..."
-                  className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  placeholder="Cari nama kios atau desa"
+                  className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-white pl-10 pr-4 text-sm text-[#1A1916] placeholder:text-[#8A8478] focus:border-[#166534] focus:outline-none"
                 />
               </div>
             </search>
 
             <TableWrapper label="Tabel Stok Pupuk Kios Resmi">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
                   <tr>
-                    <th className="px-4 py-3 border-b border-slate-200">
-                      Kios Resmi &amp; Lokasi
+                    <th className="px-4 py-3 border-b border-[#E4E0D8]">
+                      Kios resmi dan lokasi
                     </th>
                     {fertilizers.map((f) => (
                       <th
                         key={f.id}
-                        className="px-4 py-3 border-b border-slate-200 text-right"
+                        className="px-4 py-3 border-b border-[#E4E0D8] text-right font-mono"
                       >
                         {f.code}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
+                <tbody className="divide-y divide-[#E4E0D8] bg-white">
                   {loading ? (
                     <tr>
                       <td
                         colSpan={Math.max(2, fertilizers.length + 1)}
-                        className="px-4 py-8 text-center text-slate-500"
+                        className="px-4 py-8 text-center text-[#6E695E]"
                       >
                         Memuat data stok kios...
                       </td>
@@ -254,7 +221,7 @@ export function HetAndStocksBoard() {
                     <tr>
                       <td
                         colSpan={Math.max(2, fertilizers.length + 1)}
-                        className="px-4 py-8 text-center text-slate-500"
+                        className="px-4 py-8 text-center text-[#6E695E]"
                       >
                         Tidak ditemukan kios resmi yang cocok dengan pencarian Anda.
                       </td>
@@ -265,16 +232,25 @@ export function HetAndStocksBoard() {
                         kiosk.stocks.map((s) => [s.fertilizerId, s.currentQty])
                       );
                       return (
-                        <tr key={kiosk.id} className="hover:bg-slate-50/70">
+                        <tr key={kiosk.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
                           <td className="px-4 py-4">
-                            <div className="font-bold text-slate-900">
-                              {kiosk.name}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-medium text-[#1A1916]">
+                                {kiosk.name}
+                              </span>
+                              <span className="font-mono text-[11px] text-[#6E695E]">
+                                {kiosk.code}
+                              </span>
                             </div>
-                            <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
-                              <MapPin className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                            <div className="mt-1 flex items-center gap-1.5 text-xs text-[#524E46]">
+                              <MapPin
+                                className="h-3.5 w-3.5 text-[#166534] shrink-0"
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                              />
                               {kiosk.village}, {kiosk.district}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-slate-400">
+                            <div className="mt-0.5 text-xs text-[#6E695E]">
                               {kiosk.address}
                             </div>
                           </td>
@@ -283,15 +259,15 @@ export function HetAndStocksBoard() {
                             return (
                               <td
                                 key={f.id}
-                                className="px-4 py-4 text-right align-top tabular-nums"
+                                className="px-4 py-4 text-right align-top tabular-nums whitespace-nowrap"
                               >
                                 <span
                                   className={
                                     qty > 15
-                                      ? "inline-flex items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-800"
+                                      ? "font-semibold text-[#166534]"
                                       : qty > 0
-                                        ? "inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-sm font-bold text-amber-800"
-                                        : "inline-flex items-center rounded-lg bg-rose-50 px-2.5 py-1 text-sm font-bold text-rose-700"
+                                        ? "font-semibold text-[#92400E]"
+                                        : "font-semibold text-[#B91C1C]"
                                   }
                                 >
                                   {qty} sak
@@ -306,7 +282,7 @@ export function HetAndStocksBoard() {
                 </tbody>
               </table>
             </TableWrapper>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

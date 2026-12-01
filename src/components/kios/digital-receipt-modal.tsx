@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Printer, Sprout, CheckCircle2 } from "lucide-react";
+import { Lock, Printer, Sprout } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { formatDateTimeWIB, formatRupiah } from "@/lib/format";
 
@@ -55,103 +55,94 @@ export function DigitalReceiptModal({
       description="Bukti penebusan pupuk bersubsidi dengan harga HET terkunci."
       maxWidthClass="max-w-md"
     >
-      <div className="rounded-2xl border-2 border-slate-900 bg-white p-5 space-y-4">
-        {/* Header Struk */}
-        <div className="text-center border-b border-dashed border-slate-300 pb-4">
-          <div className="inline-flex items-center gap-1.5 text-emerald-700 font-extrabold text-sm tracking-wide">
-            <Sprout className="h-4 w-4" />
-            STRUK RESMI SIMPUK
+      <div className="rounded-xl border border-[#1A1916] bg-white p-5 space-y-4">
+        <div className="text-center border-b border-dashed border-[#C7C1B5] pb-4">
+          <div className="inline-flex items-center gap-1.5 text-[#166534] font-semibold text-sm">
+            <Sprout className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            Struk Resmi SIMPUK
           </div>
-          <p className="mt-1 font-bold text-slate-900">{receipt.kiosk.name}</p>
-          <p className="text-xs text-slate-500">{receipt.kiosk.address}</p>
-          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-bold text-emerald-800">
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            TRANSAKSI TERVERIFIKASI
-          </div>
+          <p className="mt-1 font-semibold text-[#1A1916]">{receipt.kiosk.name}</p>
+          <p className="text-xs text-[#6E695E]">{receipt.kiosk.address}</p>
         </div>
 
-        {/* Metadata Transaksi */}
-        <div className="space-y-1.5 text-xs border-b border-dashed border-slate-300 pb-4">
+        <div className="space-y-1.5 text-xs border-b border-dashed border-[#C7C1B5] pb-4">
           <div className="flex justify-between gap-2">
-            <span className="text-slate-500">Kode Struk</span>
-            <span className="font-mono font-bold text-slate-900">
+            <span className="text-[#6E695E]">Kode struk</span>
+            <span className="font-mono font-medium text-[#1A1916]">
               {receipt.receiptCode}
             </span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-slate-500">Tanggal / Jam</span>
-            <span className="font-semibold text-slate-800">
+            <span className="text-[#6E695E]">Tanggal dan jam</span>
+            <span className="font-medium text-[#1A1916]">
               {formatDateTimeWIB(receipt.createdAt)}
             </span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-slate-500">Musim Tanam</span>
-            <span className="font-semibold text-slate-800">
-              {receipt.seasonYear}
-            </span>
+            <span className="text-[#6E695E]">Musim tanam</span>
+            <span className="font-mono text-[#1A1916]">{receipt.seasonYear}</span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-slate-500">Nama Petani</span>
-            <span className="font-bold text-slate-900">
+            <span className="text-[#6E695E]">Nama petani</span>
+            <span className="font-semibold text-[#1A1916]">
               {receipt.farmer.fullName}
             </span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-slate-500">NIK (Tersamar)</span>
-            <span className="font-mono font-semibold text-slate-800">
+            <span className="text-[#6E695E]">NIK (tersamar)</span>
+            <span className="font-mono text-[#1A1916]">
               {receipt.farmer.maskedNik}
             </span>
           </div>
         </div>
 
-        {/* Rincian Pupuk & HET Terkunci */}
-        <div className="space-y-2 text-sm border-b border-dashed border-slate-300 pb-4">
+        <div className="space-y-2 text-sm border-b border-dashed border-[#C7C1B5] pb-4">
           <div className="flex justify-between gap-2">
-            <span className="font-bold text-slate-900">
+            <span className="font-medium text-[#1A1916]">
               {receipt.fertilizer.name}
             </span>
-            <span className="font-bold tabular-nums text-slate-900">
+            <span className="font-semibold tabular-nums text-[#1A1916]">
               {receipt.qty} sak
             </span>
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-600">
+          <div className="flex items-center justify-between text-xs text-[#524E46]">
             <span className="inline-flex items-center gap-1">
-              <Lock className="h-3.5 w-3.5 text-emerald-700" />
-              Harga HET Terkunci ({receipt.fertilizer.unit})
+              <Lock className="h-3.5 w-3.5 text-[#166534]" strokeWidth={1.75} aria-hidden="true" />
+              Harga HET terkunci ({receipt.fertilizer.unit})
             </span>
-            <span className="font-semibold tabular-nums">
+            <span className="font-medium tabular-nums">
               {formatRupiah(receipt.lockedHetPrice)}
             </span>
           </div>
-          <div className="flex justify-between items-baseline pt-2 border-t border-slate-200">
-            <span className="text-sm font-bold text-slate-900">Total Bayar</span>
-            <span className="text-lg font-extrabold tabular-nums text-emerald-700">
+          <div className="flex justify-between items-baseline pt-2 border-t border-[#E4E0D8]">
+            <span className="text-sm font-semibold text-[#1A1916]">Total bayar</span>
+            <span className="text-lg font-semibold tabular-nums text-[#166534]">
               {formatRupiah(receipt.totalPrice)}
             </span>
           </div>
           {typeof remainingQuota === "number" && (
-            <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 flex justify-between text-xs">
-              <span className="text-slate-600">Sisa Kuota Petani Terbaru</span>
-              <span className="font-bold tabular-nums text-slate-900">
+            <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] px-3 py-2 flex justify-between text-xs">
+              <span className="text-[#524E46]">Sisa kuota petani terbaru</span>
+              <span className="font-semibold tabular-nums text-[#1A1916]">
                 {remainingQuota} sak
               </span>
             </div>
           )}
         </div>
 
-        {/* Bukti Foto */}
         <div className="text-center">
-          <p className="text-[11px] font-semibold text-slate-500 mb-2">
-            Bukti Foto Serah Terima Tercatat di Sistem
+          <p className="text-xs text-[#6E695E] mb-2">
+            Bukti foto serah terima tercatat
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={receipt.proofPhotoUrl}
             alt="Bukti foto serah terima"
-            className="mx-auto max-h-32 rounded-lg border border-slate-200 object-cover"
+            className="mx-auto max-h-32 rounded-lg border border-[#E4E0D8] object-cover"
           />
-          <p className="mt-3 text-[10px] text-slate-400">
-            Harga di atas adalah HET resmi pemerintah. Laporkan pelanggaran secara anonim di portal SIMPUK.
+          <p className="mt-3 text-[11px] text-[#6E695E]">
+            Harga di atas merupakan HET resmi pemerintah. Laporkan pelanggaran
+            secara anonim melalui portal SIMPUK.
           </p>
         </div>
       </div>
@@ -160,17 +151,17 @@ export function DigitalReceiptModal({
         <button
           type="button"
           onClick={onClose}
-          className="h-11 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="btn-press h-10 rounded-lg border border-[#D6D1C6] bg-white px-4 text-sm font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
         >
           Selesai
         </button>
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white hover:bg-emerald-800"
+          className="btn-press inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
         >
-          <Printer className="h-4 w-4" />
-          Cetak Struk
+          <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          Cetak struk
         </button>
       </div>
     </Modal>

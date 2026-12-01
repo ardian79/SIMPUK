@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import {
-  Sprout,
   LayoutDashboard,
   Users,
   Store,
@@ -16,11 +15,27 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { cn } from "@/lib/utils";
 
 interface SidebarBadges {
   openAnomaliesCount: number;
   newReportsCount: number;
+}
+
+const ADMIN_PAGE_TITLES: Record<string, string> = {
+  "/admin": "Dashboard Pengawasan",
+  "/admin/anomali": "Radar Deteksi Anomali",
+  "/admin/laporan": "Laporan Anonim",
+  "/admin/petani": "Master Petani e-RDKK",
+  "/admin/kios": "Kios Resmi & Stok",
+  "/admin/pupuk": "Master Pupuk & HET",
+};
+
+function getInitials(name?: string | null): string {
+  if (!name) return "AD";
+  const parts = name.trim().split(/\s+/).slice(0, 2);
+  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "AD";
 }
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -46,147 +61,200 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       .catch(() => {});
   }, [pathname]);
 
-  const navItems = [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, badge: 0, badgeTone: "slate" as const },
-    { href: "/admin/petani", label: "Data Petani", icon: Users, badge: 0, badgeTone: "slate" as const },
-    { href: "/admin/kios", label: "Kios & Stok", icon: Store, badge: 0, badgeTone: "slate" as const },
-    { href: "/admin/pupuk", label: "Pupuk & HET", icon: Tag, badge: 0, badgeTone: "slate" as const },
+  const pageTitle = ADMIN_PAGE_TITLES[pathname] ?? "Panel Admin Dinas";
+  const userName = session?.user?.name ?? "Admin Dinas";
+  const userEmail = session?.user?.email ?? "Admin Dinas Pertanian";
+
+  const navGroups = [
     {
-      href: "/admin/anomali",
-      label: "Radar Anomali",
-      icon: ShieldAlert,
-      badge: badges.openAnomaliesCount,
-      badgeTone: "rose" as const,
+      label: "Pemantauan",
+      items: [
+        { href: "/admin", label: "Dashboard", icon: LayoutDashboard, badge: 0, tone: "muted" as const },
+        {
+          href: "/admin/anomali",
+          label: "Radar anomali",
+          icon: ShieldAlert,
+          badge: badges.openAnomaliesCount,
+          tone: "danger" as const,
+        },
+        {
+          href: "/admin/laporan",
+          label: "Laporan anonim",
+          icon: Megaphone,
+          badge: badges.newReportsCount,
+          tone: "warn" as const,
+        },
+      ],
     },
     {
-      href: "/admin/laporan",
-      label: "Laporan Anonim",
-      icon: Megaphone,
-      badge: badges.newReportsCount,
-      badgeTone: "amber" as const,
+      label: "Data induk",
+      items: [
+        { href: "/admin/petani", label: "Petani e-RDKK", icon: Users, badge: 0, tone: "muted" as const },
+        { href: "/admin/kios", label: "Kios & stok", icon: Store, badge: 0, tone: "muted" as const },
+        { href: "/admin/pupuk", label: "Pupuk & HET", icon: Tag, badge: 0, tone: "muted" as const },
+      ],
     },
   ];
 
-  const renderNavLinks = (onNavigate?: () => void) => (
-    <nav aria-label="Navigasi Admin Dinas" className="space-y-1">
-      {navItems.map((item) => {
-        const Icon = item.icon;
-        const active = pathname === item.href;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition",
-              active
-                ? "bg-emerald-700 text-white shadow-sm"
-                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
-            )}
-          >
-            <span className="flex items-center gap-2.5">
-              <Icon className="h-4 w-4 shrink-0" />
-              {item.label}
-            </span>
-            {item.badge > 0 && (
-              <span
-                className={cn(
-                  "inline-flex min-w-5 h-5 items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold tabular-nums",
-                  active
-                    ? "bg-white text-emerald-800"
-                    : item.badgeTone === "rose"
-                      ? "bg-rose-600 text-white"
-                      : "bg-amber-500 text-white"
-                )}
-              >
-                {item.badge}
-              </span>
-            )}
-          </Link>
-        );
-      })}
+  const renderSidebarLinks = (onNavigate?: () => void) => (
+    <nav aria-label="Navigasi Admin Dinas" className="space-y-6">
+      {navGroups.map((group) => (
+        <div key={group.label}>
+          <p className="px-3 mb-2 text-xs font-medium text-[#6E695E]">
+            {group.label}
+          </p>
+          <div className="space-y-1">
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "btn-press flex h-10 items-center justify-between gap-2 rounded-lg px-3 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-[#EEF5F0] text-[#14532D]"
+                      : "text-[#524E46] hover:bg-[#F7F5F0] hover:text-[#1A1916]"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon
+                      className={cn(
+                        "h-4 w-4 shrink-0",
+                        active ? "text-[#166534]" : "text-[#6E695E]"
+                      )}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.badge > 0 && (
+                    <span
+                      className={cn(
+                        "font-mono text-xs font-semibold tabular-nums",
+                        item.tone === "danger"
+                          ? "text-[#B91C1C]"
+                          : item.tone === "warn"
+                            ? "text-[#92400E]"
+                            : "text-[#6E695E]"
+                      )}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </nav>
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200 bg-white">
-        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
-            <Sprout className="h-5 w-5" />
-          </div>
-          <div className="leading-tight">
-            <span className="block text-sm font-extrabold text-slate-900">
-              SIMPUK Admin
-            </span>
-            <span className="block text-[11px] font-medium text-slate-500">
-              Dinas Pertanian Jember
-            </span>
-          </div>
+    <div className="min-h-screen flex bg-[#F7F5F0]">
+      {/* Minimalist Left Sidebar (Desktop) */}
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E4E0D8] bg-white no-print">
+        <div className="flex h-16 items-center border-b border-[#E4E0D8] px-5">
+          <Link href="/admin" className="rounded-lg py-1">
+            <BrandLogo size="sm" subtitle="Panel Admin" />
+          </Link>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-4">{renderNavLinks()}</div>
+        <div className="flex-1 overflow-y-auto px-3 py-5">
+          {renderSidebarLinks()}
+        </div>
 
-        <div className="border-t border-slate-200 p-4 space-y-3">
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-slate-900 truncate">
-              {session?.user?.name ?? "Admin Dinas"}
-            </p>
-            <p className="text-[11px] text-slate-500 truncate">
-              {session?.user?.email ?? "admin@simpuk.id"}
-            </p>
-          </div>
+        <div className="border-t border-[#E4E0D8] p-3">
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+            className="btn-press flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-[#524E46] hover:bg-[#FDF2F2] hover:text-[#991B1B] cursor-pointer"
           >
-            <LogOut className="h-4 w-4" />
-            Keluar Sistem
+            <LogOut className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+            Keluar
           </button>
         </div>
       </aside>
 
-      {/* Main Content Column */}
-      <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        {/* Mobile Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
-              <Sprout className="h-5 w-5" />
+      {/* Mobile Drawer Overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden no-print">
+          <div
+            className="fixed inset-0 bg-[#1A1916]/40 backdrop-blur-[1px]"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col bg-white border-r border-[#E4E0D8]">
+            <div className="flex h-16 items-center justify-between border-b border-[#E4E0D8] px-4">
+              <BrandLogo size="sm" subtitle="Panel Admin" />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Tutup menu"
+                className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#524E46] hover:bg-[#F7F5F0] cursor-pointer"
+              >
+                <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
             </div>
-            <span className="text-sm font-extrabold text-slate-900">
-              SIMPUK Admin Dinas
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label="Toggle menu admin"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </header>
+            <div className="flex-1 overflow-y-auto px-3 py-5">
+              {renderSidebarLinks(() => setMobileOpen(false))}
+            </div>
+            <div className="border-t border-[#E4E0D8] p-3">
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/login" })}
+                className="btn-press flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-[#991B1B] hover:bg-[#FDF2F2] cursor-pointer"
+              >
+                <LogOut className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                Keluar
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
 
-        {mobileOpen && (
-          <div className="border-b border-slate-200 bg-white px-4 py-4 space-y-4 lg:hidden">
-            {renderNavLinks(() => setMobileOpen(false))}
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
+        {/* Top Navbar: Judul di kiri, Profil di kanan */}
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E4E0D8] bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 no-print">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              onClick={() => signOut({ callbackUrl: "/login" })}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-rose-700"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Buka menu admin"
+              className="btn-press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#1A1916] hover:bg-[#F7F5F0] lg:hidden cursor-pointer"
             >
-              <LogOut className="h-4 w-4" />
-              Keluar Sistem
+              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
+            <span className="text-base font-semibold tracking-[-0.015em] text-[#1A1916] truncate">
+              {pageTitle}
+            </span>
           </div>
-        )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          {/* Profil Admin di sebelah kanan */}
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="hidden sm:block text-right leading-tight min-w-0">
+              <p className="text-sm font-medium text-[#1A1916] truncate max-w-[200px]">
+                {userName}
+              </p>
+              <p className="text-xs text-[#6E695E] truncate max-w-[200px]">
+                {userEmail}
+              </p>
+            </div>
+            <div
+              aria-label={`Profil ${userName}`}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#166534]/20 bg-[#EEF5F0] text-xs font-semibold text-[#14532D]"
+            >
+              {getInitials(userName)}
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 p-5 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           {children}
         </main>
       </div>

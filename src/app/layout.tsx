@@ -6,14 +6,14 @@ import "./globals.css";
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "SIMPUK — Sistem Monitoring Pupuk Bersubsidi",
   description:
-    "Sistem pelacakan rantai pasok pupuk bersubsidi Kabupaten Jember — Pilot Project Desa Silo. Cek kuota e-RDKK, HET resmi, stok kios, dan pelaporan anonim.",
+    "Sistem monitoring rantai pasok pupuk bersubsidi. Cek kuota e-RDKK, harga HET resmi, stok kios resmi, dan pelaporan pelanggaran secara anonim.",
 };
 
 export default function RootLayout({
@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${plusJakartaSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-slate-50 text-slate-900 flex flex-col">
+      <body className="min-h-full bg-[#F7F5F0] text-[#1A1916] flex flex-col">
         <Providers>{children}</Providers>
       </body>
     </html>

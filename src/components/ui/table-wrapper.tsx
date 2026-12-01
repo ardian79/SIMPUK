@@ -17,7 +17,7 @@ export function TableWrapper({
       role="region"
       aria-label={label}
       className={cn(
-        "simpuk-table-wrapper rounded-xl border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600",
+        "simpuk-table-wrapper rounded-xl border border-[#E4E0D8] bg-white",
         className
       )}
     >
