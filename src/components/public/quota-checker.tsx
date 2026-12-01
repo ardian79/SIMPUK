@@ -14,7 +14,7 @@ import { Modal } from "@/components/ui/modal";
 import { Badge } from "@/components/ui/badge";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Reveal } from "@/components/ui/reveal";
-import { ACTIVE_SEASON, formatKg, formatRupiah } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg, formatRupiah, formatSeasonLabel } from "@/lib/format";
 
 interface QuotaItem {
   id: string;
@@ -96,8 +96,7 @@ export function QuotaChecker() {
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#524E46]">
               Masukkan 16 digit NIK untuk memeriksa sisa kuota musim tanam{" "}
-              <span className="font-mono text-xs text-[#1A1916]">{ACTIVE_SEASON}</span>{" "}
-              dan mengunduh Kartu QR penebusan.
+              {formatSeasonLabel(ACTIVE_SEASON)} dan mengunduh Kartu QR penebusan.
             </p>
           </div>
         </Reveal>
@@ -178,8 +177,8 @@ export function QuotaChecker() {
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
                   <Badge variant="emerald">Terdaftar e-RDKK</Badge>
-                  <span className="rounded-md border border-[#D6D1C6] bg-white px-2 py-0.5 font-mono text-xs text-[#524E46]">
-                    {result.seasonYear}
+                  <span className="rounded-md border border-[#D6D1C6] bg-white px-2 py-0.5 text-xs font-medium text-[#524E46]">
+                    Musim Tanam {formatSeasonLabel(result.seasonYear)}
                   </span>
                 </div>
                 <h3 className="text-xl font-semibold text-[#1A1916]">
@@ -293,7 +292,7 @@ export function QuotaChecker() {
                 <Sprout className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 Kartu Resmi SIMPUK
               </span>
-              <span className="font-mono text-[#524E46]">{result.seasonYear}</span>
+              <span className="text-[#524E46]">Musim Tanam {formatSeasonLabel(result.seasonYear)}</span>
             </div>
 
             <div className="mx-auto my-5 inline-flex rounded-xl border border-[#E4E0D8] bg-white p-4">

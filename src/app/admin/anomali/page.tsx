@@ -8,6 +8,7 @@ import { Modal } from "@/components/ui/modal";
 import { CustomSelect } from "@/components/ui/custom-select";
 import {
   ANOMALY_RULE_LABELS,
+  ANOMALY_SEVERITY_LABELS,
   ANOMALY_STATUS_LABELS,
   formatDateTimeWIB,
   formatKg,
@@ -162,14 +163,14 @@ export default function AdminAnomaliPage() {
         />
 
         <CustomSelect
-          ariaLabel="Filter Tingkat Keparahan"
+          ariaLabel="Filter Tingkat"
           value={severityFilter}
           onChange={setSeverityFilter}
-          className="w-full sm:w-56"
+          className="w-full sm:w-48"
           options={[
-            { value: "", label: "Semua Tingkat Keparahan" },
-            { value: "RED", label: "Kritis (Merah)" },
-            { value: "YELLOW", label: "Peringatan (Kuning)" },
+            { value: "", label: "Semua Tingkat" },
+            { value: "RED", label: "Kritis" },
+            { value: "YELLOW", label: "Peringatan" },
           ]}
         />
       </div>
@@ -208,7 +209,7 @@ export default function AdminAnomaliPage() {
                   </td>
                   <td className="px-4 py-3.5 text-center">
                     <Badge variant={a.severity === "RED" ? "rose" : "amber"}>
-                      {a.severity}
+                      {ANOMALY_SEVERITY_LABELS[a.severity] ?? a.severity}
                     </Badge>
                   </td>
                   <td className="px-4 py-3.5 text-center text-xs font-medium text-[#1A1916] whitespace-nowrap">
@@ -275,7 +276,7 @@ export default function AdminAnomaliPage() {
             >
               <div className="flex items-center gap-2 font-semibold mb-1">
                 <ShieldAlert className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                {selected.severity} — {ANOMALY_RULE_LABELS[selected.ruleType]}
+                {ANOMALY_SEVERITY_LABELS[selected.severity] ?? selected.severity} — {ANOMALY_RULE_LABELS[selected.ruleType]}
               </div>
               <p className="text-xs leading-relaxed">{selected.message}</p>
             </div>

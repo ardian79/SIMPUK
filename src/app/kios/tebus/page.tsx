@@ -20,7 +20,7 @@ import {
   DigitalReceiptModal,
   type ReceiptData,
 } from "@/components/kios/digital-receipt-modal";
-import { ACTIVE_SEASON, formatKg, formatRupiah } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg, formatRupiah, formatSeasonLabel } from "@/lib/format";
 
 interface FarmerQuotaOption {
   id: string;
@@ -190,9 +190,8 @@ export default function KiosTebusPage() {
           Kasir Penebusan Pupuk Bersubsidi
         </h1>
         <p className="mt-1 text-sm text-[#524E46]">
-          Identifikasi petani via NIK atau Kartu QR, verifikasi sisa kuota{" "}
-          <span className="font-mono text-xs text-[#1A1916]">{ACTIVE_SEASON}</span>,
-          unggah foto serah terima, dan cetak struk HET terkunci.
+          Identifikasi petani via NIK atau Kartu QR, verifikasi sisa kuota musim tanam{" "}
+          {formatSeasonLabel(ACTIVE_SEASON)}, unggah foto serah terima, dan cetak struk HET terkunci.
         </p>
       </div>
 
@@ -201,7 +200,9 @@ export default function KiosTebusPage() {
           <h2 className="text-base font-semibold text-[#1A1916]">
             1. Identifikasi Petani
           </h2>
-          <span className="font-mono text-xs text-[#6E695E]">{ACTIVE_SEASON}</span>
+          <span className="text-xs font-medium text-[#6E695E]">
+            Musim Tanam {formatSeasonLabel(ACTIVE_SEASON)}
+          </span>
         </div>
 
         <search>

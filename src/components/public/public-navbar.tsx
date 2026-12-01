@@ -79,11 +79,9 @@ export function PublicNavbar() {
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
           setActiveSection(sectionId);
-          window.history.replaceState(
-            null,
-            "",
-            sectionId === "hero" ? "/" : `/#${sectionId}`
-          );
+          if (window.location.hash) {
+            window.history.replaceState(null, "", "/");
+          }
         }
       } else {
         e.preventDefault();

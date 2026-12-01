@@ -1,5 +1,9 @@
 export const ACTIVE_SEASON = "2026-MT1";
 
+export function formatSeasonLabel(season: string): string {
+  return season.replace(/-MT\d+$/i, "");
+}
+
 export function formatRupiah(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -85,7 +89,7 @@ export function generateReceiptCode(): string {
   }).format(now);
   const yyyymmdd = wibParts.replace(/-/g, "");
   const rand = Math.floor(1000 + Math.random() * 9000);
-  return `TRX-SMPK-${yyyymmdd}-${rand}`;
+  return `TRX-${yyyymmdd}-${rand}`;
 }
 
 export function generateTicketCode(): string {
@@ -99,7 +103,17 @@ export function generateTicketCode(): string {
   for (let i = 0; i < 4; i++) {
     suffix += chars[Math.floor(Math.random() * chars.length)];
   }
-  return `SMPK-${year}-${suffix}`;
+  return `LPR-${year}-${suffix}`;
+}
+
+export function generateFarmerQrToken(village: string): string {
+  const slug = village
+    .replace(/^desa\s+/i, "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toUpperCase()
+    .slice(0, 4) || "JBR";
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `QR-TANI-${slug}-${rand}`;
 }
 
 export const REPORT_CATEGORY_LABELS: Record<string, string> = {
@@ -120,6 +134,11 @@ export const ANOMALY_RULE_LABELS: Record<string, string> = {
   HIGH_FREQUENCY: "Frekuensi Transaksi Tinggi",
   ODD_HOURS: "Transaksi di Luar Jam Wajar",
   MAX_QUOTA_BURST: "Penebusan 100% Kuota Sekaligus",
+};
+
+export const ANOMALY_SEVERITY_LABELS: Record<string, string> = {
+  RED: "Kritis",
+  YELLOW: "Peringatan",
 };
 
 export const ANOMALY_STATUS_LABELS: Record<string, string> = {

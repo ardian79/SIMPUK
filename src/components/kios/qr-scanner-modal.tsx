@@ -111,7 +111,7 @@ export function QrScannerModal({
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
             <span>
               Untuk demo di desktop, salin token dari Kartu QR petani (contoh{" "}
-              <code className="font-mono">QR-SMPK-SILO-0001</code>) lalu tempel di bawah.
+              <code className="font-mono">QR-TANI-SILO-0001</code>) lalu tempel di bawah.
             </span>
           </div>
         )}
@@ -129,7 +129,7 @@ export function QrScannerModal({
               type="text"
               value={manualToken}
               onChange={(e) => setManualToken(e.target.value)}
-              placeholder="QR-SMPK-SILO-0001"
+              placeholder="QR-TANI-SILO-0001"
               className="h-11 flex-1 rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3.5 font-mono text-sm text-[#1A1916] focus:border-[#166534] focus:bg-white focus:outline-none"
             />
             <button

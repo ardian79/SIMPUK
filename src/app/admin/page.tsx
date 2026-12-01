@@ -11,6 +11,7 @@ import {
 } from "@/components/admin/distribution-chart";
 import {
   ANOMALY_RULE_LABELS,
+  ANOMALY_SEVERITY_LABELS,
   ANOMALY_STATUS_LABELS,
   formatDateTimeWIB,
   formatKg,
@@ -199,7 +200,7 @@ export default function AdminDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Badge variant={a.severity === "RED" ? "rose" : "amber"}>
-                        {a.severity}
+                        {ANOMALY_SEVERITY_LABELS[a.severity] ?? a.severity}
                       </Badge>
                       <span className="text-xs font-semibold text-[#1A1916]">
                         {ANOMALY_RULE_LABELS[a.ruleType] ?? a.ruleType}

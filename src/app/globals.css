@@ -46,7 +46,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   text-size-adjust: 100%;
 }
 
@@ -212,9 +211,6 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .reveal-block {
     opacity: 1;
     transform: none;

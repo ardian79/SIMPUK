@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ACTIVE_SEASON } from "@/lib/format";
+import { ACTIVE_SEASON, generateFarmerQrToken } from "@/lib/format";
 
 const quotaEntrySchema = z.object({
   fertilizerId: z.string().min(1),
@@ -112,6 +112,7 @@ export async function POST(request: NextRequest) {
       const created = await tx.farmer.create({
         data: {
           nik: parsed.data.nik,
+          qrToken: generateFarmerQrToken(parsed.data.village),
           fullName: parsed.data.fullName,
           village: parsed.data.village,
           district: parsed.data.district,

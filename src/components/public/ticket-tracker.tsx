@@ -152,7 +152,7 @@ export function TicketTracker({
                       enterKeyHint="search"
                       value={ticket}
                       onChange={(e) => setTicket(e.target.value)}
-                      placeholder="SMPK-2026-0001"
+                      placeholder="LPR-2026-0001"
                       className="h-12 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] pl-10 pr-4 font-mono text-sm uppercase text-[#1A1916] placeholder:text-[#8A8478] focus:border-[#166534] focus:bg-white focus:outline-none"
                     />
                   </div>

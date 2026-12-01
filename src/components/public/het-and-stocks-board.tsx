@@ -136,7 +136,7 @@ export function HetAndStocksBoard() {
                 </div>
 
                 {loading ? (
-                  <div className="flex-1 flex items-center justify-center p-6 text-sm text-[#6E695E]">
+                  <div className="flex-1 min-h-[156px] flex items-center justify-center p-6 text-sm text-[#6E695E]">
                     Memuat daftar harga HET resmi...
                   </div>
                 ) : fertilizers.length === 0 ? (
@@ -238,7 +238,7 @@ export function HetAndStocksBoard() {
                     <tr>
                       <td
                         colSpan={Math.max(3, fertilizers.length + 2)}
-                        className="px-5 py-8 text-center text-[#6E695E]"
+                        className="h-[224px] px-5 py-8 text-center text-[#6E695E]"
                       >
                         Memuat data stok kios...
                       </td>

@@ -6,7 +6,7 @@ import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { CustomSelect } from "@/components/ui/custom-select";
-import { ACTIVE_SEASON, formatKg } from "@/lib/format";
+import { ACTIVE_SEASON, formatKg, formatSeasonLabel } from "@/lib/format";
 
 interface FertilizerRef {
   id: string;
@@ -320,7 +320,7 @@ export default function AdminPetaniPage() {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title={editingFarmer ? "Edit Petani & Alokasi Kuota" : "Tambah Petani e-RDKK"}
-        description={`Pengaturan data penerima dan kuota pupuk (kg) musim ${ACTIVE_SEASON}.`}
+        description={`Pengaturan data penerima dan kuota pupuk (kg) musim tanam ${formatSeasonLabel(ACTIVE_SEASON)}.`}
         maxWidthClass="max-w-xl"
       >
         {formError && (
@@ -431,7 +431,7 @@ export default function AdminPetaniPage() {
 
           <div className="border-t border-[#E4E0D8] pt-4">
             <p className="text-xs font-semibold text-[#1A1916] mb-3">
-              Alokasi Kuota Musim {ACTIVE_SEASON} (kg)
+              Alokasi Kuota Musim Tanam {formatSeasonLabel(ACTIVE_SEASON)} (kg)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {fertilizers.map((f) => {

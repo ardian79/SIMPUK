@@ -2,7 +2,7 @@
 
 import { Lock, Printer, Sprout } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
-import { formatDateTimeWIB, formatKg, formatRupiah } from "@/lib/format";
+import { formatDateTimeWIB, formatKg, formatRupiah, formatSeasonLabel } from "@/lib/format";
 
 export interface ReceiptData {
   id: string;
@@ -80,7 +80,7 @@ export function DigitalReceiptModal({
           </div>
           <div className="flex justify-between gap-2">
             <span className="text-[#6E695E]">Musim Tanam</span>
-            <span className="font-mono text-[#1A1916]">{receipt.seasonYear}</span>
+            <span className="text-[#1A1916]">Musim Tanam {formatSeasonLabel(receipt.seasonYear)}</span>
           </div>
           <div className="flex justify-between gap-2">
             <span className="text-[#6E695E]">Nama Petani</span>
