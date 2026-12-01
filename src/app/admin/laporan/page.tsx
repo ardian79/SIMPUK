@@ -267,7 +267,7 @@ export default function AdminLaporanPage() {
                   {selected.locationDetail}
                 </span>
                 <span className="text-[#6E695E]">
-                  {selected.kiosk ? selected.kiosk.name : "Oknum Luar Kios / Tidak Diketahui"}
+                  {selected.kiosk ? selected.kiosk.name : "Oknum Luar Kios"}
                 </span>
               </div>
             </div>

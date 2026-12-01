@@ -62,6 +62,7 @@ export function CustomSelect({
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [coords, setCoords] = useState<MenuCoords | null>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
 
   const selectedIndex = useMemo(
     () => options.findIndex((opt) => opt.value === value),
@@ -105,6 +106,8 @@ export function CustomSelect({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
         setOpen(false);
         triggerRef.current?.focus();
       }
@@ -115,13 +118,13 @@ export function CustomSelect({
     };
 
     document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, true);
     window.addEventListener("resize", handleViewportChange);
     window.addEventListener("scroll", handleViewportChange, true);
 
     return () => {
       document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, true);
       window.removeEventListener("resize", handleViewportChange);
       window.removeEventListener("scroll", handleViewportChange, true);
     };
@@ -129,6 +132,7 @@ export function CustomSelect({
 
   const openMenu = () => {
     if (disabled) return;
+    setPortalTarget(triggerRef.current?.closest("dialog") ?? document.body);
     updatePosition();
     setHighlightedIndex(selectedIndex >= 0 ? selectedIndex : 0);
     setOpen(true);
@@ -253,7 +257,7 @@ export function CustomSelect({
 
       {open &&
         coords &&
-        typeof document !== "undefined" &&
+        portalTarget &&
         createPortal(
           <div
             ref={menuRef}
@@ -310,7 +314,7 @@ export function CustomSelect({
               })
             )}
           </div>,
-          document.body
+          portalTarget
         )}
     </div>
   );

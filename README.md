@@ -32,7 +32,7 @@ Proyek ini dikembangkan sebagai **Final Project / Tugas Pertanian Industri Berke
 
 | Kategori | Teknologi |
 | :--- | :--- |
-| **Framework** | Next.js 16 (App Router) |
+| **Framework** | Next.js 16 |
 | **Bahasa** | TypeScript |
 | **Styling** | Tailwind CSS |
 | **Database** | PostgreSQL |
@@ -140,7 +140,7 @@ Seluruh akun demo menggunakan password yang sama: **`password123`**
 ## Perintah Berguna Lainnya
 
 ```bash
-# Membuka GUI database di browser (Prisma Studio)
+# Membuka GUI database di browser
 npx prisma studio
 
 # Reset database dan jalankan ulang seed dari awal

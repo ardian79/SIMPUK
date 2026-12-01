@@ -308,7 +308,7 @@ export function WhistleblowForm({
                       value={kioskId}
                       onChange={setKioskId}
                       options={[
-                        { value: "", label: "Oknum luar kios / tidak diketahui" },
+                        { value: "", label: "Oknum Luar Kios" },
                         ...kiosks.map((k) => ({
                           value: k.id,
                           label: `${k.name} — ${k.village}`,
