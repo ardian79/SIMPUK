@@ -110,7 +110,6 @@ export function HetAndStocksBoard() {
         </Reveal>
 
         <div className="space-y-6">
-          {/* Baris 1: Foto Distribusi + Daftar HET Pemerintah sejajar tinggi */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <Reveal delayMs={60} className="lg:col-span-5">
               <div className="h-full min-h-[220px] w-full overflow-hidden rounded-xl border border-[#E4E0D8] bg-white">
@@ -179,7 +178,6 @@ export function HetAndStocksBoard() {
             </Reveal>
           </div>
 
-          {/* Baris 2: Stok Kios Resmi penuh dan proporsional */}
           <Reveal delayMs={140} className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex items-center gap-2.5">

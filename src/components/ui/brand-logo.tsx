@@ -8,7 +8,6 @@ interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
   showWordmark?: boolean;
   subtitle?: string;
-  /** true = gunakan logo-putih.webp (untuk background gelap/hero), false = gunakan logo-hitam.webp */
   inverted?: boolean;
   className?: string;
 }
@@ -35,7 +34,6 @@ export function BrandLogo({
     <span className={cn("inline-flex items-center gap-2.5 min-w-0", className)}>
       {!hasFailed ? (
         <span className={cn("relative flex shrink-0 items-center justify-center", s.box)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoSrc}
             alt="Logo SIMPUK"

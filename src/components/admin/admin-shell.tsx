@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { getShortNickname } from "@/lib/format";
+import { getInitials, getShortNickname } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 interface SidebarBadges {
@@ -32,11 +32,6 @@ const ADMIN_PAGE_TITLES: Record<string, string> = {
   "/admin/kios": "Kios Resmi & Stok",
   "/admin/pupuk": "Master Pupuk & HET",
 };
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).slice(0, 2);
-  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "AD";
-}
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -156,7 +151,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex bg-[#F7F5F0]">
-      {/* Minimalist Left Sidebar (Desktop) */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E4E0D8] bg-white no-print">
         <div className="flex h-16 items-center px-5">
           <Link href="/admin" className="rounded-lg py-1">
@@ -180,7 +174,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Mobile Drawer Overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden no-print">
           <div
@@ -217,9 +210,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        {/* Floating Capsule Top Navbar (Terpisah dari Sidebar) */}
         <div className="sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8 no-print">
           <header className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 rounded-2xl border border-[#E4E0D8] bg-white/95 backdrop-blur-md px-4 sm:px-6 shadow-[0_2px_12px_rgba(26,25,22,0.04)]">
             <div className="flex items-center gap-3 min-w-0">
@@ -236,7 +227,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               </span>
             </div>
 
-            {/* Profil: Nama Panggilan + Role */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="hidden sm:block text-right leading-tight min-w-0">
                 <p className="text-sm font-semibold text-[#1A1916] truncate max-w-[180px]">
@@ -250,7 +240,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 aria-label={`Profil ${nickname} (${roleLabel})`}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#166534]/20 bg-[#EEF5F0] text-xs font-semibold text-[#14532D]"
               >
-                {getInitials(nickname)}
+                {getInitials(nickname, "AD")}
               </div>
             </div>
           </header>

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm Agro-Civic Neutral Ramp (WCAG >= 4.5:1 verified) */
   --surface-page: #f7f5f0;
   --surface-card: #ffffff;
   --surface-raised: #efece4;
@@ -14,7 +13,6 @@
   --border-hairline: rgba(26, 25, 22, 0.1);
   --border-strong: rgba(26, 25, 22, 0.18);
 
-  /* Brand & Semantic Tokens */
   --brand-primary: #166534;
   --brand-primary-hover: #14532d;
   --brand-tint: #eef5f0;
@@ -29,7 +27,6 @@
   --semantic-danger-bg: #fdf2f2;
   --semantic-danger-border: rgba(185, 28, 28, 0.22);
 
-  /* Single Motion Easing */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
   --background: var(--surface-page);
@@ -43,7 +40,6 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* Browser Surface Craft */
 ::selection {
   background-color: #d1e7d8;
   color: #14532d;
@@ -74,7 +70,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Native <dialog> modal scroll containment & top-layer styling */
 dialog:not([open]) {
   display: none;
 }
@@ -106,7 +101,6 @@ dialog::backdrop {
   }
 }
 
-/* Hero initial entrance */
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -130,7 +124,6 @@ dialog::backdrop {
   animation: hero-rise 620ms var(--ease-out-expo) 180ms both;
 }
 
-/* Scroll reveal micro-interaction */
 .reveal-block {
   opacity: 0;
   transform: translateY(18px);
@@ -145,7 +138,6 @@ dialog::backdrop {
   transform: translateY(0);
 }
 
-/* Responsive table wrapper */
 .simpuk-table-wrapper {
   overflow-x: auto;
   max-inline-size: 100%;
@@ -173,42 +165,11 @@ dialog::backdrop {
   text-align: center;
 }
 
-/* Form controls accessible baseline */
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-select,
 textarea {
   font-size: max(1rem, 1em);
 }
 
-/* Custom proportional dropdown styling across entire app */
-select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23524E46' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.9rem center;
-  background-size: 1rem 1rem;
-  padding-inline-end: 2.75rem !important;
-  cursor: pointer;
-  transition:
-    border-color 150ms var(--ease-out-expo),
-    background-color 150ms var(--ease-out-expo),
-    box-shadow 150ms var(--ease-out-expo);
-}
-
-select:hover:not(:disabled) {
-  border-color: #b5afa4;
-  background-color: #ffffff;
-}
-
-select:focus {
-  border-color: var(--brand-primary);
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
-}
-
-/* Custom dropdown menu animation */
 @keyframes dropdown-in {
   from {
     opacity: 0;
@@ -224,7 +185,6 @@ select:focus {
   animation: dropdown-in 150ms var(--ease-out-expo) both;
 }
 
-/* Quiet press & hover micro-interactions */
 .btn-press {
   transition:
     background-color 160ms var(--ease-out-expo),
@@ -251,7 +211,6 @@ select:focus {
   transform: translateY(-2px);
 }
 
-/* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -269,7 +228,6 @@ select:focus {
   }
 }
 
-/* Print utilities for Kartu QR & Struk Digital */
 @media print {
   .no-print {
     display: none !important;

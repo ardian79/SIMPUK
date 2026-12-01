@@ -167,7 +167,6 @@ export default function AdminLaporanPage() {
         />
       </div>
 
-      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Tiket Laporan Anonim">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
@@ -287,7 +286,6 @@ export default function AdminLaporanPage() {
                 Foto Bukti Pelanggaran
               </p>
               <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-3 text-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selected.evidencePhotoUrl}
                   alt="Bukti foto laporan pelanggaran"

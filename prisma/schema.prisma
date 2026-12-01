@@ -83,7 +83,7 @@ model Fertilizer {
   id          String          @id @default(cuid())
   code        String          @unique
   name        String
-  hetPrice    Int // Harga dalam Rupiah per kg
+  hetPrice    Int
   unit        String          @default("kg")
   quotas      FarmerQuota[]
   stocks      KioskStock[]
@@ -112,7 +112,7 @@ model FarmerQuota {
   id           String     @id @default(cuid())
   farmerId     String
   fertilizerId String
-  seasonYear   String // Default MVP: "2026-MT1"
+  seasonYear   String
   allocatedQty Int
   redeemedQty  Int        @default(0)
   farmer       Farmer     @relation(fields: [farmerId], references: [id], onDelete: Cascade)
@@ -141,9 +141,9 @@ model StockMutation {
   fertilizerId String
   type         MutationType
   qty          Int
-  referenceId  String? // ID Redemption atau nomor surat jalan distributor
+  referenceId  String?
   note         String?
-  createdBy    String // Nama atau ID user pencatat
+  createdBy    String
   kiosk        Kiosk        @relation(fields: [kioskId], references: [id])
   fertilizer   Fertilizer   @relation(fields: [fertilizerId], references: [id])
   createdAt    DateTime     @default(now())
@@ -157,9 +157,9 @@ model Redemption {
   fertilizerId   String
   seasonYear     String
   qty            Int
-  lockedHetPrice Int // Snapshot HET saat transaksi terjadi
+  lockedHetPrice Int
   totalPrice     Int
-  proofPhotoUrl  String // Path lokal: /uploads/redemptions/...
+  proofPhotoUrl  String
   kiosk          Kiosk          @relation(fields: [kioskId], references: [id])
   farmer         Farmer         @relation(fields: [farmerId], references: [id])
   fertilizer     Fertilizer     @relation(fields: [fertilizerId], references: [id])
@@ -188,7 +188,7 @@ model WhistleblowReport {
   locationDetail   String
   category         ReportCategory
   description      String
-  evidencePhotoUrl String // Path lokal: /uploads/reports/...
+  evidencePhotoUrl String
   status           ReportStatus   @default(DITERIMA)
   adminNote        String?
   kiosk            Kiosk?         @relation(fields: [kioskId], references: [id])

@@ -78,11 +78,13 @@ export function CustomSelect({
     const spaceAbove = rect.top - 12;
     const openUpward = spaceBelow < estimatedHeight && spaceAbove > spaceBelow;
 
+    const menuWidth = Math.min(Math.max(rect.width, 196), window.innerWidth - 16);
+
     setCoords({
       top: openUpward ? undefined : rect.bottom + 6,
       bottom: openUpward ? window.innerHeight - rect.top + 6 : undefined,
-      left: Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8)),
-      width: rect.width,
+      left: Math.max(8, Math.min(rect.left, window.innerWidth - menuWidth - 8)),
+      width: menuWidth,
       openUpward,
     });
   }, [options.length]);

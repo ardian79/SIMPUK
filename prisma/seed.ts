@@ -15,7 +15,6 @@ import path from "path";
 const prisma = new PrismaClient();
 const DEFAULT_SEASON = "2026-MT1";
 
-// Minimal valid 1x1 JPEG bytes (fallback placeholder photo for demo)
 const SAMPLE_JPEG_BASE64 =
   "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
 
@@ -41,7 +40,6 @@ async function main() {
   console.log("Memulai seeding data SIMPUK (Satuan kg — 1 sak = 50 kg)...");
   ensureSampleUploads();
 
-  // 1. Master Pupuk & HET per kg (Rp112.500 / 50kg = Rp2.250/kg; Rp115.000 / 50kg = Rp2.300/kg)
   const urea = await prisma.fertilizer.upsert({
     where: { code: "UREA" },
     update: {
@@ -72,7 +70,6 @@ async function main() {
     },
   });
 
-  // 2. Master Kios Resmi
   const kiosSilo = await prisma.kiosk.upsert({
     where: { code: "KIOS-SILO-01" },
     update: {
@@ -111,7 +108,6 @@ async function main() {
     },
   });
 
-  // Stok awal kios dalam kg (120 sak = 6000 kg, 100 sak = 5000 kg, 80 sak = 4000 kg, 75 sak = 3750 kg)
   const initialStocks = [
     { kiosk: kiosSilo, fertilizer: urea, qty: 6000, ref: "SJ-DIST-2026-001" },
     { kiosk: kiosSilo, fertilizer: npk, qty: 5000, ref: "SJ-DIST-2026-002" },
@@ -156,7 +152,6 @@ async function main() {
     }
   }
 
-  // 3. Akun Login Demo (password: password123)
   const passwordHash = await bcrypt.hash("password123", 10);
 
   await prisma.user.upsert({
@@ -210,7 +205,6 @@ async function main() {
     },
   });
 
-  // 4. Master Petani e-RDKK (Kuota dalam kg: 1 sak = 50 kg)
   const farmersData = [
     {
       nik: "3509120101750001",
@@ -220,8 +214,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.5,
       commodity: "Padi & Kopi",
-      ureaQuota: 300, // 6 sak
-      npkQuota: 300,  // 6 sak
+      ureaQuota: 300,
+      npkQuota: 300,
     },
     {
       nik: "3509120203800002",
@@ -231,8 +225,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.0,
       commodity: "Kopi",
-      ureaQuota: 200, // 4 sak
-      npkQuota: 250,  // 5 sak
+      ureaQuota: 200,
+      npkQuota: 250,
     },
     {
       nik: "3509120506780003",
@@ -242,8 +236,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 2.0,
       commodity: "Padi",
-      ureaQuota: 400, // 8 sak
-      npkQuota: 400,  // 8 sak
+      ureaQuota: 400,
+      npkQuota: 400,
     },
     {
       nik: "3509121011820004",
@@ -253,8 +247,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 0.75,
       commodity: "Jagung",
-      ureaQuota: 150, // 3 sak
-      npkQuota: 150,  // 3 sak
+      ureaQuota: 150,
+      npkQuota: 150,
     },
     {
       nik: "3509121504900005",
@@ -264,8 +258,8 @@ async function main() {
       district: "Kec. Silo",
       landAreaHa: 1.2,
       commodity: "Padi",
-      ureaQuota: 250, // 5 sak
-      npkQuota: 250,  // 5 sak
+      ureaQuota: 250,
+      npkQuota: 250,
     },
   ];
 
@@ -331,7 +325,6 @@ async function main() {
     });
   }
 
-  // 5. Contoh 2 Transaksi Penebusan (100 kg = 2 sak) & 1 AnomalyAlert
   const slamet = createdFarmers["3509120101750001"];
   const siti = createdFarmers["3509120203800002"];
 
@@ -341,7 +334,7 @@ async function main() {
   });
 
   if (!existingTrx1 && slamet) {
-    const qty1 = 100; // 2 sak = 100 kg
+    const qty1 = 100;
     const trx1 = await prisma.redemption.create({
       data: {
         receiptCode: trx1Code,
@@ -400,7 +393,7 @@ async function main() {
   let trx2Id = existingTrx2?.id;
 
   if (!existingTrx2 && siti) {
-    const qty2 = 100; // 2 sak = 100 kg
+    const qty2 = 100;
     const trx2 = await prisma.redemption.create({
       data: {
         receiptCode: trx2Code,

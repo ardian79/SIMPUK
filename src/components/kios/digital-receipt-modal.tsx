@@ -134,7 +134,6 @@ export function DigitalReceiptModal({
           <p className="text-xs text-[#6E695E] mb-2">
             Bukti Foto Serah Terima Tercatat
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={receipt.proofPhotoUrl}
             alt="Bukti foto serah terima"

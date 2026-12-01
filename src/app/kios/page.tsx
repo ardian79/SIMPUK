@@ -59,7 +59,6 @@ export default function KiosDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header Kios */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#E4E0D8] bg-white p-6">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
@@ -87,7 +86,6 @@ export default function KiosDashboardPage() {
         </Link>
       </div>
 
-      {/* Ringkasan Transaksi Hari Ini */}
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-semibold text-[#1A1916]">
@@ -140,7 +138,6 @@ export default function KiosDashboardPage() {
         </div>
       </div>
 
-      {/* Saldo Stok Kios Saat Ini */}
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-semibold text-[#1A1916]">

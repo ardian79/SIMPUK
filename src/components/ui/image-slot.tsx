@@ -14,10 +14,6 @@ interface ImageSlotProps {
   imgClassName?: string;
 }
 
-/**
- * Slot gambar yang otomatis menampilkan file gambar dari `public/images/`
- * dan menampilkan placeholder rapi tanpa broken image jika file belum diletakkan.
- */
 export function ImageSlot({
   src,
   alt,
@@ -75,7 +71,6 @@ export function ImageSlot({
 
   return (
     <div className={cn("relative h-full w-full overflow-hidden", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}

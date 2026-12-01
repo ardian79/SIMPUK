@@ -24,7 +24,6 @@ export function PublicNavbar() {
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Transparan selama berada di Hero section, menjadi putih saat masuk section berikutnya
   useEffect(() => {
     if (!isHome) return;
 
@@ -35,7 +34,6 @@ export function PublicNavbar() {
         return;
       }
       const rect = heroEl.getBoundingClientRect();
-      // Tetap transparan selama bagian bawah hero masih melewati tinggi navbar (64px)
       setInHero(rect.bottom > 64);
     };
 
@@ -48,7 +46,6 @@ export function PublicNavbar() {
     };
   }, [isHome]);
 
-  // Active section scroll-spy pada landing page
   useEffect(() => {
     if (!isHome) return;
 
@@ -116,7 +113,6 @@ export function PublicNavbar() {
           <BrandLogo size="sm" inverted={overHero} />
         </Link>
 
-        {/* Desktop Nav */}
         <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1">
           {SECTION_LINKS.map((item) => {
             const active = isHome && activeSection === item.id;
@@ -161,7 +157,6 @@ export function PublicNavbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -182,7 +177,6 @@ export function PublicNavbar() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       {mobileOpen && (
         <nav
           aria-label="Navigasi mobile"

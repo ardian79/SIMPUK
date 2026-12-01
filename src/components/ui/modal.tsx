@@ -40,7 +40,6 @@ export function Modal({
     }
   }, [open]);
 
-  // Fallback light-dismiss for browsers without native <dialog closedby="any">
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || !lightDismiss) return;

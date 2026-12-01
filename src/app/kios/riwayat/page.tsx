@@ -95,18 +95,17 @@ export default function KiosRiwayatPage() {
         </button>
       </div>
 
-      {/* Tabs */}
       <div
         role="tablist"
         aria-label="Kategori Riwayat Kios"
-        className="inline-flex rounded-lg border border-[#E4E0D8] bg-[#EFECE4] p-1"
+        className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg border border-[#E4E0D8] bg-[#EFECE4] p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === "redemptions"}
           onClick={() => setActiveTab("redemptions")}
-          className={`btn-press inline-flex h-9 items-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
+          className={`btn-press inline-flex h-9 items-center justify-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
             activeTab === "redemptions"
               ? "bg-white text-[#1A1916]"
               : "text-[#524E46] hover:text-[#1A1916]"
@@ -119,7 +118,7 @@ export default function KiosRiwayatPage() {
           role="tab"
           aria-selected={activeTab === "mutations"}
           onClick={() => setActiveTab("mutations")}
-          className={`btn-press inline-flex h-9 items-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
+          className={`btn-press inline-flex h-9 items-center justify-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
             activeTab === "mutations"
               ? "bg-white text-[#1A1916]"
               : "text-[#524E46] hover:text-[#1A1916]"
@@ -129,7 +128,6 @@ export default function KiosRiwayatPage() {
         </button>
       </div>
 
-      {/* Tab 1: Transaksi Penebusan — Kolom Terpisah & Aksi Icon-Only */}
       {activeTab === "redemptions" && (
         <TableWrapper label="Daftar Transaksi Penebusan Kios">
           <table className="w-full text-left text-sm">
@@ -208,7 +206,6 @@ export default function KiosRiwayatPage() {
         </TableWrapper>
       )}
 
-      {/* Tab 2: Buku Kas Mutasi Stok */}
       {activeTab === "mutations" && (
         <TableWrapper label="Buku Kas Mutasi Stok Kios">
           <table className="w-full text-left text-sm">
@@ -289,7 +286,6 @@ export default function KiosRiwayatPage() {
       >
         {photoModalUrl && (
           <div className="text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photoModalUrl}
               alt="Foto bukti serah terima pupuk"

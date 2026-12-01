@@ -169,7 +169,6 @@ export function QuotaChecker() {
           </div>
         </Reveal>
 
-        {/* Hasil Pencarian Kuota Petani */}
         {result && (
           <div
             aria-live="polite"
@@ -280,7 +279,6 @@ export function QuotaChecker() {
         )}
       </div>
 
-      {/* Modal Kartu QR Petani */}
       {result && (
         <Modal
           open={qrModalOpen}

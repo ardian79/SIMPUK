@@ -225,7 +225,6 @@ export function StockCompositionChart({
           </ResponsiveContainer>
         </div>
 
-        {/* Center Total Readout */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-[11px] text-[#6E695E]">Total Stok</span>
           <span className="text-base font-semibold tabular-nums text-[#1A1916]">
@@ -234,7 +233,6 @@ export function StockCompositionChart({
         </div>
       </div>
 
-      {/* Compact Legend */}
       <div className="mt-4 space-y-2 border-t border-[#E4E0D8] pt-4">
         {pieData.map((entry, idx) => {
           const pct =

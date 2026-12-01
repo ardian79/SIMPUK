@@ -64,7 +64,6 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
 
       <main className="flex-1 flex items-center justify-center px-4 pt-24 pb-12 sm:px-6 lg:px-10">
         <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#E4E0D8] bg-white overflow-hidden shadow-[0_12px_36px_rgba(26,25,22,0.06)] animate-hero-rise">
-          {/* Left Image Panel */}
           <div className="relative lg:col-span-6 min-h-[240px] lg:min-h-[520px] bg-[#132A1C] flex flex-col justify-between p-7 sm:p-9 overflow-hidden">
             <div className="absolute inset-0">
               <ImageSlot
@@ -94,7 +93,6 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
             </div>
           </div>
 
-          {/* Right Minimalist Form Panel */}
           <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
             <div className="mb-7">
               <h2 className="text-xl font-semibold tracking-[-0.015em] text-[#1A1916]">

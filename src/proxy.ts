@@ -9,7 +9,6 @@ export const proxy = auth((req) => {
   const session = req.auth;
   const role = session?.user?.role;
 
-  // Redirect user yang sudah login dari halaman /login
   if (pathname === "/login") {
     if (role === "ADMIN_DINAS") {
       return NextResponse.redirect(new URL("/admin", req.url));
@@ -20,7 +19,6 @@ export const proxy = auth((req) => {
     return NextResponse.next();
   }
 
-  // Proteksi rute Admin Dinas
   if (pathname.startsWith("/admin")) {
     if (!session) {
       const loginUrl = new URL("/login", req.url);
@@ -32,7 +30,6 @@ export const proxy = auth((req) => {
     }
   }
 
-  // Proteksi rute Pengelola Kios
   if (pathname.startsWith("/kios")) {
     if (!session) {
       const loginUrl = new URL("/login", req.url);

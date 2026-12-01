@@ -157,7 +157,6 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Atomic conditional updates untuk mencegah race condition / stok negatif
       const updatedQuotaCount = await tx.farmerQuota.updateMany({
         where: {
           id: quota.id,
@@ -192,7 +191,6 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Generate receiptCode unik
       let receiptCode = generateReceiptCode();
       for (let i = 0; i < 5; i++) {
         const exists = await tx.redemption.findUnique({
@@ -203,7 +201,6 @@ export async function POST(request: NextRequest) {
         receiptCode = generateReceiptCode();
       }
 
-      // Harga terkunci 100% dari database (HET resmi)
       const lockedHetPrice = fertilizer.hetPrice;
       const totalPrice = qty * lockedHetPrice;
 
@@ -274,7 +271,6 @@ export async function POST(request: NextRequest) {
       };
     });
 
-    // Evaluasi 3 aturan deteksi anomali setelah transaksi commit
     const triggeredAnomalies = await evaluateAnomalies({
       redemption: txResult.redemption,
       kioskName: txResult.kioskName,
@@ -298,7 +294,6 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (err) {
-    // Hapus file foto jika transaksi dibatalkan agar tidak ada orphan file
     if (savedPhotoUrl) {
       const fullPath = path.join(process.cwd(), "public", savedPhotoUrl);
       await fs.unlink(fullPath).catch(() => {});

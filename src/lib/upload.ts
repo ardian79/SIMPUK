@@ -9,7 +9,7 @@ const ALLOWED_MIME_TYPES: Record<string, string> = {
   "image/webp": ".webp",
 };
 
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 
 export type UploadFolder = "redemptions" | "reports";
 
@@ -20,10 +20,6 @@ export class UploadValidationError extends Error {
   }
 }
 
-/**
- * Validasi MIME type & ukuran (maks 5 MB), lalu simpan ke public/uploads/{folder}/
- * Mengembalikan path URL relatif (misal: /uploads/redemptions/uuid.jpg)
- */
 export async function saveUploadedPhoto(
   file: File | null | undefined,
   folder: UploadFolder

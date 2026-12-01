@@ -174,7 +174,6 @@ export default function AdminAnomaliPage() {
         />
       </div>
 
-      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Peringatan Anomali Transaksi">
         <table className="w-full text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
@@ -320,7 +319,6 @@ export default function AdminAnomaliPage() {
                 Foto Bukti Serah Terima Di Kios
               </p>
               <div className="rounded-lg border border-[#E4E0D8] bg-[#F7F5F0] p-3 text-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selected.redemption.proofPhotoUrl}
                   alt="Bukti serah terima transaksi anomali"

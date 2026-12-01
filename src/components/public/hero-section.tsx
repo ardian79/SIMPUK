@@ -17,7 +17,6 @@ export function HeroSection() {
       id="hero"
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#132A1C]"
     >
-      {/* Fullscreen Background Image Slot */}
       <div className="absolute inset-0">
         <ImageSlot
           src="/images/hero-bg.webp"
@@ -31,7 +30,6 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Minimal, High-Clarity Hero Content */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-20 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h1 className="animate-hero-rise text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-white text-balance">

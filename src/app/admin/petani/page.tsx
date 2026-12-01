@@ -190,7 +190,6 @@ export default function AdminPetaniPage() {
         </button>
       </div>
 
-      {/* Filter & Search */}
       <search>
         <div className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
@@ -224,7 +223,6 @@ export default function AdminPetaniPage() {
         </div>
       </search>
 
-      {/* Tabel Minimalis: 1 Informasi Per Kolom */}
       <TableWrapper label="Daftar Master Petani e-RDKK">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
@@ -318,7 +316,6 @@ export default function AdminPetaniPage() {
         </table>
       </TableWrapper>
 
-      {/* Modal Tambah / Edit Petani */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}

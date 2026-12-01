@@ -102,9 +102,8 @@ export default function AdminDashboardPage() {
         </button>
       </div>
 
-      {/* 4 KPI Ledger Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E4E0D8] rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
-        <div className="p-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px rounded-xl border border-[#E4E0D8] bg-[#E4E0D8] overflow-hidden">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-[#6E695E]">
             Total Petani e-RDKK
           </span>
@@ -114,7 +113,7 @@ export default function AdminDashboardPage() {
           <p className="mt-1 text-xs text-[#6E695E]">Penerima terdaftar aktif</p>
         </div>
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-[#6E695E]">
             Pupuk Tersalurkan
           </span>
@@ -126,7 +125,7 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/admin/anomali"
-          className="block p-5 hover:bg-[#F7F5F0]/70 transition-colors"
+          className="block bg-white p-5 hover:bg-[#F7F5F0] transition-colors"
         >
           <span className="text-xs font-medium text-[#6E695E]">
             Anomali Aktif
@@ -141,7 +140,7 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/admin/laporan"
-          className="block p-5 hover:bg-[#F7F5F0]/70 transition-colors"
+          className="block bg-white p-5 hover:bg-[#F7F5F0] transition-colors"
         >
           <span className="text-xs font-medium text-[#6E695E]">
             Laporan Anonim Baru
@@ -155,7 +154,6 @@ export default function AdminDashboardPage() {
         </Link>
       </div>
 
-      {/* Grafik Variatif: Bar Chart (7 col) + Donut Chart (5 col) */}
       {stats && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           <div className="xl:col-span-7 h-full">
@@ -173,7 +171,6 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* 2 Daftar Ringkasan Cepat */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <section className="rounded-xl border border-[#E4E0D8] bg-white overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#E4E0D8] bg-[#F3F0E8] px-5 py-3.5">

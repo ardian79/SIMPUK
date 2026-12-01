@@ -13,12 +13,6 @@ interface EvaluateContext {
   allocatedQty: number;
 }
 
-/**
- * Evaluasi 3 aturan deteksi anomali otomatis setiap kali penebusan berhasil:
- * 1. HIGH_FREQUENCY (RED): >= 5 transaksi pada kios dalam 5 menit terakhir.
- * 2. ODD_HOURS (YELLOW): Transaksi di luar jam operasional wajar (21:00 - 05:00 WIB).
- * 3. MAX_QUOTA_BURST (YELLOW): Menebus 100% kuota alokasi sekaligus dalam 1 transaksi dengan jumlah >= 5 sak.
- */
 export async function evaluateAnomalies(ctx: EvaluateContext) {
   const { redemption, kioskName, farmerName, fertilizerName, allocatedQty } = ctx;
   const alertsToCreate: Array<{
@@ -29,7 +23,6 @@ export async function evaluateAnomalies(ctx: EvaluateContext) {
     message: string;
   }> = [];
 
-  // Rule 1: HIGH_FREQUENCY (>= 5 transaksi dalam 5 menit terakhir di kios yang sama)
   const fiveMinutesAgo = new Date(redemption.createdAt.getTime() - 5 * 60 * 1000);
   const recentCount = await prisma.redemption.count({
     where: {
@@ -51,7 +44,6 @@ export async function evaluateAnomalies(ctx: EvaluateContext) {
     });
   }
 
-  // Rule 2: ODD_HOURS (21:00 - 05:00 WIB)
   const wibHourStr = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jakarta",
     hour: "2-digit",
@@ -75,7 +67,6 @@ export async function evaluateAnomalies(ctx: EvaluateContext) {
     });
   }
 
-  // Rule 3: MAX_QUOTA_BURST (100% kuota sekaligus dalam 1 transaksi dengan qty >= 250 kg / setara 5 sak)
   if (redemption.qty >= 250 && redemption.qty >= allocatedQty) {
     alertsToCreate.push({
       kioskId: redemption.kioskId,

@@ -196,7 +196,6 @@ export default function KiosTebusPage() {
         </p>
       </div>
 
-      {/* Langkah 1: Identifikasi Petani */}
       <section className="rounded-xl border border-[#E4E0D8] bg-white p-6">
         <div className="flex items-center justify-between gap-2 mb-4">
           <h2 className="text-base font-semibold text-[#1A1916]">
@@ -326,7 +325,6 @@ export default function KiosTebusPage() {
         )}
       </section>
 
-      {/* Langkah 2: Input Penebusan */}
       {farmerData && (
         <section className="rounded-xl border border-[#E4E0D8] bg-white p-6">
           <h2 className="text-base font-semibold text-[#1A1916] mb-5">
@@ -439,7 +437,6 @@ export default function KiosTebusPage() {
               </div>
             </div>
 
-            {/* Kotak Harga HET Terkunci & Total */}
             <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#166534]/15 rounded-xl border border-[#166534]/25 bg-[#EEF5F0]/60 overflow-hidden">
               <div className="p-4">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D]">
@@ -475,7 +472,6 @@ export default function KiosTebusPage() {
               </div>
             </div>
 
-            {/* Upload Foto Bukti Serah Terima */}
             <div>
               <label
                 htmlFor="tebus-proof-photo"
@@ -501,7 +497,6 @@ export default function KiosTebusPage() {
                 </p>
                 {photoPreview && (
                   <div className="mt-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photoPreview}
                       alt="Pratinjau bukti serah terima"

@@ -231,7 +231,6 @@ export default function AdminKiosPage() {
         </div>
       )}
 
-      {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Kios Resmi dan Saldo Stok">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
@@ -336,7 +335,6 @@ export default function AdminKiosPage() {
         </table>
       </TableWrapper>
 
-      {/* Modal Tambah Kios Baru */}
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
@@ -504,7 +502,6 @@ export default function AdminKiosPage() {
         </form>
       </Modal>
 
-      {/* Modal Alokasi Stok Masuk */}
       <Modal
         open={stockInOpen}
         onClose={() => setStockInOpen(false)}

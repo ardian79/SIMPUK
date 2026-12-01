@@ -208,7 +208,6 @@ export function TicketTracker({
                   </Badge>
                 </div>
 
-                {/* Timeline Status */}
                 <div className="rounded-xl border border-[#E4E0D8] bg-[#F7F5F0] p-4">
                   <p className="text-xs font-medium text-[#524E46] mb-3">
                     Progres penanganan
@@ -244,7 +243,6 @@ export function TicketTracker({
                   </ol>
                 </div>
 
-                {/* Detail Laporan */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-xl border border-[#E4E0D8] bg-[#E4E0D8] overflow-hidden text-sm">
                   <div className="bg-white p-4">
                     <p className="text-xs text-[#6E695E]">Kategori pelanggaran</p>
@@ -278,7 +276,6 @@ export function TicketTracker({
                   </div>
                 </div>
 
-                {/* Catatan Admin Dinas */}
                 <div className="rounded-xl border border-[#166534]/20 bg-[#EEF5F0]/60 p-5">
                   <p className="text-xs font-semibold text-[#14532D] mb-1.5">
                     Catatan resmi Dinas Pertanian

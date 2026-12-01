@@ -136,7 +136,6 @@ export function WhistleblowForm({
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // ignore
     }
   };
 
@@ -160,7 +159,6 @@ export function WhistleblowForm({
           </div>
         </Reveal>
 
-        {/* Ringkasan Jaminan & Alur Horizontal */}
         <Reveal delayMs={40}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <div className="rounded-xl border border-[#166534]/20 bg-[#EEF5F0]/75 p-4">
@@ -195,7 +193,6 @@ export function WhistleblowForm({
           </div>
         </Reveal>
 
-        {/* Form atau Konfirmasi Tiket */}
         <Reveal delayMs={80}>
           {ticketCode ? (
             <div className="rounded-xl border border-[#E4E0D8] bg-white p-8 text-center animate-hero-rise">
@@ -439,7 +436,6 @@ export function WhistleblowForm({
 
                     {photoPreview && (
                       <div className="mt-4">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={photoPreview}
                           alt="Pratinjau foto bukti pelanggaran"

@@ -65,7 +65,6 @@ export async function POST(request: NextRequest) {
     const photoFile = formData.get("evidencePhoto") as File | null;
     const evidencePhotoUrl = await saveUploadedPhoto(photoFile, "reports");
 
-    // Generate kode tiket unik
     let ticketCode = generateTicketCode();
     for (let attempt = 0; attempt < 5; attempt++) {
       const existing = await prisma.whistleblowReport.findUnique({

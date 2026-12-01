@@ -14,6 +14,11 @@ export function formatKg(qty: number): string {
   return `${new Intl.NumberFormat("id-ID").format(qty)} kg`;
 }
 
+export function getInitials(name: string, fallback = "PT"): string {
+  const parts = name.trim().split(/\s+/).slice(0, 2);
+  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || fallback;
+}
+
 export function getShortNickname(fullName?: string | null, fallback = "Petugas"): string {
   if (!fullName) return fallback;
   const trimmed = fullName.trim();
@@ -53,10 +58,6 @@ export function formatDateWIB(date: Date | string): string {
   }).format(d);
 }
 
-/**
- * Menyamar nama petani untuk portal publik.
- * Contoh: "Slamet Riyadi" -> "Slam** Riya**"
- */
 export function maskName(fullName: string): string {
   return fullName
     .trim()
@@ -69,18 +70,11 @@ export function maskName(fullName: string): string {
     .join(" ");
 }
 
-/**
- * Menyamar NIK untuk struk digital & tampilan semi-publik.
- * Contoh: "3509120101750001" -> "350912******0001"
- */
 export function maskNik(nik: string): string {
   if (nik.length !== 16) return nik;
   return `${nik.slice(0, 6)}******${nik.slice(12)}`;
 }
 
-/**
- * Generator kode struk transaksi: TRX-SMPK-YYYYMMDD-XXXX
- */
 export function generateReceiptCode(): string {
   const now = new Date();
   const wibParts = new Intl.DateTimeFormat("en-CA", {
@@ -94,9 +88,6 @@ export function generateReceiptCode(): string {
   return `TRX-SMPK-${yyyymmdd}-${rand}`;
 }
 
-/**
- * Generator kode tiket laporan anonim: SMPK-YYYY-XXXX
- */
 export function generateTicketCode(): string {
   const now = new Date();
   const year = new Intl.DateTimeFormat("en-CA", {
