@@ -5,6 +5,7 @@ import { Eye, RefreshCw, CheckCircle2, ShieldCheck } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { CustomSelect } from "@/components/ui/custom-select";
 import {
   formatDateTimeWIB,
   REPORT_CATEGORY_LABELS,
@@ -137,31 +138,33 @@ export default function AdminLaporanPage() {
       )}
 
       <div className="flex flex-wrap gap-2.5">
-        <select
-          aria-label="Filter Status Laporan"
+        <CustomSelect
+          ariaLabel="Filter Status Laporan"
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
-        >
-          <option value="">Semua Status</option>
-          <option value="DITERIMA">Diterima</option>
-          <option value="VERIFIKASI_LAPANGAN">Verifikasi Lapangan</option>
-          <option value="SELESAI">Selesai Ditindaklanjuti</option>
-          <option value="DITOLAK">Ditolak</option>
-        </select>
+          onChange={setStatusFilter}
+          className="w-full sm:w-52"
+          options={[
+            { value: "", label: "Semua Status" },
+            { value: "DITERIMA", label: "Diterima" },
+            { value: "VERIFIKASI_LAPANGAN", label: "Verifikasi Lapangan" },
+            { value: "SELESAI", label: "Selesai Ditindaklanjuti" },
+            { value: "DITOLAK", label: "Ditolak" },
+          ]}
+        />
 
-        <select
-          aria-label="Filter Kategori Pelanggaran"
+        <CustomSelect
+          ariaLabel="Filter Kategori Pelanggaran"
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
-        >
-          <option value="">Semua Kategori</option>
-          <option value="OVER_HET">Penjualan Di Atas HET</option>
-          <option value="HOARDING">Penimbunan Pupuk</option>
-          <option value="FAKE_DATA">Manipulasi Data Penerima</option>
-          <option value="OTHER">Pelanggaran Lainnya</option>
-        </select>
+          onChange={setCategoryFilter}
+          className="w-full sm:w-60"
+          options={[
+            { value: "", label: "Semua Kategori" },
+            { value: "OVER_HET", label: "Penjualan Di Atas HET" },
+            { value: "HOARDING", label: "Penimbunan Pupuk" },
+            { value: "FAKE_DATA", label: "Manipulasi Data Penerima" },
+            { value: "OTHER", label: "Pelanggaran Lainnya" },
+          ]}
+        />
       </div>
 
       {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
@@ -169,12 +172,12 @@ export default function AdminLaporanPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Tiket</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Tanggal</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kategori</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Lokasi</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Status</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Kode Tiket</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Tanggal</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Kategori</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Lokasi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Status</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -193,19 +196,19 @@ export default function AdminLaporanPage() {
             ) : (
               reports.map((r) => (
                 <tr key={r.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#1A1916] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left font-mono text-xs font-semibold text-[#1A1916] whitespace-nowrap">
                     {r.ticketCode}
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center text-xs text-[#6E695E] whitespace-nowrap">
                     {formatDateTimeWIB(r.createdAt)}
                   </td>
-                  <td className="px-4 py-3.5 text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center text-xs font-medium text-[#1A1916] whitespace-nowrap">
                     {REPORT_CATEGORY_LABELS[r.category] ?? r.category}
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-[#524E46] max-w-[220px] truncate">
+                  <td className="px-4 py-3.5 text-center text-xs text-[#524E46] max-w-[220px] truncate">
                     {r.locationDetail}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 text-center">
                     <Badge
                       variant={
                         r.status === "SELESAI"
@@ -220,7 +223,7 @@ export default function AdminLaporanPage() {
                       {REPORT_STATUS_LABELS[r.status] ?? r.status}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-center">
                     <button
                       type="button"
                       onClick={() => openFollowUp(r)}
@@ -304,19 +307,19 @@ export default function AdminLaporanPage() {
                 >
                   Status Penanganan *
                 </label>
-                <select
+                <CustomSelect
                   id="report-status-select"
+                  ariaLabel="Status Penanganan"
+                  surface="warm"
                   value={newStatus}
-                  onChange={(e) =>
-                    setNewStatus(e.target.value as ReportRow["status"])
-                  }
-                  className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm font-medium"
-                >
-                  <option value="DITERIMA">DITERIMA</option>
-                  <option value="VERIFIKASI_LAPANGAN">VERIFIKASI_LAPANGAN</option>
-                  <option value="SELESAI">SELESAI</option>
-                  <option value="DITOLAK">DITOLAK</option>
-                </select>
+                  onChange={(val) => setNewStatus(val as ReportRow["status"])}
+                  options={[
+                    { value: "DITERIMA", label: "Diterima" },
+                    { value: "VERIFIKASI_LAPANGAN", label: "Verifikasi Lapangan" },
+                    { value: "SELESAI", label: "Selesai Ditindaklanjuti" },
+                    { value: "DITOLAK", label: "Ditolak" },
+                  ]}
+                />
               </div>
 
               <div>

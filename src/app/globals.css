@@ -163,11 +163,65 @@ dialog::backdrop {
   z-index: 1;
 }
 
+.simpuk-table-wrapper th:first-child,
+.simpuk-table-wrapper td:first-child {
+  text-align: left;
+}
+
+.simpuk-table-wrapper th:not(:first-child),
+.simpuk-table-wrapper td:not(:first-child) {
+  text-align: center;
+}
+
 /* Form controls accessible baseline */
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 select,
 textarea {
   font-size: max(1rem, 1em);
+}
+
+/* Custom proportional dropdown styling across entire app */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23524E46' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1rem 1rem;
+  padding-inline-end: 2.75rem !important;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-out-expo),
+    background-color 150ms var(--ease-out-expo),
+    box-shadow 150ms var(--ease-out-expo);
+}
+
+select:hover:not(:disabled) {
+  border-color: #b5afa4;
+  background-color: #ffffff;
+}
+
+select:focus {
+  border-color: var(--brand-primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+}
+
+/* Custom dropdown menu animation */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdown-in 150ms var(--ease-out-expo) both;
 }
 
 /* Quiet press & hover micro-interactions */

@@ -5,6 +5,7 @@ import { Search, UserPlus, Pencil, AlertCircle } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { ACTIVE_SEASON, formatKg } from "@/lib/format";
 
 interface FertilizerRef {
@@ -210,19 +211,16 @@ export default function AdminPetaniPage() {
               className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-white pl-10 pr-4 text-sm text-[#1A1916] placeholder:text-[#8A8478] focus:border-[#166534] focus:outline-none"
             />
           </div>
-          <select
-            aria-label="Filter Desa"
+          <CustomSelect
+            ariaLabel="Filter Desa"
             value={villageFilter}
-            onChange={(e) => setVillageFilter(e.target.value)}
-            className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
-          >
-            <option value="">Semua Desa</option>
-            {villages.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
+            onChange={setVillageFilter}
+            className="sm:w-52 shrink-0"
+            options={[
+              { value: "", label: "Semua Desa" },
+              ...villages.map((v) => ({ value: v, label: v })),
+            ]}
+          />
         </div>
       </search>
 
@@ -231,19 +229,19 @@ export default function AdminPetaniPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Petani</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">NIK</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Desa</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Komoditas</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Nama Petani</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">NIK</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Desa</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Komoditas</th>
               {fertilizers.map((f) => (
                 <th
                   key={f.id}
-                  className="px-4 py-3 border-b border-[#E4E0D8] text-right font-mono"
+                  className="px-4 py-3 border-b border-[#E4E0D8] text-center font-mono"
                 >
                   Sisa {f.code}
                 </th>
               ))}
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -272,16 +270,16 @@ export default function AdminPetaniPage() {
                 );
                 return (
                   <tr key={farmer.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left font-medium text-[#1A1916] whitespace-nowrap">
                       {farmer.fullName}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-mono text-xs text-[#524E46] whitespace-nowrap">
                       {farmer.nik}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#524E46] whitespace-nowrap">
                       {farmer.village}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#524E46] whitespace-nowrap">
                       {farmer.commodity}
                     </td>
                     {fertilizers.map((f) => {
@@ -292,7 +290,7 @@ export default function AdminPetaniPage() {
                       return (
                         <td
                           key={f.id}
-                          className="px-4 py-3.5 text-right tabular-nums whitespace-nowrap"
+                          className="px-4 py-3.5 text-center tabular-nums whitespace-nowrap"
                           title={`Alokasi ${formatKg(allocated)} · Ditebus ${formatKg(redeemed)}`}
                         >
                           <span className="font-semibold text-[#1A1916]">
@@ -301,7 +299,7 @@ export default function AdminPetaniPage() {
                         </td>
                       );
                     })}
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-center">
                       <button
                         type="button"
                         onClick={() => openEditModal(farmer)}

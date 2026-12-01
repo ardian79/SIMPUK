@@ -8,7 +8,7 @@ interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
   showWordmark?: boolean;
   subtitle?: string;
-  /** true = gunakan logo-putih.png (untuk background gelap/hero), false = gunakan logo-hitam.png */
+  /** true = gunakan logo-putih.webp (untuk background gelap/hero), false = gunakan logo-hitam.webp */
   inverted?: boolean;
   className?: string;
 }
@@ -26,7 +26,7 @@ export function BrandLogo({
   inverted = false,
   className,
 }: BrandLogoProps) {
-  const logoSrc = inverted ? "/images/logo-putih.png" : "/images/logo-hitam.png";
+  const logoSrc = inverted ? "/images/logo-putih.webp" : "/images/logo-hitam.webp";
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const s = sizeMap[size];
   const hasFailed = Boolean(failedSrcs[logoSrc]);

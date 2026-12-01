@@ -5,6 +5,7 @@ import { ShieldAlert, Eye, RefreshCw, CheckCircle2 } from "lucide-react";
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { CustomSelect } from "@/components/ui/custom-select";
 import {
   ANOMALY_RULE_LABELS,
   ANOMALY_STATUS_LABELS,
@@ -117,10 +118,7 @@ export default function AdminAnomaliPage() {
             Radar Deteksi Anomali Otomatis
           </h1>
           <p className="mt-1 text-sm text-[#524E46]">
-            Peringatan otomatis berbasis aturan{" "}
-            <code className="font-mono text-xs text-[#1A1916]">HIGH_FREQUENCY</code>,{" "}
-            <code className="font-mono text-xs text-[#1A1916]">ODD_HOURS</code>, dan{" "}
-            <code className="font-mono text-xs text-[#1A1916]">MAX_QUOTA_BURST</code>.
+            Sistem otomatis mendeteksi transaksi mencurigakan seperti penebusan berulang dalam waktu singkat, transaksi di luar jam operasional, atau penebusan kuota penuh sekaligus.
           </p>
         </div>
 
@@ -149,43 +147,45 @@ export default function AdminAnomaliPage() {
       )}
 
       <div className="flex flex-wrap gap-2.5">
-        <select
-          aria-label="Filter Status Anomali"
+        <CustomSelect
+          ariaLabel="Filter Status Anomali"
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
-        >
-          <option value="">Semua Status</option>
-          <option value="OPEN">Terbuka (OPEN)</option>
-          <option value="INVESTIGATING">Dalam Investigasi</option>
-          <option value="RESOLVED">Selesai</option>
-          <option value="FALSE_POSITIVE">Bukan Pelanggaran</option>
-        </select>
+          onChange={setStatusFilter}
+          className="w-full sm:w-52"
+          options={[
+            { value: "", label: "Semua Status" },
+            { value: "OPEN", label: "Terbuka" },
+            { value: "INVESTIGATING", label: "Dalam Investigasi" },
+            { value: "RESOLVED", label: "Selesai" },
+            { value: "FALSE_POSITIVE", label: "Bukan Pelanggaran" },
+          ]}
+        />
 
-        <select
-          aria-label="Filter Tingkat Keparahan"
+        <CustomSelect
+          ariaLabel="Filter Tingkat Keparahan"
           value={severityFilter}
-          onChange={(e) => setSeverityFilter(e.target.value)}
-          className="h-11 rounded-lg border border-[#D6D1C6] bg-white px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:outline-none"
-        >
-          <option value="">Semua Tingkat Keparahan</option>
-          <option value="RED">RED — Kritis</option>
-          <option value="YELLOW">YELLOW — Peringatan</option>
-        </select>
+          onChange={setSeverityFilter}
+          className="w-full sm:w-56"
+          options={[
+            { value: "", label: "Semua Tingkat Keparahan" },
+            { value: "RED", label: "Kritis (Merah)" },
+            { value: "YELLOW", label: "Peringatan (Kuning)" },
+          ]}
+        />
       </div>
 
       {/* Tabel Minimalis: 1 Informasi Per Kolom, Aksi Icon-Only */}
       <TableWrapper label="Daftar Peringatan Anomali Transaksi">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Tingkat</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Aturan</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kios</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Struk</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Status</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Waktu</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Tingkat</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aturan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Kios</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Kode Struk</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Status</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -204,24 +204,24 @@ export default function AdminAnomaliPage() {
             ) : (
               anomalies.map((a) => (
                 <tr key={a.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left text-xs text-[#6E695E] whitespace-nowrap">
                     {formatDateTimeWIB(a.createdAt)}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 text-center">
                     <Badge variant={a.severity === "RED" ? "rose" : "amber"}>
                       {a.severity}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center text-xs font-medium text-[#1A1916] whitespace-nowrap">
                     {ANOMALY_RULE_LABELS[a.ruleType] ?? a.ruleType}
                   </td>
-                  <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center font-medium text-[#1A1916] whitespace-nowrap">
                     {a.kiosk.name}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center font-mono text-xs text-[#524E46] whitespace-nowrap">
                     {a.redemption.receiptCode}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 text-center">
                     <Badge
                       variant={
                         a.status === "OPEN"
@@ -236,7 +236,7 @@ export default function AdminAnomaliPage() {
                       {ANOMALY_STATUS_LABELS[a.status] ?? a.status}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-center">
                     <button
                       type="button"
                       onClick={() => openDetail(a)}
@@ -340,19 +340,19 @@ export default function AdminAnomaliPage() {
                 >
                   Perbarui Status Penanganan
                 </label>
-                <select
+                <CustomSelect
                   id="anomaly-status-select"
+                  ariaLabel="Perbarui Status Penanganan"
+                  surface="warm"
                   value={newStatus}
-                  onChange={(e) =>
-                    setNewStatus(e.target.value as AnomalyRow["status"])
-                  }
-                  className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm font-medium"
-                >
-                  <option value="OPEN">OPEN — Terbuka</option>
-                  <option value="INVESTIGATING">INVESTIGATING — Dalam Investigasi</option>
-                  <option value="RESOLVED">RESOLVED — Selesai Ditindak</option>
-                  <option value="FALSE_POSITIVE">FALSE_POSITIVE — Bukan Pelanggaran</option>
-                </select>
+                  onChange={(val) => setNewStatus(val as AnomalyRow["status"])}
+                  options={[
+                    { value: "OPEN", label: "Terbuka" },
+                    { value: "INVESTIGATING", label: "Dalam Investigasi" },
+                    { value: "RESOLVED", label: "Selesai Ditindak" },
+                    { value: "FALSE_POSITIVE", label: "Bukan Pelanggaran" },
+                  ]}
+                />
               </div>
 
               <div className="flex justify-end gap-2">

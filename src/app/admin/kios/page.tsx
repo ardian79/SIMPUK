@@ -5,6 +5,7 @@ import { Plus, PackagePlus, AlertCircle, CheckCircle2, Power } from "lucide-reac
 import { TableWrapper } from "@/components/ui/table-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { formatKg } from "@/lib/format";
 
 interface FertilizerRef {
@@ -235,19 +236,19 @@ export default function AdminKiosPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Kios</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Desa</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Kode</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Nama Kios</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Desa</th>
               {fertilizers.map((f) => (
                 <th
                   key={f.id}
-                  className="px-4 py-3 border-b border-[#E4E0D8] text-right font-mono"
+                  className="px-4 py-3 border-b border-[#E4E0D8] text-center font-mono"
                 >
                   {f.code}
                 </th>
               ))}
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Status</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Status</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -276,13 +277,13 @@ export default function AdminKiosPage() {
                 );
                 return (
                   <tr key={kiosk.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                    <td className="px-4 py-3.5 font-mono text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left font-mono text-xs text-[#524E46] whitespace-nowrap">
                       {kiosk.code}
                     </td>
-                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-medium text-[#1A1916] whitespace-nowrap">
                       {kiosk.name}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#524E46] whitespace-nowrap">
                       {kiosk.village}
                     </td>
                     {fertilizers.map((f) => {
@@ -290,18 +291,18 @@ export default function AdminKiosPage() {
                       return (
                         <td
                           key={f.id}
-                          className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#1A1916] whitespace-nowrap"
+                          className="px-4 py-3.5 text-center font-semibold tabular-nums text-[#1A1916] whitespace-nowrap"
                         >
                           {formatKg(qty)}
                         </td>
                       );
                     })}
-                    <td className="px-4 py-3.5">
+                    <td className="px-4 py-3.5 text-center">
                       <Badge variant={kiosk.isActive ? "emerald" : "slate"}>
                         {kiosk.isActive ? "Aktif" : "Nonaktif"}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-center">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -526,38 +527,34 @@ export default function AdminKiosPage() {
             <label htmlFor="stock-kiosk" className="block text-xs font-medium text-[#524E46] mb-1.5">
               Kios Tujuan *
             </label>
-            <select
+            <CustomSelect
               id="stock-kiosk"
-              required
+              ariaLabel="Kios Tujuan"
+              surface="warm"
               value={stockKioskId}
-              onChange={(e) => setStockKioskId(e.target.value)}
-              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm"
-            >
-              {kiosks.map((k) => (
-                <option key={k.id} value={k.id}>
-                  {k.name} ({k.village})
-                </option>
-              ))}
-            </select>
+              onChange={setStockKioskId}
+              options={kiosks.map((k) => ({
+                value: k.id,
+                label: `${k.name} (${k.village})`,
+              }))}
+            />
           </div>
 
           <div>
             <label htmlFor="stock-fert" className="block text-xs font-medium text-[#524E46] mb-1.5">
               Jenis Pupuk *
             </label>
-            <select
+            <CustomSelect
               id="stock-fert"
-              required
+              ariaLabel="Jenis Pupuk"
+              surface="warm"
               value={stockFertId}
-              onChange={(e) => setStockFertId(e.target.value)}
-              className="h-11 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3 text-sm"
-            >
-              {fertilizers.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.name} ({f.code})
-                </option>
-              ))}
-            </select>
+              onChange={setStockFertId}
+              options={fertilizers.map((f) => ({
+                value: f.id,
+                label: `${f.name} (${f.code})`,
+              }))}
+            />
           </div>
 
           <div>

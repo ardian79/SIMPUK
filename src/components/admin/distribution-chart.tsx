@@ -38,7 +38,7 @@ export function DistributionChart({
   const data = mode === "fertilizer" ? byFertilizer : byKiosk;
 
   return (
-    <div className="rounded-xl border border-[#E4E0D8] bg-white p-6">
+    <div className="h-full rounded-xl border border-[#E4E0D8] bg-white p-6 flex flex-col">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
           <h2 className="text-base font-semibold text-[#1A1916]">
@@ -75,61 +75,63 @@ export function DistributionChart({
         </div>
       </div>
 
-      <div className="h-72 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 8, right: 16, left: 4, bottom: 8 }}
-            barGap={6}
-          >
-            <CartesianGrid strokeDasharray="3 3" stroke="#E4E0D8" vertical={false} />
-            <XAxis
-              dataKey="name"
-              tick={{ fontSize: 12, fill: "#524E46" }}
-              axisLine={{ stroke: "#E4E0D8" }}
-              tickLine={false}
-              interval={0}
-              tickFormatter={(val: string) =>
-                val.length > 20 ? `${val.slice(0, 18)}…` : val
-              }
-            />
-            <YAxis
-              tick={{ fontSize: 12, fill: "#6E695E" }}
-              axisLine={false}
-              tickLine={false}
-              allowDecimals={false}
-            />
-            <Tooltip
-              cursor={{ fill: "rgba(26, 25, 22, 0.03)" }}
-              contentStyle={{
-                borderRadius: "10px",
-                borderColor: "#E4E0D8",
-                backgroundColor: "#FFFFFF",
-                boxShadow: "0 4px 16px rgba(26, 25, 22, 0.08)",
-                fontSize: "12px",
-                color: "#1A1916",
-              }}
-              formatter={(value) => [formatKg(Number(value ?? 0)), ""]}
-            />
-            <Legend
-              wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "#524E46" }}
-            />
-            <Bar
-              dataKey="stokTersedia"
-              name="Stok Tersedia (kg)"
-              fill="#166534"
-              radius={[5, 5, 0, 0]}
-              maxBarSize={42}
-            />
-            <Bar
-              dataKey="tersalurkan"
-              name="Tersalurkan (kg)"
-              fill="#A8A29E"
-              radius={[5, 5, 0, 0]}
-              maxBarSize={42}
-            />
-          </BarChart>
-        </ResponsiveContainer>
+      <div className="relative flex-1 min-h-[290px] w-full">
+        <div className="absolute inset-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={data}
+              margin={{ top: 8, right: 16, left: 4, bottom: 8 }}
+              barGap={6}
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke="#E4E0D8" vertical={false} />
+              <XAxis
+                dataKey="name"
+                tick={{ fontSize: 12, fill: "#524E46" }}
+                axisLine={{ stroke: "#E4E0D8" }}
+                tickLine={false}
+                interval={0}
+                tickFormatter={(val: string) =>
+                  val.length > 20 ? `${val.slice(0, 18)}…` : val
+                }
+              />
+              <YAxis
+                tick={{ fontSize: 12, fill: "#6E695E" }}
+                axisLine={false}
+                tickLine={false}
+                allowDecimals={false}
+              />
+              <Tooltip
+                cursor={{ fill: "rgba(26, 25, 22, 0.03)" }}
+                contentStyle={{
+                  borderRadius: "10px",
+                  borderColor: "#E4E0D8",
+                  backgroundColor: "#FFFFFF",
+                  boxShadow: "0 4px 16px rgba(26, 25, 22, 0.08)",
+                  fontSize: "12px",
+                  color: "#1A1916",
+                }}
+                formatter={(value) => [formatKg(Number(value ?? 0)), ""]}
+              />
+              <Legend
+                wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "#524E46" }}
+              />
+              <Bar
+                dataKey="stokTersedia"
+                name="Stok Tersedia (kg)"
+                fill="#166534"
+                radius={[5, 5, 0, 0]}
+                maxBarSize={42}
+              />
+              <Bar
+                dataKey="tersalurkan"
+                name="Tersalurkan (kg)"
+                fill="#A8A29E"
+                radius={[5, 5, 0, 0]}
+                maxBarSize={42}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   );
@@ -149,7 +151,7 @@ export function StockCompositionChart({
   const totalStock = pieData.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <div className="rounded-xl border border-[#E4E0D8] bg-white p-6 flex flex-col">
+    <div className="h-full rounded-xl border border-[#E4E0D8] bg-white p-6 flex flex-col">
       <div className="flex items-start justify-between gap-2 mb-4">
         <div>
           <h2 className="text-base font-semibold text-[#1A1916]">
@@ -186,40 +188,42 @@ export function StockCompositionChart({
         </div>
       </div>
 
-      <div className="relative h-52 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={pieData}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              innerRadius={56}
-              outerRadius={84}
-              paddingAngle={3}
-              strokeWidth={0}
-            >
-              {pieData.map((entry, idx) => (
-                <Cell
-                  key={entry.code}
-                  fill={DONUT_COLORS[idx % DONUT_COLORS.length]}
-                />
-              ))}
-            </Pie>
-            <Tooltip
-              contentStyle={{
-                borderRadius: "10px",
-                borderColor: "#E4E0D8",
-                backgroundColor: "#FFFFFF",
-                boxShadow: "0 4px 16px rgba(26, 25, 22, 0.08)",
-                fontSize: "12px",
-                color: "#1A1916",
-              }}
-              formatter={(value) => [formatKg(Number(value ?? 0)), "Stok"]}
-            />
-          </PieChart>
-        </ResponsiveContainer>
+      <div className="relative flex-1 min-h-[210px] w-full">
+        <div className="absolute inset-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={pieData}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                innerRadius={56}
+                outerRadius={84}
+                paddingAngle={3}
+                strokeWidth={0}
+              >
+                {pieData.map((entry, idx) => (
+                  <Cell
+                    key={entry.code}
+                    fill={DONUT_COLORS[idx % DONUT_COLORS.length]}
+                  />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{
+                  borderRadius: "10px",
+                  borderColor: "#E4E0D8",
+                  backgroundColor: "#FFFFFF",
+                  boxShadow: "0 4px 16px rgba(26, 25, 22, 0.08)",
+                  fontSize: "12px",
+                  color: "#1A1916",
+                }}
+                formatter={(value) => [formatKg(Number(value ?? 0)), "Stok"]}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
 
         {/* Center Total Readout */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">

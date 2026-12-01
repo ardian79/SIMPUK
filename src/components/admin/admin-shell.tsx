@@ -160,7 +160,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E4E0D8] bg-white no-print">
         <div className="flex h-16 items-center px-5">
           <Link href="/admin" className="rounded-lg py-1">
-            <BrandLogo size="sm" subtitle="Panel Admin" />
+            <BrandLogo size="sm" />
           </Link>
         </div>
 
@@ -190,7 +190,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           />
           <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col bg-white border-r border-[#E4E0D8]">
             <div className="flex h-16 items-center justify-between border-b border-[#E4E0D8] px-4">
-              <BrandLogo size="sm" subtitle="Panel Admin" />
+              <BrandLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

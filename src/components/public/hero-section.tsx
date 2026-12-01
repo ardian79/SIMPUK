@@ -20,9 +20,9 @@ export function HeroSection() {
       {/* Fullscreen Background Image Slot */}
       <div className="absolute inset-0">
         <ImageSlot
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt="Lahan pertanian pupuk bersubsidi"
-          placeholderPath="public/images/hero-bg.jpg"
+          placeholderPath="public/images/hero-bg.webp"
           variant="hero"
         />
         <div

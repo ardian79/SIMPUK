@@ -158,13 +158,13 @@ export default function AdminDashboardPage() {
       {/* Grafik Variatif: Bar Chart (7 col) + Donut Chart (5 col) */}
       {stats && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-          <div className="xl:col-span-7">
+          <div className="xl:col-span-7 h-full">
             <DistributionChart
               byFertilizer={stats.distributionByFertilizer}
               byKiosk={stats.distributionByKiosk}
             />
           </div>
-          <div className="xl:col-span-5">
+          <div className="xl:col-span-5 h-full">
             <StockCompositionChart
               byFertilizer={stats.distributionByFertilizer}
               byKiosk={stats.distributionByKiosk}

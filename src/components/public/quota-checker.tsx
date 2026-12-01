@@ -213,12 +213,12 @@ export function QuotaChecker() {
                 <table className="w-full text-left text-sm">
                   <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
                     <tr>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8]">Jenis Pupuk</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET / kg</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Alokasi</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Ditebus</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Sisa Kuota</th>
-                      <th className="px-4 py-3 border-b border-[#E4E0D8] min-w-[140px]">Serapan</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Jenis Pupuk</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">HET / kg</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Alokasi</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Ditebus</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Sisa Kuota</th>
+                      <th className="px-4 py-3 border-b border-[#E4E0D8] text-center min-w-[140px]">Serapan</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -229,19 +229,19 @@ export function QuotaChecker() {
                           : 0;
                       return (
                         <tr key={q.id}>
-                          <td className="px-4 py-3.5 font-medium text-[#1A1916]">
+                          <td className="px-4 py-3.5 text-left font-medium text-[#1A1916]">
                             {q.fertilizerName}
                           </td>
-                          <td className="px-4 py-3.5 text-right font-medium tabular-nums text-[#1A1916] whitespace-nowrap">
+                          <td className="px-4 py-3.5 text-center font-medium tabular-nums text-[#1A1916] whitespace-nowrap">
                             {formatRupiah(q.hetPrice)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46] whitespace-nowrap">
+                          <td className="px-4 py-3.5 text-center tabular-nums text-[#524E46] whitespace-nowrap">
                             {formatKg(q.allocatedQty)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums text-[#524E46] whitespace-nowrap">
+                          <td className="px-4 py-3.5 text-center tabular-nums text-[#524E46] whitespace-nowrap">
                             {formatKg(q.redeemedQty)}
                           </td>
-                          <td className="px-4 py-3.5 text-right tabular-nums whitespace-nowrap">
+                          <td className="px-4 py-3.5 text-center tabular-nums whitespace-nowrap">
                             <span
                               className={
                                 q.remainingQty > 0
@@ -252,15 +252,15 @@ export function QuotaChecker() {
                               {formatKg(q.remainingQty)}
                             </span>
                           </td>
-                          <td className="px-4 py-3.5">
-                            <div className="flex items-center gap-2.5">
+                          <td className="px-4 py-3.5 text-center">
+                            <div className="flex items-center justify-center gap-2.5">
                               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EFECE4]">
                                 <div
                                   className="h-full rounded-full bg-[#166534]"
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>
-                              <span className="w-9 text-right font-mono text-xs tabular-nums text-[#524E46]">
+                              <span className="w-9 text-center font-mono text-xs tabular-nums text-[#524E46]">
                                 {pct}%
                               </span>
                             </div>

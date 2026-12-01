@@ -106,32 +106,26 @@ export default function KiosRiwayatPage() {
           role="tab"
           aria-selected={activeTab === "redemptions"}
           onClick={() => setActiveTab("redemptions")}
-          className={`btn-press inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-medium cursor-pointer ${
+          className={`btn-press inline-flex h-9 items-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
             activeTab === "redemptions"
               ? "bg-white text-[#1A1916]"
               : "text-[#524E46] hover:text-[#1A1916]"
           }`}
         >
           Transaksi Penebusan
-          <span className="font-mono text-xs text-[#6E695E] tabular-nums">
-            {redemptions.length}
-          </span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === "mutations"}
           onClick={() => setActiveTab("mutations")}
-          className={`btn-press inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-medium cursor-pointer ${
+          className={`btn-press inline-flex h-9 items-center rounded-md px-3.5 text-sm font-medium cursor-pointer ${
             activeTab === "mutations"
               ? "bg-white text-[#1A1916]"
               : "text-[#524E46] hover:text-[#1A1916]"
           }`}
         >
           Mutasi Stok
-          <span className="font-mono text-xs text-[#6E695E] tabular-nums">
-            {mutations.length}
-          </span>
         </button>
       </div>
 
@@ -141,13 +135,13 @@ export default function KiosRiwayatPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
               <tr>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode Struk</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Petani</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Pupuk</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Jumlah</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Total HET</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Kode Struk</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Waktu</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Petani</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Pupuk</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Jumlah</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Total HET</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -166,25 +160,25 @@ export default function KiosRiwayatPage() {
               ) : (
                 redemptions.map((r) => (
                   <tr key={r.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                    <td className="px-4 py-3.5 font-mono text-xs font-medium text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left font-mono text-xs font-medium text-[#1A1916] whitespace-nowrap">
                       {r.receiptCode}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#6E695E] whitespace-nowrap">
                       {formatDateTimeWIB(r.createdAt)}
                     </td>
-                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-medium text-[#1A1916] whitespace-nowrap">
                       {r.farmer.fullName}
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-4 py-3.5 text-center">
                       <Badge variant="emerald">{r.fertilizer.code}</Badge>
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-semibold tabular-nums text-[#1A1916] whitespace-nowrap">
                       {formatKg(r.qty)}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-semibold tabular-nums text-[#166534] whitespace-nowrap">
                       {formatRupiah(r.totalPrice)}
                     </td>
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-center">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -220,12 +214,12 @@ export default function KiosRiwayatPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
               <tr>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Waktu</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Tipe</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Pupuk</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Jumlah</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Keterangan</th>
-                <th className="px-4 py-3 border-b border-[#E4E0D8]">Pencatat</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Waktu</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Tipe</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Pupuk</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Jumlah</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Keterangan</th>
+                <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Pencatat</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -244,10 +238,10 @@ export default function KiosRiwayatPage() {
               ) : (
                 mutations.map((m) => (
                   <tr key={m.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                    <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left text-xs text-[#6E695E] whitespace-nowrap">
                       {formatDateTimeWIB(m.createdAt)}
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-4 py-3.5 text-center">
                       {m.type === "IN" ? (
                         <Badge variant="emerald">
                           <ArrowDownLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -260,10 +254,10 @@ export default function KiosRiwayatPage() {
                         </Badge>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-medium text-[#1A1916] whitespace-nowrap">
                       {m.fertilizer.code}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold tabular-nums whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center font-semibold tabular-nums whitespace-nowrap">
                       <span
                         className={
                           m.type === "IN" ? "text-[#166534]" : "text-[#92400E]"
@@ -273,10 +267,10 @@ export default function KiosRiwayatPage() {
                         {formatKg(m.qty)}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] max-w-[260px] truncate">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#524E46] max-w-[260px] truncate">
                       {m.note ?? "—"}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#524E46] whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-center text-xs text-[#524E46] whitespace-nowrap">
                       {m.createdBy}
                     </td>
                   </tr>

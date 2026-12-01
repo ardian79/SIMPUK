@@ -62,16 +62,9 @@ export default function KiosDashboardPage() {
       {/* Header Kios */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-[#E4E0D8] bg-white p-6">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-              {data?.kiosk.name ?? "Dashboard Kios Resmi"}
-            </h1>
-            {data?.kiosk.code && (
-              <span className="rounded-md border border-[#D6D1C6] bg-[#F7F5F0] px-2 py-0.5 font-mono text-xs text-[#524E46]">
-                {data.kiosk.code}
-              </span>
-            )}
-          </div>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+            {data?.kiosk.name ?? "Dashboard Kios Resmi"}
+          </h1>
           {data && (
             <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#524E46]">
               <MapPin

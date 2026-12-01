@@ -68,9 +68,9 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
           <div className="relative lg:col-span-6 min-h-[240px] lg:min-h-[520px] bg-[#132A1C] flex flex-col justify-between p-7 sm:p-9 overflow-hidden">
             <div className="absolute inset-0">
               <ImageSlot
-                src="/images/login-bg.jpg"
+                src="/images/login-bg.webp"
                 alt="Visual pertanian SIMPUK"
-                placeholderPath="public/images/login-bg.jpg"
+                placeholderPath="public/images/login-bg.webp"
                 variant="login"
               />
               <div

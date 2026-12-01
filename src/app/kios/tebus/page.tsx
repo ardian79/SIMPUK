@@ -14,6 +14,7 @@ import {
   Plus,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { QrScannerModal } from "@/components/kios/qr-scanner-modal";
 import {
   DigitalReceiptModal,
@@ -355,15 +356,17 @@ export default function KiosTebusPage() {
                 >
                   Jenis Pupuk Bersubsidi <span className="text-[#B91C1C]">*</span>
                 </label>
-                <select
+                <CustomSelect
                   id="tebus-fertilizer"
                   name="fertilizerId"
-                  required
+                  ariaLabel="Jenis Pupuk Bersubsidi"
+                  size="lg"
+                  surface="warm"
                   value={selectedFertId}
-                  onChange={(e) => {
-                    setSelectedFertId(e.target.value);
+                  onChange={(nextVal) => {
+                    setSelectedFertId(nextVal);
                     const nextQ = farmerData.quotas.find(
-                      (item) => item.fertilizerId === e.target.value
+                      (item) => item.fertilizerId === nextVal
                     );
                     const maxVal = nextQ
                       ? Math.min(nextQ.remainingQty, nextQ.kioskStockQty)
@@ -371,14 +374,11 @@ export default function KiosTebusPage() {
                     setQty(maxVal >= 50 ? 50 : Math.max(1, maxVal));
                     setSubmitError(null);
                   }}
-                  className="h-12 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:bg-white focus:outline-none"
-                >
-                  {farmerData.quotas.map((q) => (
-                    <option key={q.fertilizerId} value={q.fertilizerId}>
-                      {q.fertilizerName} (Sisa: {formatKg(q.remainingQty)})
-                    </option>
-                  ))}
-                </select>
+                  options={farmerData.quotas.map((q) => ({
+                    value: q.fertilizerId,
+                    label: `${q.fertilizerName} (Sisa: ${formatKg(q.remainingQty)})`,
+                  }))}
+                />
               </div>
 
               <div>

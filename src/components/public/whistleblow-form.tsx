@@ -12,6 +12,7 @@ import {
   FileSearch,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { CustomSelect } from "@/components/ui/custom-select";
 
 interface KioskOption {
   id: string;
@@ -146,161 +147,177 @@ export function WhistleblowForm({
         standalone ? "pt-28 pb-20" : "py-20 sm:py-24"
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Context Column */}
-          <Reveal className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
-                Lapor Pelanggaran Anonim
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#524E46]">
-                Laporkan penjualan pupuk di atas HET, penimbunan, atau manipulasi
-                kuota secara aman langsung ke Dinas Pertanian.
-              </p>
-            </div>
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1A1916]">
+              Lapor Pelanggaran Anonim
+            </h2>
+            <p className="mt-2.5 mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[#524E46]">
+              Laporkan penjualan pupuk di atas HET, penimbunan, atau manipulasi
+              kuota secara aman langsung ke Dinas Pertanian.
+            </p>
+          </div>
+        </Reveal>
 
-            <div className="rounded-xl border border-[#166534]/20 bg-[#EEF5F0]/75 p-4 text-sm text-[#14532D] space-y-1.5">
-              <div className="flex items-center gap-2 font-semibold">
+        {/* Ringkasan Jaminan & Alur Horizontal */}
+        <Reveal delayMs={40}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            <div className="rounded-xl border border-[#166534]/20 bg-[#EEF5F0]/75 p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#14532D]">
                 <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                Jaminan Anonimitas Penuh
+                Anonimitas Penuh
               </div>
-              <p className="text-xs leading-relaxed text-[#14532D]/90">
-                Sistem tidak meminta dan tidak menyimpan nama, NIK, nomor
-                telepon, ataupun email pelapor.
+              <p className="mt-1.5 text-xs leading-relaxed text-[#14532D]/90">
+                Tidak meminta nama, NIK, nomor telepon, ataupun email pelapor.
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E4E0D8] bg-white p-4 space-y-2.5 text-xs text-[#524E46]">
-              <p className="font-semibold text-[#1A1916]">Cara Kerja Pelaporan</p>
-              <ol className="space-y-2 list-decimal list-inside">
-                <li>Lengkapi lokasi, kategori, kronologi, dan foto bukti.</li>
-                <li>Simpan kode tiket unik yang diterbitkan sistem.</li>
-                <li>Pantau progres verifikasi pada bagian Lacak Tiket.</li>
-              </ol>
-            </div>
-          </Reveal>
-
-          {/* Right Form or Confirmation Column */}
-          <Reveal delayMs={80} className="lg:col-span-8">
-            {ticketCode ? (
-              <div className="rounded-xl border border-[#E4E0D8] bg-white p-8 text-center animate-hero-rise">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF5F0] text-[#166534] mb-4">
-                  <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <h3 className="text-xl font-semibold tracking-[-0.015em] text-[#1A1916]">
-                  Laporan anonim tercatat
-                </h3>
-                <p className="mt-2 text-sm text-[#524E46]">
-                  Identitas Anda tidak disimpan. Gunakan kode tiket berikut
-                  untuk memantau tindak lanjut laporan.
-                </p>
-
-                <div className="mt-6 rounded-xl border border-[#166534]/25 bg-[#EEF5F0]/60 p-6">
-                  <p className="text-xs font-medium text-[#14532D]">
-                    Kode tiket laporan
-                  </p>
-                  <p className="mt-2 font-mono text-2xl sm:text-3xl font-semibold tracking-wider text-[#14532D]">
-                    {ticketCode}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={copyTicket}
-                    className="btn-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                        Kode tiket disalin
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                        Salin kode tiket
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="mt-5 rounded-lg border border-[#92400E]/20 bg-[#FDF6E7] p-4 text-left text-xs text-[#92400E] leading-relaxed">
-                  <strong>Simpan kode tiket ini.</strong> Kode tiket adalah
-                  satu-satunya cara melacak status laporan karena sistem tidak
-                  menyimpan identitas pelapor.
-                </div>
-
-                <div className="mt-6 flex flex-col sm:flex-row justify-center gap-2.5">
-                  {onTrackTicket ? (
-                    <button
-                      type="button"
-                      onClick={() => onTrackTicket(ticketCode)}
-                      className="btn-press inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#1A1916] px-5 text-sm font-medium text-white hover:bg-[#33302A] cursor-pointer"
-                    >
-                      <FileSearch className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                      Lacak status tiket
-                    </button>
-                  ) : (
-                    <Link
-                      href={`/lacak?ticket=${encodeURIComponent(ticketCode)}`}
-                      className="btn-press inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#1A1916] px-5 text-sm font-medium text-white hover:bg-[#33302A]"
-                    >
-                      <FileSearch className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                      Lacak status tiket
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTicketCode(null);
-                      setKioskId("");
-                      setLocationDetail("");
-                      setDescription("");
-                      setPhotoFile(null);
-                      setPhotoPreview(null);
-                    }}
-                    className="btn-press inline-flex h-11 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white px-5 text-sm font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
-                  >
-                    Buat laporan baru
-                  </button>
-                </div>
+            <div className="rounded-xl border border-[#E4E0D8] bg-white p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#1A1916]">
+                <Upload className="h-4 w-4 shrink-0 text-[#166534]" strokeWidth={1.75} aria-hidden="true" />
+                Lampirkan Bukti Foto
               </div>
-            ) : (
-              <div className="rounded-xl border border-[#E4E0D8] bg-white p-6 sm:p-8 card-lift">
-                {error && (
-                  <div
-                    role="alert"
-                    className="mb-6 flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/20 bg-[#FDF2F2] p-4 text-sm text-[#991B1B]"
-                  >
-                    <AlertCircle
-                      className="h-4 w-4 shrink-0 text-[#B91C1C] mt-0.5"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <span>{error}</span>
-                  </div>
-                )}
+              <p className="mt-1.5 text-xs leading-relaxed text-[#524E46]">
+                Unggah foto bukti kejadian berformat JPG, PNG, atau WEBP maks 5 MB.
+              </p>
+            </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="rounded-xl border border-[#E4E0D8] bg-white p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#1A1916]">
+                <FileSearch className="h-4 w-4 shrink-0 text-[#166534]" strokeWidth={1.75} aria-hidden="true" />
+                Pantau Kode Tiket
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#524E46]">
+                Simpan kode tiket unik untuk melacak progres verifikasi Dinas.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Form atau Konfirmasi Tiket */}
+        <Reveal delayMs={80}>
+          {ticketCode ? (
+            <div className="rounded-xl border border-[#E4E0D8] bg-white p-8 text-center animate-hero-rise">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF5F0] text-[#166534] mb-4">
+                <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-semibold tracking-[-0.015em] text-[#1A1916]">
+                Laporan Anonim Tercatat
+              </h3>
+              <p className="mt-2 text-sm text-[#524E46]">
+                Identitas Anda tidak disimpan. Gunakan kode tiket berikut
+                untuk memantau tindak lanjut laporan.
+              </p>
+
+              <div className="mt-6 rounded-xl border border-[#166534]/25 bg-[#EEF5F0]/60 p-6">
+                <p className="text-xs font-medium text-[#14532D]">
+                  Kode Tiket Laporan
+                </p>
+                <p className="mt-2 font-mono text-2xl sm:text-3xl font-semibold tracking-wider text-[#14532D]">
+                  {ticketCode}
+                </p>
+                <button
+                  type="button"
+                  onClick={copyTicket}
+                  className="btn-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#166534] px-4 text-sm font-medium text-white hover:bg-[#14532D] cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      Kode Tiket Disalin
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      Salin Kode Tiket
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-5 rounded-lg border border-[#92400E]/20 bg-[#FDF6E7] p-4 text-left text-xs text-[#92400E] leading-relaxed">
+                <strong>Simpan kode tiket ini.</strong> Kode tiket adalah
+                satu-satunya cara melacak status laporan karena sistem tidak
+                menyimpan identitas pelapor.
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row justify-center gap-2.5">
+                {onTrackTicket ? (
+                  <button
+                    type="button"
+                    onClick={() => onTrackTicket(ticketCode)}
+                    className="btn-press inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#1A1916] px-5 text-sm font-medium text-white hover:bg-[#33302A] cursor-pointer"
+                  >
+                    <FileSearch className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    Lacak Status Tiket
+                  </button>
+                ) : (
+                  <Link
+                    href={`/lacak?ticket=${encodeURIComponent(ticketCode)}`}
+                    className="btn-press inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#1A1916] px-5 text-sm font-medium text-white hover:bg-[#33302A]"
+                  >
+                    <FileSearch className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    Lacak Status Tiket
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTicketCode(null);
+                    setKioskId("");
+                    setLocationDetail("");
+                    setDescription("");
+                    setPhotoFile(null);
+                    setPhotoPreview(null);
+                  }}
+                  className="btn-press inline-flex h-11 items-center justify-center rounded-lg border border-[#D6D1C6] bg-white px-5 text-sm font-medium text-[#1A1916] hover:bg-[#EFECE4] cursor-pointer"
+                >
+                  Buat Laporan Baru
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-[#E4E0D8] bg-white p-6 sm:p-8 card-lift">
+              {error && (
+                <div
+                  role="alert"
+                  className="mb-6 flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/20 bg-[#FDF2F2] p-4 text-sm text-[#991B1B]"
+                >
+                  <AlertCircle
+                    className="h-4 w-4 shrink-0 text-[#B91C1C] mt-0.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="report-kiosk"
                       className="block text-sm font-medium text-[#1A1916] mb-1.5"
                     >
-                      Kios terlapor (opsional)
+                      Kios Terlapor (Opsional)
                     </label>
-                    <select
+                    <CustomSelect
                       id="report-kiosk"
                       name="kioskId"
+                      ariaLabel="Kios Terlapor"
+                      size="lg"
+                      surface="warm"
                       value={kioskId}
-                      onChange={(e) => setKioskId(e.target.value)}
-                      className="h-12 w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] px-3.5 text-sm text-[#1A1916] focus:border-[#166534] focus:bg-white focus:outline-none"
-                    >
-                      <option value="">Oknum luar kios / tidak diketahui</option>
-                      {kiosks.map((k) => (
-                        <option key={k.id} value={k.id}>
-                          {k.name} — {k.village}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setKioskId}
+                      options={[
+                        { value: "", label: "Oknum luar kios / tidak diketahui" },
+                        ...kiosks.map((k) => ({
+                          value: k.id,
+                          label: `${k.name} — ${k.village}`,
+                        })),
+                      ]}
+                    />
                   </div>
 
                   <div>
@@ -308,7 +325,7 @@ export function WhistleblowForm({
                       htmlFor="report-location"
                       className="block text-sm font-medium text-[#1A1916] mb-1.5"
                     >
-                      Detail lokasi kejadian <span className="text-[#B91C1C]">*</span>
+                      Detail Lokasi Kejadian <span className="text-[#B91C1C]">*</span>
                     </label>
                     <input
                       id="report-location"
@@ -327,123 +344,123 @@ export function WhistleblowForm({
                       Minimal 5 karakter, maksimal 200 karakter.
                     </p>
                   </div>
+                </div>
 
-                  <fieldset>
-                    <legend className="block text-sm font-medium text-[#1A1916] mb-2">
-                      Kategori pelanggaran <span className="text-[#B91C1C]">*</span>
-                    </legend>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {CATEGORIES.map((cat) => {
-                        const selected = category === cat.value;
-                        return (
-                          <label
-                            key={cat.value}
-                            htmlFor={`cat-${cat.value}`}
-                            className={`flex items-start gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
-                              selected
-                                ? "border-[#166534] bg-[#EEF5F0]/60"
-                                : "border-[#E4E0D8] bg-white hover:border-[#C7C1B5]"
-                            }`}
-                          >
-                            <input
-                              id={`cat-${cat.value}`}
-                              type="radio"
-                              name="category"
-                              value={cat.value}
-                              checked={selected}
-                              onChange={(e) => setCategory(e.target.value)}
-                              className="mt-0.5 h-4 w-4 accent-[#166534]"
-                            />
-                            <span className="block">
-                              <span className="block text-sm font-medium text-[#1A1916]">
-                                {cat.label}
-                              </span>
-                              <span className="block text-xs text-[#6E695E] mt-0.5 leading-relaxed">
-                                {cat.desc}
-                              </span>
-                            </span>
-                          </label>
-                        );
-                      })}
-                    </div>
-                  </fieldset>
-
-                  <div>
-                    <label
-                      htmlFor="report-description"
-                      className="block text-sm font-medium text-[#1A1916] mb-1.5"
-                    >
-                      Kronologi pelanggaran <span className="text-[#B91C1C]">*</span>
-                    </label>
-                    <textarea
-                      id="report-description"
-                      name="description"
-                      required
-                      minLength={20}
-                      maxLength={1000}
-                      rows={4}
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Jelaskan jenis pupuk, harga yang diminta, serta waktu kejadian"
-                      aria-describedby="desc-help"
-                      className="w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] p-3.5 text-sm text-[#1A1916] placeholder:text-[#8A8478] focus:border-[#166534] focus:bg-white focus:outline-none"
-                    />
-                    <div
-                      id="desc-help"
-                      className="mt-1.5 flex justify-between text-xs text-[#6E695E]"
-                    >
-                      <span>Minimal 20 karakter. Jangan cantumkan data pribadi Anda.</span>
-                      <span className="font-mono tabular-nums">{description.length}/1000</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="report-photo"
-                      className="block text-sm font-medium text-[#1A1916] mb-1.5"
-                    >
-                      Foto bukti pelanggaran <span className="text-[#B91C1C]">*</span>
-                    </label>
-                    <div className="rounded-lg border border-dashed border-[#C7C1B5] bg-[#F7F5F0] p-5">
-                      <input
-                        id="report-photo"
-                        name="evidencePhoto"
-                        type="file"
-                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                        required
-                        onChange={handlePhotoChange}
-                        className="block w-full text-sm text-[#524E46] file:mr-4 file:rounded-lg file:border file:border-[#D6D1C6] file:bg-white file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#1A1916] hover:file:bg-[#EFECE4] file:cursor-pointer"
-                      />
-                      <p className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6E695E]">
-                        <Upload className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                        Format JPG, JPEG, PNG, atau WEBP, maksimal 5 MB.
-                      </p>
-
-                      {photoPreview && (
-                        <div className="mt-4">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={photoPreview}
-                            alt="Pratinjau foto bukti pelanggaran"
-                            className="max-h-56 rounded-lg border border-[#E4E0D8] object-contain bg-white"
+                <fieldset>
+                  <legend className="block text-sm font-medium text-[#1A1916] mb-2">
+                    Kategori Pelanggaran <span className="text-[#B91C1C]">*</span>
+                  </legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {CATEGORIES.map((cat) => {
+                      const selected = category === cat.value;
+                      return (
+                        <label
+                          key={cat.value}
+                          htmlFor={`cat-${cat.value}`}
+                          className={`flex items-start gap-3 rounded-lg border p-3.5 cursor-pointer transition-colors ${
+                            selected
+                              ? "border-[#166534] bg-[#EEF5F0]/60"
+                              : "border-[#E4E0D8] bg-white hover:border-[#C7C1B5]"
+                          }`}
+                        >
+                          <input
+                            id={`cat-${cat.value}`}
+                            type="radio"
+                            name="category"
+                            value={cat.value}
+                            checked={selected}
+                            onChange={(e) => setCategory(e.target.value)}
+                            className="mt-0.5 h-4 w-4 accent-[#166534]"
                           />
-                        </div>
-                      )}
-                    </div>
+                          <span className="block">
+                            <span className="block text-sm font-medium text-[#1A1916]">
+                              {cat.label}
+                            </span>
+                            <span className="block text-xs text-[#6E695E] mt-0.5 leading-relaxed">
+                              {cat.desc}
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })}
                   </div>
+                </fieldset>
 
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="btn-press flex h-12 w-full items-center justify-center rounded-lg bg-[#B91C1C] px-6 text-sm font-medium text-white hover:bg-[#991B1B] disabled:opacity-60 cursor-pointer"
+                <div>
+                  <label
+                    htmlFor="report-description"
+                    className="block text-sm font-medium text-[#1A1916] mb-1.5"
                   >
-                    {submitting ? "Mengirim Laporan..." : "Kirim Laporan Anonim"}
-                  </button>
-                </form>
-              </div>
-            )}
-          </Reveal>
-        </div>
+                    Kronologi Pelanggaran <span className="text-[#B91C1C]">*</span>
+                  </label>
+                  <textarea
+                    id="report-description"
+                    name="description"
+                    required
+                    minLength={20}
+                    maxLength={1000}
+                    rows={4}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Jelaskan jenis pupuk, harga yang diminta, serta waktu kejadian"
+                    aria-describedby="desc-help"
+                    className="w-full rounded-lg border border-[#D6D1C6] bg-[#FBFBF9] p-3.5 text-sm text-[#1A1916] placeholder:text-[#8A8478] focus:border-[#166534] focus:bg-white focus:outline-none"
+                  />
+                  <div
+                    id="desc-help"
+                    className="mt-1.5 flex justify-between text-xs text-[#6E695E]"
+                  >
+                    <span>Minimal 20 karakter. Jangan cantumkan data pribadi Anda.</span>
+                    <span className="font-mono tabular-nums">{description.length}/1000</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="report-photo"
+                    className="block text-sm font-medium text-[#1A1916] mb-1.5"
+                  >
+                    Foto Bukti Pelanggaran <span className="text-[#B91C1C]">*</span>
+                  </label>
+                  <div className="rounded-lg border border-dashed border-[#C7C1B5] bg-[#F7F5F0] p-5">
+                    <input
+                      id="report-photo"
+                      name="evidencePhoto"
+                      type="file"
+                      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                      required
+                      onChange={handlePhotoChange}
+                      className="block w-full text-sm text-[#524E46] file:mr-4 file:rounded-lg file:border file:border-[#D6D1C6] file:bg-white file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#1A1916] hover:file:bg-[#EFECE4] file:cursor-pointer"
+                    />
+                    <p className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6E695E]">
+                      <Upload className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      Format JPG, JPEG, PNG, atau WEBP, maksimal 5 MB.
+                    </p>
+
+                    {photoPreview && (
+                      <div className="mt-4">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={photoPreview}
+                          alt="Pratinjau foto bukti pelanggaran"
+                          className="max-h-56 rounded-lg border border-[#E4E0D8] object-contain bg-white"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-press flex h-12 w-full items-center justify-center rounded-lg bg-[#B91C1C] px-6 text-sm font-medium text-white hover:bg-[#991B1B] disabled:opacity-60 cursor-pointer"
+                >
+                  {submitting ? "Mengirim Laporan..." : "Kirim Laporan Anonim"}
+                </button>
+              </form>
+            </div>
+          )}
+        </Reveal>
       </div>
     </section>
   );

@@ -131,12 +131,12 @@ export default function AdminPupukPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F3F0E8] text-xs font-medium text-[#524E46]">
             <tr>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Kode</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Nama Pupuk</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Satuan</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">HET Terkunci</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8]">Diperbarui</th>
-              <th className="px-4 py-3 border-b border-[#E4E0D8] text-right">Aksi</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-left">Kode</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Nama Pupuk</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Satuan</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">HET Terkunci</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Diperbarui</th>
+              <th className="px-4 py-3 border-b border-[#E4E0D8] text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E4E0D8] bg-white">
@@ -149,23 +149,23 @@ export default function AdminPupukPage() {
             ) : (
               fertilizers.map((f) => (
                 <tr key={f.id} className="hover:bg-[#F7F5F0]/60 transition-colors">
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 text-left">
                     <Badge variant="emerald" className="font-mono">{f.code}</Badge>
                   </td>
-                  <td className="px-4 py-3.5 font-medium text-[#1A1916] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center font-medium text-[#1A1916] whitespace-nowrap">
                     {f.name}
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-[#524E46]">{f.unit}</td>
-                  <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#166534] whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1.5">
+                  <td className="px-4 py-3.5 text-center text-xs text-[#524E46]">{f.unit}</td>
+                  <td className="px-4 py-3.5 text-center font-semibold tabular-nums text-[#166534] whitespace-nowrap">
+                    <span className="inline-flex items-center justify-center gap-1.5">
                       <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {formatRupiah(f.hetPrice)}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-[#6E695E] whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-center text-xs text-[#6E695E] whitespace-nowrap">
                     {formatDateTimeWIB(f.updatedAt)}
                   </td>
-                  <td className="px-4 py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-center">
                     <button
                       type="button"
                       onClick={() => openEdit(f)}
