@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN_DINAS
+  KIOS
+}
+
+enum MutationType {
+  IN
+  OUT
+}
+
+enum AnomalyRuleType {
+  HIGH_FREQUENCY
+  ODD_HOURS
+  MAX_QUOTA_BURST
+}
+
+enum AnomalySeverity {
+  YELLOW
+  RED
+}
+
+enum AnomalyStatus {
+  OPEN
+  INVESTIGATING
+  RESOLVED
+  FALSE_POSITIVE
+}
+
+enum ReportCategory {
+  OVER_HET
+  HOARDING
+  FAKE_DATA
+  OTHER
+}
+
+enum ReportStatus {
+  DITERIMA
+  VERIFIKASI_LAPANGAN
+  SELESAI
+  DITOLAK
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole
+  kioskId      String?
+  kiosk        Kiosk?   @relation(fields: [kioskId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Kiosk {
+  id                 String              @id @default(cuid())
+  code               String              @unique
+  name               String
+  village            String
+  district           String
+  address            String
+  isActive           Boolean             @default(true)
+  users              User[]
+  stocks             KioskStock[]
+  mutations          StockMutation[]
+  redemptions        Redemption[]
+  anomalyAlerts      AnomalyAlert[]
+  whistleblowReports WhistleblowReport[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
+
+model Fertilizer {
+  id          String          @id @default(cuid())
+  code        String          @unique
+  name        String
+  hetPrice    Int // Harga dalam Rupiah per sak (50kg)
+  unit        String          @default("Sak (50kg)")
+  quotas      FarmerQuota[]
+  stocks      KioskStock[]
+  mutations   StockMutation[]
+  redemptions Redemption[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model Farmer {
+  id          String        @id @default(cuid())
+  nik         String        @unique
+  qrToken     String        @unique @default(cuid())
+  fullName    String
+  village     String
+  district    String
+  landAreaHa  Float
+  commodity   String
+  quotas      FarmerQuota[]
+  redemptions Redemption[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model FarmerQuota {
+  id           String     @id @default(cuid())
+  farmerId     String
+  fertilizerId String
+  seasonYear   String // Default MVP: "2026-MT1"
+  allocatedQty Int
+  redeemedQty  Int        @default(0)
+  farmer       Farmer     @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  fertilizer   Fertilizer @relation(fields: [fertilizerId], references: [id])
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([farmerId, fertilizerId, seasonYear])
+}
+
+model KioskStock {
+  id           String     @id @default(cuid())
+  kioskId      String
+  fertilizerId String
+  currentQty   Int        @default(0)
+  kiosk        Kiosk      @relation(fields: [kioskId], references: [id], onDelete: Cascade)
+  fertilizer   Fertilizer @relation(fields: [fertilizerId], references: [id])
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([kioskId, fertilizerId])
+}
+
+model StockMutation {
+  id           String       @id @default(cuid())
+  kioskId      String
+  fertilizerId String
+  type         MutationType
+  qty          Int
+  referenceId  String? // ID Redemption atau nomor surat jalan distributor
+  note         String?
+  createdBy    String // Nama atau ID user pencatat
+  kiosk        Kiosk        @relation(fields: [kioskId], references: [id])
+  fertilizer   Fertilizer   @relation(fields: [fertilizerId], references: [id])
+  createdAt    DateTime     @default(now())
+}
+
+model Redemption {
+  id             String         @id @default(cuid())
+  receiptCode    String         @unique
+  kioskId        String
+  farmerId       String
+  fertilizerId   String
+  seasonYear     String
+  qty            Int
+  lockedHetPrice Int // Snapshot HET saat transaksi terjadi
+  totalPrice     Int
+  proofPhotoUrl  String // Path lokal: /uploads/redemptions/...
+  kiosk          Kiosk          @relation(fields: [kioskId], references: [id])
+  farmer         Farmer         @relation(fields: [farmerId], references: [id])
+  fertilizer     Fertilizer     @relation(fields: [fertilizerId], references: [id])
+  anomalyAlerts  AnomalyAlert[]
+  createdAt      DateTime       @default(now())
+}
+
+model AnomalyAlert {
+  id           String          @id @default(cuid())
+  kioskId      String
+  redemptionId String
+  ruleType     AnomalyRuleType
+  severity     AnomalySeverity
+  message      String
+  status       AnomalyStatus   @default(OPEN)
+  kiosk        Kiosk           @relation(fields: [kioskId], references: [id])
+  redemption   Redemption      @relation(fields: [redemptionId], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model WhistleblowReport {
+  id               String         @id @default(cuid())
+  ticketCode       String         @unique
+  kioskId          String?
+  locationDetail   String
+  category         ReportCategory
+  description      String
+  evidencePhotoUrl String // Path lokal: /uploads/reports/...
+  status           ReportStatus   @default(DITERIMA)
+  adminNote        String?
+  kiosk            Kiosk?         @relation(fields: [kioskId], references: [id])
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}

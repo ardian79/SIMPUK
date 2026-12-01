@@ -1,0 +1,120 @@
+export const ACTIVE_SEASON = "2026-MT1";
+
+export function formatRupiah(amount: number): string {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  })
+    .format(amount)
+    .replace(/\u00a0/g, "");
+}
+
+export function formatDateTimeWIB(date: Date | string): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  const formatted = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(d);
+  return `${formatted} WIB`;
+}
+
+export function formatDateWIB(date: Date | string): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  }).format(d);
+}
+
+/**
+ * Menyamar nama petani untuk portal publik.
+ * Contoh: "Slamet Riyadi" -> "Slam** Riya**"
+ */
+export function maskName(fullName: string): string {
+  return fullName
+    .trim()
+    .split(/\s+/)
+    .map((word) => {
+      if (word.length <= 2) return word[0] + "*";
+      if (word.length <= 4) return word.slice(0, 2) + "**";
+      return word.slice(0, 4) + "*".repeat(Math.min(word.length - 4, 3));
+    })
+    .join(" ");
+}
+
+/**
+ * Menyamar NIK untuk struk digital & tampilan semi-publik.
+ * Contoh: "3509120101750001" -> "350912******0001"
+ */
+export function maskNik(nik: string): string {
+  if (nik.length !== 16) return nik;
+  return `${nik.slice(0, 6)}******${nik.slice(12)}`;
+}
+
+/**
+ * Generator kode struk transaksi: TRX-SMPK-YYYYMMDD-XXXX
+ */
+export function generateReceiptCode(): string {
+  const now = new Date();
+  const wibParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const yyyymmdd = wibParts.replace(/-/g, "");
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `TRX-SMPK-${yyyymmdd}-${rand}`;
+}
+
+/**
+ * Generator kode tiket laporan anonim: SMPK-YYYY-XXXX
+ */
+export function generateTicketCode(): string {
+  const now = new Date();
+  const year = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+  }).format(now);
+  const chars = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  let suffix = "";
+  for (let i = 0; i < 4; i++) {
+    suffix += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return `SMPK-${year}-${suffix}`;
+}
+
+export const REPORT_CATEGORY_LABELS: Record<string, string> = {
+  OVER_HET: "Penjualan di Atas HET",
+  HOARDING: "Penimbunan Pupuk",
+  FAKE_DATA: "Manipulasi Data Penerima",
+  OTHER: "Pelanggaran Lainnya",
+};
+
+export const REPORT_STATUS_LABELS: Record<string, string> = {
+  DITERIMA: "Diterima",
+  VERIFIKASI_LAPANGAN: "Verifikasi Lapangan",
+  SELESAI: "Selesai Ditindaklanjuti",
+  DITOLAK: "Ditolak",
+};
+
+export const ANOMALY_RULE_LABELS: Record<string, string> = {
+  HIGH_FREQUENCY: "Frekuensi Transaksi Tinggi",
+  ODD_HOURS: "Transaksi di Luar Jam Wajar",
+  MAX_QUOTA_BURST: "Penebusan 100% Kuota Sekaligus",
+};
+
+export const ANOMALY_STATUS_LABELS: Record<string, string> = {
+  OPEN: "Terbuka",
+  INVESTIGATING: "Dalam Investigasi",
+  RESOLVED: "Selesai",
+  FALSE_POSITIVE: "Bukan Pelanggaran",
+};
